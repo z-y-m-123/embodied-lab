@@ -12,7 +12,7 @@ let saved=JSON.stringify(fixture), exported;
 const nodes=new Map();
 function element(selector){
  if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',value:'',style:{},setAttribute(){},
-  classList:{add(){},toggle(){}},insertAdjacentHTML(){},click(){},querySelector:element,querySelectorAll:()=>[]});
+  classList:{add(){},toggle(){}},insertAdjacentHTML(){},focus(){},click(){},querySelector:element,querySelectorAll:()=>[]});
  return nodes.get(selector)
 }
 const context=vm.createContext({document:{querySelector:element,querySelectorAll:()=>[],createElement:element},
@@ -65,3 +65,55 @@ exported.text().then(md=>{
  for (const id of ids)assert.ok(md.includes(id+' '),id);
  console.log('OK:',ids.length,'lessons, old state, scoring, retry, routes, export,',cases.length,'cross-language simulations');
 });
+
+// Timing, data continuity and numeric practice
+for(const params of [[30,50,100,0],[40,60,100,0],[20,25,100,400],[20,120,100,0],[55,15,75,50],[5,10,30,1000],[60,200,300,0]]){
+ const args=params.flatMap((v,i)=>['--'+['hz','cost','ttl','outage'][i],String(v)]);
+ const py=JSON.parse(execFileSync('python3',[path.join(root,'examples/frame_trace.py'),...args,'--json'],{encoding:'utf8'}));
+ for(const [i,ref] of py.entries()){
+  const {points,...actual}=run('pipeline('+params.join(',')+','+!!i+')');
+  assert.equal(points.length,601);
+  assert.deepEqual(JSON.parse(JSON.stringify(actual)),ref);
+  for(const event of actual.events){
+   assert.equal(event.tick-event.born,event.age);
+   assert.equal(event.reason==='采用',!event.cut&&event.age<=params[2]);
+  }
+ }
+}
+assert.equal(run('pipeline(30,50,100,0,false).events[3].age'),105);
+assert.equal(run('pipeline(30,40,100,0,false).events[3].age'),65);
+assert.equal(run('pipeline(40,60,100,0,false).events[1].reason'),'采用');
+assert.equal(run('pipeline(40,60,95,0,false).events[1].reason'),'超龄拒绝');
+assert.equal(run('pipeline(20,25,100,400,true).lost'),8);
+assert.equal(run('pipeline(20,120,100,0,true).valid'),0);
+for (const route of ['#trace','#practice','#practice/2','#test/trace']){
+ run('location.hash='+JSON.stringify(route)+';render()');
+ assert.ok(element('#app').innerHTML.length>50);
+}
+assert.equal(run('round.ids.length'),run('newIds.length'));
+run('respond(round.ids[0],order.indexOf(0),"runQ");advance();test("loop",true);test("trace")');
+assert.equal(run('round.idx'),1);
+run('traceLab();tracePreset(2);saveTrace()');
+assert.match(JSON.parse(saved).notes[0].body,/丢包 8 帧/);
+const answers=[[105,65],[185,190],[2,-1],[5,2]];
+answers.forEach(([a,b],i)=>{
+ run('practice('+i+');gradeField('+i+',-999)');
+ assert.equal(run('evidencePassed()'),i);
+ run('gradeField('+i+','+a+');fieldVariant('+i+',1);gradeField('+i+','+b+')');
+ assert.equal(run('evidencePassed()'),i+1);
+});
+run('fieldNote(0,{});download()');
+assert.deepEqual(JSON.parse(saved).draft,fixture.draft);
+assert.equal(JSON.parse(saved).notes.at(-1).title,'旧笔记');
+exported.text().then(md=>assert.ok(md.includes('首周实训')&&md.includes('65 ms')&&md.includes('逐帧排查')));
+console.log('OK: event-by-event comparison, session switching, first-week practice, preserved draft and notes');
+
+// The retry list must include misses acquired while revisiting another quiz.
+run('learning.scores={"1-5":3,"8-2":1};test("retry",true);respond("1-5",order.indexOf(0),"runQ");advance()');
+run('test("trace",true);respond(round.ids[0],order.indexOf(3),"runQ");test("retry")');
+assert.equal(run('round.ids.join()'),'1-5,8-2,1-8');
+assert.equal(run('round.idx'),1);
+assert.equal(run('round.results[0]'),true);
+run('learning.scores["8-2"]=0;test("retry")');
+assert.equal(run('round.ids.join()'),'1-5,1-8');
+assert.equal(run('round.idx'),1);

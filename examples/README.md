@@ -21,3 +21,17 @@
 ## 综合实验
 
 [闭环停车](closed_loop.py)用相同的简化模型比较正常、低采样、长延迟和丢包四组输入。用 `python examples/closed_loop.py 20 50 550` 自定义采样率（Hz）、延迟（ms）和中断时长（ms）。调参时一次只改一个值。
+
+## 从一帧图像追到控制器
+
+在仓库根目录运行 [frame_trace.py](frame_trace.py)，对照[在线逐帧实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#trace)。
+
+```bash
+python3 examples/frame_trace.py --hz 30 --cost 50 --ttl 100 --outage 0
+python3 examples/frame_trace.py --outage 400
+python3 examples/frame_trace.py --cost 20 --json
+```
+
+采样率用 Hz，推理时间、有效期、中断时长均用 ms。默认按序处理时第 4 帧在 100 ms 拍摄，等到 150 ms 才开始处理，200 ms 完成，205 ms 到达控制周期。帧龄 105 ms，超过有效期。换成只留最新帧，205 ms 时收到第 5 帧，帧龄只有 72 ms。试把有效期改为 105 ms，判断等于阈值时是否会拒绝。
+
+加入断连后，分别数一下传输丢失和到达后超龄的帧。JSON 按两种策略输出完整事件，比较同一控制时刻的帧号、采集时间、排队时间和采用结果。帧龄从采集开始计算，每 5 ms 检查一次，超时后目标速度归零，惯性使实际速度逐渐衰减。这是教学用的简化模型。

@@ -24,6 +24,19 @@ class CourseChecks(unittest.TestCase):
                          {str(i) for i in range(1, len(CHAPTERS) + 1)})
         self.assertIn("#test/mix", README)
 
+    def test_trace_selection(self):
+        ids, _ = json.JSONDecoder().raw_decode(HTML.split("const newIds=", 1)[1])
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual({key.split("-")[0] for key in ids},
+                         {str(i) for i in range(1, len(CHAPTERS)+1)})
+        previous = json.loads((ROOT / "tests/legacy_ids.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(ids), set(LESSONS) - set(previous))
+        for route in ("#practice", "#trace", "#test/trace"):
+            self.assertIn(route, README)
+            self.assertIn(route, HTML)
+        for name in ("closed_loop", "frame_trace"):
+            self.assertTrue((ROOT / f"examples/{name}.py").is_file())
+
     def test_lesson_content_and_choices(self):
         questions = set()
         for key, row in LESSONS.items():

@@ -33,6 +33,20 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 
 .terms p{margin:10px 0;font-size:1rem}.terms{margin:14px 0 0;padding-top:13px}.start h1,.reader h1{text-wrap:balance}
 @media(max-width:510px){header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:1px 6px;overflow:visible;margin:4px 0 8px}header nav a{text-align:center;line-height:37px;border-radius:6px}header nav a.on{background:#e1f4ed}header nav a.on:after{display:none}.start br{display:block}.workbench .options{display:grid;grid-template-columns:1fr 1fr}.workbench .options button{min-height:42px}.reader .actions,.train .actions{flex-wrap:wrap}.start h1{font-size:1.85rem}.options:has(button[onclick^=pathView]){display:grid;grid-template-columns:1fr}.plan .options:has(button[onclick^=catalog]){display:grid;grid-template-columns:1fr 1fr}#plot svg{font-size:28px}.reader .tabs a{padding:8px 9px}.reader h1{font-size:1.52rem}}
+
+.fieldBanner{display:flex;gap:20px;align-items:center;justify-content:space-between;margin:20px 0;border-radius:16px;background:#10353d;padding:23px 30px;color:white}
+.fieldBanner p{color:#d7ece8;margin-top:4px}.fieldBanner .actions{flex:none;margin:0}
+.fieldBanner .btn{background:#e2faf0;border:none;color:#134842}.fieldBanner .btn:last-child{background:transparent;border:1px solid #73afa6;color:white}
+.tray{display:grid;grid-template-columns:1.85fr 1fr;gap:24px;margin:14px 0 26px}.tray>div{min-width:0}.tray h2{font-size:1.15rem;line-height:1.55}
+#trPlot svg{display:block;width:100%;font-size:17px;fill:#496470;font-variant-numeric:tabular-nums}.tbKey{margin:16px 0 8px;font-size:.92rem}.tbKey span{color:#5066a9;font-weight:650}.tbKey b{color:#026b61}
+#comp{display:grid;grid-template-columns:1fr 1fr;gap:12px}#comp>div{border-top:3px solid #5066a9;padding:8px 0}#comp>div+div{border-color:#026b61}#comp p{font-size:.94rem}
+.lens{background:#f4f9fa;border:1px solid #d4e5e8;border-radius:14px;padding:21px;font-variant-numeric:tabular-nums}.lens p+p{margin-top:8px}.lens label{font-weight:600}.statusLine strong{display:inline-block;background:white;padding:4px 12px;border:1px solid #d4e5e8;color:#124858;border-radius:7px;margin-right:15px}
+.bars,.parts{display:flex;gap:0}.bars{height:14px;overflow:hidden;border-radius:6px;margin:15px 0 9px}.parts{gap:9px 22px;flex-wrap:wrap;font-size:.94rem}.parts span:before{display:inline-block;content:'';width:11px;height:11px;border-radius:2px;margin-right:6px}
+.bars span,.parts span:before{background:#c07a32}.bars span:nth-child(2),.parts span:nth-child(2):before{background:#11776a}.bars span:nth-child(3),.parts span:nth-child(3):before{background:#52689f}.bars span:nth-child(4),.parts span:nth-child(4):before{background:#7d537f}
+.calcLine{display:flex;gap:14px;align-items:center;margin:15px 0;flex-wrap:wrap}.calcLine input{width:145px;font-size:1rem;margin:0;padding:10px 12px;border:1px solid #9bb8b5;background:#f8fcfa;color:inherit;border-radius:9px}.calcLine input:focus{outline:2px solid #006f65}
+.traceLab .knobs label{margin-bottom:12px}.traceLab details{margin-top:20px}.traceLab .options button{font-size:.93rem}
+@media(max-width:830px){.fieldBanner,.tray{display:block}.fieldBanner{padding:20px}.fieldBanner .actions{margin-top:13px}.tray .knobs{margin-top:16px}.lens{padding:14px}#trPlot svg{font-size:26px}.statusLine strong{margin:0 6px 4px 0}.traceLab .flex .options{width:100%}}
+@media(max-width:505px){.fieldBanner .btn{padding:9px 12px}.calcLine{gap:8px}.calcLine input{width:118px}.calcLine button{padding:10px}.traceLab .knobs label{margin-bottom:4px}#comp{display:block}.traceLab .signals{margin:15px 0}.traceLab h1{font-size:1.65rem;text-wrap:balance}.traceLab .options button{padding:8px 4px}}
 </style><style>
 :root{--ink:#172f39;--mut:#536977;--sea:#00796c;--dust:#e3edeb}body{background:#f7f9fa;color:var(--ink)}.wrap{width:min(1250px,93%)}header .wrap{min-height:68px}nav a{line-height:68px}nav{gap:clamp(20px,3vw,44px)}.logo{letter-spacing:.02em}
 .learn{display:grid;grid-template-columns:278px minmax(0,1fr);gap:clamp(25px,4vw,58px);margin:28px 0 0;align-items:start}.rail{position:sticky;top:14px;max-height:calc(100vh - 26px);overflow:auto;scrollbar-width:thin;padding:4px 16px 14px 1px;scrollbar-color:#c3d4d6 transparent}.rail h2{font-size:1.2rem}.find{display:flex;gap:6px;align-items:center;border:1px solid #dbe4e6;background:white;padding:0 11px;color:var(--mut);border-radius:9px;margin:15px 0}.find input{margin:0;width:100%;min-width:0;background:none;border:0;padding:9px 3px;font-size:.94rem}.group{color:#677985;font-size:.86rem;margin:20px 0 6px;letter-spacing:.04em}.dir a{color:#314c59;font-size:.96rem;font-weight:500;display:flex;gap:12px;padding:8px 12px;border-radius:8px;text-decoration:none;align-items:center;margin:2px 0}.dir a:hover{background:#ecf3f3}.dir a.here{color:#006d61;background:#d9f0ea;font-weight:700}.dir a .mono{font-size:.79rem;color:#68828a}.dir .here .mono{color:#00796c}.dir .score{margin-left:auto;font-size:.8rem;color:var(--green);white-space:nowrap}.dir .sub{display:block;padding-left:36px;font-size:.89rem}.reader{min-width:0;background:#fff;border:1px solid var(--line);border-radius:19px;padding:clamp(22px,3.2vw,46px);box-shadow:0 4px 14px #27445104}.reader h1{font-size:clamp(1.68rem,2.55vw,2.3rem);letter-spacing:-.035em;margin:19px 0 12px}.reader h2{font-size:1.22rem;margin:28px 0 9px}.reader p,.copytext{font-size:1.04rem;line-height:1.9;color:#38515f;text-wrap:pretty}.reader .eyebrow{font:600 .9rem/1.6 inherit;letter-spacing:.04em}.minor{color:var(--sub);font-size:.9rem}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 25px}.tabs a{background:#f0f4f5;padding:6px 11px;border-radius:7px;color:#4b6470;font-size:.89rem;text-decoration:none}.tabs a.sel{background:#1a4049;color:white}.lessonhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}.lessonhead a,.lessonhead button{font-size:.91rem;color:#047567;font-weight:600;text-decoration:none}.reader h3{font-size:1.07rem}.focusbox{margin:16px 0 24px;border-radius:12px;background:#eef8f5;padding:18px 22px}.focusbox h3{color:var(--green);margin-bottom:5px}.reader details{padding:16px 0;border-bottom:1px solid var(--line);border-top:0}.reader details p{margin-top:8px;font-size:1rem}.reader pre{background:#122f39;color:#e4f4ee;line-height:1.7;padding:20px;border-radius:12px;font-size:.91rem;overflow:auto;tab-size:2}.reader .btn{font-size:.94rem}.footnav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;border-top:1px solid var(--line);padding-top:20px}.footnav a{font-weight:600;text-decoration:none}.boxq{margin:30px 0 0}.boxq h3{margin:13px 0 16px}.boxq .answer{min-width:0;text-align:left;border:1px solid #d9e3e5;border-radius:10px;padding:12px 16px;display:flex;align-items:center;width:100%;gap:12px;margin-bottom:10px}.answer:hover{background:#f0f7f5}.answer i{font-style:normal;color:#62747e}.answer.good{border-color:#70b2a5;background:#ebf8f2}.answer.bad{border-color:#de9362;background:#fff6ec}.warn{background:#fff5e8;color:#8d5019}.reader .notice{font-size:1rem}.story{background-color:#eef7f6;background-image:radial-gradient(#d1e5e2 1px,transparent 1px);background-size:16px 16px;border-radius:14px;border:1px solid #d6e8e5;margin:22px 0;overflow:hidden}.story>svg{display:block;width:100%;max-width:795px;margin:auto}.story text{font-family:inherit}.story .commands{border-top:1px solid #d5e5e3;background:#f9fcfb;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.commands button{font-size:.88rem;padding:7px 12px}.commands label{display:flex;align-items:center;gap:6px;font-size:.92rem;font-weight:500}.commands input{accent-color:var(--green);width:17px;height:17px}.commands output{margin-left:auto;font-size:.9rem;color:#315d59}.story .trace{stroke-dasharray:6 6;animation:trace 1.35s linear infinite}@keyframes trace{to{stroke-dashoffset:-36}}@media(prefers-reduced-motion:reduce){.story .trace{animation:none}}.story.paused .trace{animation:none;opacity:.2}.quizgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.quizgrid a{background:white;border:1px solid var(--line);padding:17px 19px;color:var(--ink);text-decoration:none;border-radius:13px}.quizgrid a:hover{border-color:#7cafa8}.quizgrid .progress{margin:12px 0 0}.quizgrid a strong{display:block;margin-bottom:5px}.train{margin:32px auto;max-width:850px}.train h1{font-size:2rem}.train .boxq{margin:0}.train .reader{margin-top:20px}.train h2{margin:26px 0 14px}.mobile-menu{display:none}.miniwork{padding:20px 22px;background:linear-gradient(105deg,#e7f6f1,#eff6f7);margin:22px 0;border-radius:14px}.miniwork h3{margin-bottom:12px}.miniwork output{color:var(--green);font-weight:600}.miniwork input{display:block;margin:15px 0}.miniwork .dial{font-size:1.21rem;font-weight:650;color:#006c60;line-height:1.6}.miniwork .small{display:block;margin-top:7px}.review{display:flex;align-items:center;justify-content:space-between;text-decoration:none;border-bottom:1px solid var(--line);padding:12px 0;gap:8px}
@@ -243,6 +257,7 @@ function editNote(i){if((state.draft.body||state.draft.title)&&!confirm('用这�
 function download(){
 let lines=['# 关节实验室 · 学习记录',new Date().toLocaleDateString(),profile,'## '+tracks[route].title+' · 最近一次完整测评'];
 lines.splice(3,0,'## 技术栈学习进度',...list.map(t=>t.id+' '+t.row[0]+' ｜ '+(learning.read[t.id]?'已读':'未标记已读')+' ｜ '+(learning.scores[t.id]===0?'答对':learning.scores[t.id]>0?'复习':'未答')+' ｜ '+(learning.done[t.id]?'已实操':'待实操')),'## 待复习知识点',...misses().map(t=>t.row[4]+'\n\n'+t.row[5]+'。'+t.row[8]));if(active.result)quiz.forEach((q,i)=>lines.push('### '+q[0]+' · '+(q[3]===active.result[i]?'答对':'待复习'),q[1],'作答　'+(q[2][active.result[i]]||'不确定'),'参考　'+q[2][q[3]],q[4]));else lines.push('尚未完成测评。');
+lines.push('## 首周实训',...fieldTasks.map(t=>{let e=learning.evidence[t[1]];return '- '+t[0]+' · '+(e?.passed?'已通过':e?.first?'待复算':'待练习')+' · 尝试 '+(e?.attempts||0)+' 次'+(e?.last!=null?' · 最近作答 '+e.last+' '+t[5]:'')}));
 lines.push('## '+tracks[route].title+' · 项目验收',stages.map((s,i)=>'- ['+(active.done[i]?'x':' ')+'] '+s[1]+' '+(active.done[i]||'')).join('\n'),'## 个人笔记');
 state.notes.forEach(n=>lines.push('### '+n.title+' · '+n.date,n.body));lines.push('## '+base,...article);
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/markdown;charset=utf-8'}));a.download='joint-lab-'+Date.now()+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -368,6 +383,22 @@ const chapters=[
     "https://docs.python.org/3/library/struct.html",
     "直接传整个结构体还可能把填充字节带上。",
     "为轮速写明长度、符号、字节序和比例，并对照两种解码结果。"
+   ],
+   [
+    "用双端队列还原积压",
+    "队列像待办清单。先进先出先做最早的任务，单槽队列只保留还没开始处理的最新任务。两者都不能中断已开始的推理。",
+    "每 25 ms 采一帧，推理耗时 60 ms。从 0 ms 处理第 1 帧，到 60 ms 等待区有第 2、3 帧。按序取第 2 帧，单槽取第 3 帧。",
+    "在逐帧实验设为 40 Hz、60 ms，查看第 2 次完成的任务。纸上再加 75 和 100 ms 两帧，预测第 3 次取到谁。",
+    "只留最新帧时，120 ms 开始处理的帧采于何时？",
+    "100 ms",
+    "75 ms",
+    "120 ms",
+    "上一个任务执行到 120 ms，最新一次采样为 100 ms，下一次是 125 ms。",
+    0,
+    "5-7",
+    "https://docs.python.org/3/library/collections.html#collections.deque",
+    "清空等待队列不会加速正在执行的任务。",
+    "写出两种策略前三个采样时刻，并解释被跳过的帧。"
    ]
   ],
   [
@@ -495,6 +526,22 @@ const chapters=[
     "https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/",
     "理想结果漏掉了轮的转动惯量、坡度和传动损耗。",
     "得到改动后总驱动力 6 N、每轮 0.15 N·m，并列出一个未建模因素。"
+   ],
+   [
+    "从像素偏差估计横向误差",
+    "针孔模型把空间点投到图像。若已校正畸变，光轴深度为 Z，横向偏离主点 Δu 个像素，对应相机坐标 X = Z × Δu / fx。fx 是以像素计的焦距。",
+    "fx 为 500 像素，目标偏右 10 像素。深度 1 m 时 X 是 2 cm，深度 2 m 时是 4 cm。同一像素偏差不能直接变成固定的电机位移。",
+    "固定图像偏差，分别代入深度 0.5、1、1.5 m。把图像等比缩小一半后同步改焦距、主点和像素位置，再算一次。",
+    "等比缩放一半后误用原焦距，估计的 X 会怎样？",
+    "缩小一半",
+    "扩大一倍",
+    "保持不变",
+    "分子中的像素差减半，分母却没同步减半。",
+    0,
+    "2-5",
+    "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html",
+    "光轴深度与斜向直线距离不同，结果还在相机坐标系。",
+    "给出 1、2、3 cm 和缩放前后一致的计算过程。"
    ]
   ],
   [
@@ -622,6 +669,22 @@ const chapters=[
     "https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/",
     "分辨率提高并不能保证定位精度同比提高。",
     "算出 150 rpm、1.6 N·m、20000 计数，能描述反向逼近试验。"
+   ],
+   [
+    "用分流电阻读懂电流遥测",
+    "分流电阻串在被测路径中。测得两端的微小电压差，除以电阻，就能估算流过的电流。它本身也会产生压降并消耗功率。",
+    "假设 20 mΩ 的电阻上测得 40 mV，则电流为 2 A，电阻发热功率约 0.08 W。只考虑这一段的理想欧姆关系。",
+    "只用纸算。电流从 2 A 变成 4 A，分别预测压降和发热。再给两次读数都加 2 mV 偏置，比较电流误差。",
+    "在 20 mΩ 下，2 mV 的零点偏差会带来多大电流偏差？",
+    "0.1 A",
+    "0.01 A",
+    "1 A",
+    "0.002 除以 0.020 等于 0.1。",
+    1,
+    "3-5",
+    "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+    "毫伏和伏混用会把结果放大千倍。此例不作为接线或器件额定值依据。",
+    "给出 80 mV、0.32 W，并说明低电流时相对误差为何更大。"
    ]
   ],
   [
@@ -749,6 +812,22 @@ const chapters=[
     "https://docs.kernel.org/core-api/dma-api-howto.html",
     "volatile 不能完成缓存维护，也不能替代所有权交接。",
     "能解释增大缓冲为何既增加处理余量又可能增加等待时间。"
+   ],
+   [
+    "输入捕获与计数器回绕",
+    "定时器可在边沿到达时锁存计数值。即使中断稍晚才处理，仍能用硬件记录的时刻测周期。计数器到上限会回到零。",
+    "设计数频率为 1 MHz，16 位计数器从 0 到 65535。连续两次捕获 65530 和 14，已知间隔短于一圈，差值为 20 个计数。",
+    "比较使用硬件捕获值和使用晚到 4 µs 的软件读取值。再想象中间漏掉一整圈，需要什么额外信息？",
+    "20 个计数对应的周期是多少？",
+    "20 µs",
+    "20 ms",
+    "65516 µs",
+    "每个计数是 1 µs，差值按 65536 取模。",
+    1,
+    "4-3",
+    "https://www.st.com/resource/en/application_note/an4776-generalpurpose-timer-cookbook-for-stm32-microcontrollers-stmicroelectronics.pdf",
+    "模差不能判断漏掉多少整圈，还要有间隔上界或溢出记录。",
+    "算出 50 kHz，并解释只有两个计数值为何无法排除更低频率。"
    ]
   ],
   [
@@ -876,6 +955,22 @@ const chapters=[
     "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Queues-mutexes-and-semaphores/01-Queues",
     "一次性事件可能被覆盖掉，要分清状态和事件。",
     "能为位置、日志和报警各选一种策略并说明代价。"
+   ],
+   [
+    "工作队列的队首阻塞",
+    "同一个工作线程串行处理不同任务。把长操作移出中断能缩短中断时间，却可能让后续短任务排在它后面。",
+    "日志写入在 0 ms 开始，耗时 12 ms。传感器解码在 2 ms 提交，需 1 ms。假设没有其他阻塞，解码完成时是 13 ms。",
+    "把两个任务画在同一行，计算从提交到完成的时间。再把日志拆为多段，每段结束重新排到队尾，分析哪些等待会减少。",
+    "解码任务的响应时间是多少？",
+    "11 ms",
+    "1 ms",
+    "13 ms",
+    "提交时刻是 2 ms，完成时刻是 13 ms，包含等待的 10 ms。",
+    1,
+    "5-6",
+    "https://docs.zephyrproject.org/latest/kernel/services/threads/workqueue.html",
+    "独立线程若仍争同一把锁，也可能被阻塞。",
+    "画出时间线并给出至少一项在共享资源上要实测的等待。"
    ]
   ],
   [
@@ -1019,6 +1114,22 @@ const chapters=[
     "https://docs.python.org/3/howto/sockets.html",
     "载荷也可能含 AA，不能每遇到 AA 都重新开始。",
     "三种分界得到同样两帧，异常长度不会导致无限等待。"
+   ],
+   [
+    "从时间戳分离链路和处理延迟",
+    "时间戳需要说明采集位置。从传感器曝光到驱动收到、再到应用取走，分别对应不同阶段。测量点与时钟基准都要写入日志。",
+    "同一时基下，采集 100 ms，网卡收到 107 ms，应用获取 123 ms，处理完成 148 ms。采集至接收 7 ms，接收至应用 16 ms，计算 25 ms。",
+    "把应用取走时刻改成 140 ms，计算仍需 25 ms。对比前后各段，并标出哪段可能与系统调度有关。",
+    "从采集开始到新结果完成共多久？",
+    "65 ms",
+    "40 ms",
+    "25 ms",
+    "结果在 165 ms 完成。只记录应用函数耗时会漏掉前 40 ms。",
+    1,
+    "6-6",
+    "https://docs.kernel.org/networking/timestamping.html",
+    "采集到网卡的时间还包含发送端工作，不能全部归为线上传输。",
+    "提交两行带时基的分段日志并指出增加的 17 ms 在哪里。"
    ]
   ],
   [
@@ -1146,6 +1257,22 @@ const chapters=[
     "https://docs.kernel.org/kbuild/llvm.html",
     "只复制主程序可能遗漏运行库。",
     "写明编译发生在哪台机器、目标架构和加载器路径。"
+   ],
+   [
+    "相机缓冲为何越读越旧",
+    "以 Linux V4L2 流式采集为例，驱动填满缓冲后交给应用。应用取出、处理并归还，驱动才能复用。要分清传感器采样、驱动排队与程序读到的时间。",
+    "假设三个缓冲依次在 0、40、80 ms 填好，应用在 110 ms 按序取出第一帧。即使后处理只需 5 ms，输出时它已至少 115 ms 旧。",
+    "在纸上分别列出三个缓冲的所有者与帧号。比较按序逐个推理和先取出已就绪帧、仅处理最新一帧的结果。",
+    "若拿到 80 ms 的帧，110 ms 开始计算，耗时 5 ms，输出时年龄是多少？",
+    "35 ms",
+    "30 ms",
+    "5 ms",
+    "完成时间 115 ms 减采样时刻 80 ms。",
+    1,
+    "7-2",
+    "https://docs.kernel.org/userspace-api/media/v4l/buffer.html",
+    "归还后驱动可重写缓冲。异步计算仍在读时必须明确持有或复制。",
+    "写出每个缓冲的交接时间并解释什么时候可以重新入队。"
    ]
   ],
   [
@@ -1305,6 +1432,22 @@ const chapters=[
     "https://github.com/ros2/rosbag2",
     "回放不会自动保证所有节点使用同一个时间源。",
     "能算出 8 cm，说明缺失变换时为何要标记无效或等待。"
+   ],
+   [
+    "ROS 2 的期限、寿命和应用超时",
+    "Deadline 描述预期更新间隔，Lifespan 限定已发布样本可用多久。应用还要看样本中的原始采集时间，并为失联设计独立响应。",
+    "相机在 0 ms 采集，推理在 120 ms 发布结果，控制端在 125 ms 收到。发布仅过 5 ms，观测已经 125 ms 旧。假设已对时。",
+    "在逐帧实验里把延迟调到 120 ms。假设业务允许最大年龄 100 ms，分别写出中间件看到的消息年龄和控制器需要检查的年龄。",
+    "推理结果持续按期发布，能否证明它依据的图像足够新？",
+    "不能，仍要检查源时间戳",
+    "能，只要订阅队列深度为一",
+    "能，只要使用可靠传输",
+    "按期到达描述更新节奏，持续输出陈旧数据也能保持固定节奏。",
+    1,
+    "8-3",
+    "https://github.com/ros2/ros2_documentation/blob/jazzy/source/Concepts/Intermediate/About-Quality-of-Service-Settings.rst",
+    "消息过期后被丢弃，不会自动撤销执行器上次接收的目标。",
+    "区分更新间隔、发布后年龄和观测年龄，并给出过期后的处理。"
    ]
   ],
   [
@@ -1448,6 +1591,22 @@ const chapters=[
     "https://modernrobotics.northwestern.edu/chapters/chapter8/",
     "两点拟合完美并不证明模型对所有速度成立。",
     "得到预测 6、残差 1 rad/s²，并设计一组独立验证。"
+   ],
+   [
+    "用轮径误差定位里程计偏差",
+    "编码器直接观测转角，程序用轮半径乘转角得到行程。参数错误会按行程比例放大。左右轮的比例不一致还会造成航向漂移。",
+    "真实半径 50 mm，配置 51 mm。无滑移走 2 m，记录的里程约 2.04 m。若两轮均错同样的比例，直线路径仍可能很直。",
+    "制作 1、2、3 m 的真值对照表。另做一列固定多 4 cm 的测量。比较残差是否随里程增长。",
+    "真实走 3 m，按相同轮径误差会记录多远？",
+    "3.06 m",
+    "3.04 m",
+    "2.94 m",
+    "配置半径大 2%，里程也高估 2%。",
+    0,
+    "9-6",
+    "https://control.ros.org/jazzy/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html",
+    "单一距离不能区分固定偏差与比例误差。",
+    "给出两种误差的三组残差，说明轮滑如何干扰结论。"
    ]
   ],
   [
@@ -1575,6 +1734,22 @@ const chapters=[
     "https://docs.nav2.org/jazzy/getting_started/navigation_concepts/",
     "闭合误差小不代表整条轨迹正确。",
     "同时报告终点误差和至少两个独立地标误差。"
+   ],
+   [
+    "用正反向运动分离标定与滞后",
+    "把误差定义为测量位置减真实位置。若静态偏置为 b，匀速 v 下量测滞后 τ 秒，简化残差为 b − vτ。反向运动只改变第二项符号。",
+    "正向 0.5 m/s 的误差为 −1 cm，反向等速时为 +5 cm。两者平均得偏置 +2 cm。半差 3 cm 除以速度，得到时延 60 ms。",
+    "用同一模型预测静止和正向 1 m/s 的误差。再设偏置为零，比较两组是否关于零对称。",
+    "若只消除固定的 +2 cm 偏置，正向 0.5 m/s 还会差多少？",
+    "−3 cm",
+    "0 cm",
+    "+3 cm",
+    "正向的时间误差仍为 −0.5 × 0.06 m，即 −3 cm。",
+    0,
+    "10-5",
+    "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html",
+    "回差、加速度和时间漂移也可能破坏这个模型，必须再用第三组速度复核。",
+    "能算出静止 +2 cm、正向 1 m/s 为 −4 cm，并列出一个反例。"
    ]
   ],
   [
@@ -1702,6 +1877,22 @@ const chapters=[
     "https://docs.nav2.org/jazzy/getting_started/navigation_concepts/",
     "环境未改变时反复重试可能得到相同失败。",
     "能指出哪一步超出预算并设计有界退出。"
+   ],
+   [
+    "局部规划要预留多少反应时间",
+    "从可用距离反推时间预算，比只问模型每秒能跑几帧更直接。这里只计算匀速反应、随后恒减速的一维教学情形。",
+    "可用距离 0.6 m，预留 0.1 m，速度 1 m/s，减速度大小 2 m/s²。理想减速距离 0.25 m，反应阶段剩 0.25 m，可用 250 ms。",
+    "将感知、传输、规划和执行分别设为 90、20、40、50 ms，计算余量。加入一次 80 ms 排队，判断是否超出。",
+    "加入排队后，超出预算多少？",
+    "30 ms",
+    "80 ms",
+    "没有超出",
+    "合计 280 ms，预算是 250 ms。",
+    1,
+    "11-6",
+    "https://docs.nav2.org/jazzy/getting_started/navigation_concepts/",
+    "这个算例忽略了抓地力变化和非恒定减速度，不可用作实机安全边界。",
+    "能反推预算，指出至少两个实际要测量的时延来源。"
    ]
   ],
   [
@@ -1861,6 +2052,22 @@ const chapters=[
     "https://arxiv.org/abs/2301.04104",
     "能想象未来不等于动作可直接执行。",
     "交付三种时域的误差表并说明何时需要真实反馈。"
+   ],
+   [
+    "逐类评测与长尾失败",
+    "总体准确率按出现次数加权，可能掩盖稀少场景。逐类召回率看真实属于某类的样本中有多少被找出，再用完整任务回放检查影响。",
+    "测试集 90 帧空地、10 帧障碍。若模型总报告空地，总准确率 90%，障碍召回率却为零。",
+    "假设另一个模型认对 83 帧空地与 8 帧障碍。画出两行两列的混淆矩阵，再比较准确率、漏检和误报。",
+    "第二个模型的障碍召回率是多少？",
+    "80%",
+    "91%",
+    "约 53%",
+    "8 个命中除以 10 个真实障碍。8 除以 15 则是障碍预测的精确率。",
+    2,
+    "12-6",
+    "https://docs.pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html",
+    "相邻画面可能高度相关。应按完整轨迹划分，并按场景分别报告。",
+    "给出 91% 准确率、2 次漏检和 7 次误报，再说明如何用独立轨迹复测。"
    ]
   ],
   [
@@ -2004,6 +2211,22 @@ const chapters=[
     "https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html",
     "各模块 P95 相加通常不等于整条链路的 P95。",
     "提交平均值、P95、最坏值和超期率，注明样本数。"
+   ],
+   [
+    "两块候选板怎样做公平对照",
+    "先检查接口、可用内存和持续功耗，再比较相同模型、批量、精度、输入尺寸下的端到端测量。延迟约束和吞吐约束分别验收。",
+    "假设要求 25 FPS、P95 不超过 60 ms、功耗不超过 12 W。甲板持续 40 FPS、P95 为 85 ms、10 W。乙板 28 FPS、P95 为 55 ms、11 W。两者接口相同，数字均为教学数据。",
+    "把预算分别改成 10 W 和 50 ms，每次只改一个条件。用逐帧实验解释为什么高吞吐可能同时出现高延迟。",
+    "按最初三个条件，哪块板满足已给数据？",
+    "仅乙板",
+    "仅甲板",
+    "两块都满足",
+    "甲板虽然吞吐更高，但尾延迟大于 60 ms。乙板三项均在预算内。",
+    1,
+    "13-5",
+    "https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html",
+    "没有同条件实测时应标为待测，不能把缺失项算成零。",
+    "列出两次收紧预算的结果，补充持续压测时长和正确性等待核实项目。"
    ]
   ],
   [
@@ -2147,6 +2370,22 @@ const chapters=[
     "https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html",
     "正常结束不能证明每个中间状态都符合约束。",
     "让故意删掉过期判断的版本失败，恢复判断后全部通过。"
+   ],
+   [
+    "用反例验证整条链路",
+    "回归测试不仅检查最后停在哪，还要检查每次发出去的命令有没有违反时间约束。先构造能让旧实现失败的最短输入。",
+    "同一时基，采样 100 ms，推理结束 190 ms，传输后 200 ms 送达，最大年龄 100 ms，等号允许。若控制器在 205 ms 才读到，应拒绝。",
+    "先用 200 ms 和 205 ms 两个控制时刻测试，再将采样时间改成未来。检查旧实现只看接收时间时会漏掉什么。",
+    "只在接收时检查并缓存有效标志，哪一个错误可能发生？",
+    "执行时已过期但仍被采用",
+    "所有准时指令都会被拒绝",
+    "采样频率自动减半",
+    "有效性是随时间变化的条件。执行端还要重新算年龄。",
+    2,
+    "14-8",
+    "https://docs.python.org/3/library/unittest.html",
+    "只测正常包无法证明保护逻辑生效。",
+    "写出边界通过、超期拒绝、未来时间拒绝三条断言，并验证删掉判断会触发失败。"
    ]
   ],
   [
@@ -2227,7 +2466,7 @@ function markRead(id){learning.read[id]=!learning.read[id];save();$('#readBtn').
 async function copySample(b,i){try{await navigator.clipboard.writeText(chapters[i][7][2]);b.textContent='已复制'}catch{let range=document.createRange();range.selectNodeContents(b.closest('details').querySelector('code'));let s=window.getSelection();s.removeAllRanges();s.addRange(range);b.textContent='已选中，请手动复制'}}
 function tests(){let m=misses();app.innerHTML=`<section class="train"><div class="eyebrow">学习记录</div><h1>测验与复习</h1><p>${list.length} 节课 · 已读 ${list.filter(t=>learning.read[t.id]).length} 节 · 答对 ${correct(list)} 题 · 待复习 ${m.length} 题 · 自评完成 ${list.filter(t=>learning.done[t.id]).length} 次实操</p>
 <div class="actions"><a class="btn primary" href="#test/mix">跨章测评 · ${chapters.length} 题</a><a class="btn" href="#test/loop">闭环小测</a>${m.length?'<a class="btn" href="#test/retry">重练错题 · '+m.length+' 题</a>':''}<a class="btn" href="#unit/${prevLesson().id}">返回学习</a></div>
-${suggestions(list)}<h2>按技术栈练习</h2><div class="quizgrid">${chapters.map((c,i)=>{let arr=chapter(i),n=correct(arr);return '<a href="#test/'+(i+1)+'"><strong>'+chapterHeading(i)+'</strong><small>'+c[3]+' · 答对 '+n+'/'+arr.length+'</small><div class="progress"><i style="width:'+100*n/arr.length+'%"></i></div></a>'}).join('')}</div><h2>错题记录</h2>${m.map(t=>'<a class="review" href="#unit/'+t.id+'">'+t.row[0]+'<small>回看讲解</small></a>').join('')||'<p>暂无待复习题。选“不确定”也会加入这里。</p>'}<p class="small" style="margin-top:22px">统计每道题最近一次作答。已读、答对与独立完成实验分开记录。切换设备前可在页底导出笔记。</p></section>`}
+<div class="actions"><a href="#practice">首周实训 · 已通过 ${evidencePassed()}/${fieldTasks.length}</a><a href="#test/trace">联调测验 · ${newIds.length} 题</a></div>${suggestions(list)}<h2>按技术栈练习</h2><div class="quizgrid">${chapters.map((c,i)=>{let arr=chapter(i),n=correct(arr);return '<a href="#test/'+(i+1)+'"><strong>'+chapterHeading(i)+'</strong><small>'+c[3]+' · 答对 '+n+'/'+arr.length+'</small><div class="progress"><i style="width:'+100*n/arr.length+'%"></i></div></a>'}).join('')}</div><h2>错题记录</h2>${m.map(t=>'<a class="review" href="#unit/'+t.id+'">'+t.row[0]+'<small>回看讲解</small></a>').join('')||'<p>暂无待复习题。选“不确定”也会加入这里。</p>'}<p class="small" style="margin-top:22px">统计每道题最近一次作答。已读、答对与独立完成实验分开记录。切换设备前可在页底导出笔记。</p></section>`}
 let round, order=[];
 function question(t,where){
 order=[0,1,2];for(let j=2;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}order.push(3);
@@ -2239,19 +2478,37 @@ learning.scores[id]=v;save();
 if(where==='inline'){directory($('#entries')?$('.find input').value:'');$('.rail .minor').textContent='答对 '+correct(list)+'/'+list.length}
 else {round.results[round.idx]=ok;persistRound()}
 box.querySelector('.reply').innerHTML=`<div class="notice ${ok?'':'warn'}"><strong>${ok?'答对了':v===3?'已加入复习':'再看一遍推理'} · ${safe(t.row[5])}</strong><div>${safe(t.row[8])}</div></div>`+(where==='inline'?'<button class="link" onclick="question(getLesson(\''+id+'\'),\'inline\')">再练一次</button>':'<button class="btn primary" onclick="advance()">'+(round.idx+1===round.ids.length?'查看本次结果':'下一题')+'</button>')}
-function persistRound(){learning.round=round;save()}
+learning.sessions??={};
+if(learning.round?.ids&&!Object.hasOwn(learning.sessions,learning.round.mode))learning.sessions[learning.round.mode]=learning.round;
+function persistRound(){learning.round=round;learning.sessions[round.mode]=round;save()}
 function test(mode,fresh=false){
-let arr=mode==='loop'?loopIds.map(getLesson):mode==='retry'?misses():mode==='mix'?chapters.map((c,i)=>{let a=chapter(i);return a[Math.floor(Math.random()*a.length)]}):chapter(Number(mode)-1);
-if(!fresh&&learning.round?.mode===mode&&learning.round.idx<learning.round.ids.length&&learning.round.ids.every(id=>getLesson(id))&&(mode!=='retry'||learning.round.ids.slice(learning.round.idx).every(id=>learning.scores[id]>0)))round=learning.round;
+let arr=mode==='trace'?newIds.map(getLesson):mode==='loop'?loopIds.map(getLesson):mode==='retry'?misses():mode==='mix'?chapters.map((c,i)=>{let a=chapter(i);return a[Math.floor(Math.random()*a.length)]}):chapter(Number(mode)-1);
+const last=Object.hasOwn(learning.sessions,mode)?learning.sessions[mode]:null;
+if(!fresh&&last?.mode===mode&&last.idx<last.ids.length&&last.ids.every(id=>getLesson(id))){
+  round=last;
+  if(mode==='retry'){
+    // Keep the scored prefix and order, drop items resolved elsewhere, append new misses.
+    const prefix=last.ids.slice(0,last.idx);
+    const pending=last.ids.slice(last.idx).filter(id=>learning.scores[id]>0);
+    const more=arr.map(t=>t.id).filter(id=>!last.ids.includes(id));
+    if(!arr.length){location.hash='tests';return}
+    if(!pending.length&&!more.length)round={mode,idx:0,ids:arr.map(t=>t.id),results:[]};
+    else{
+      const ids=prefix.concat(pending,more);
+      if(ids[last.idx]!==last.ids[last.idx])last.results.length=last.idx;
+      last.ids=ids;
+    }
+  }
+}
 else{if(!arr.length){location.hash='tests';return}round={mode,idx:0,ids:arr.map(t=>t.id),results:[]}}
 persistRound();showRound()}
 function showRound(){
 let t=getLesson(round.ids[round.idx]);
-app.innerHTML=`<section class="train"><div class="lessonhead"><span class="eyebrow">${round.mode==='loop'?'闭环小测':round.mode==='mix'?'跨章测评':round.mode==='retry'?'错题复习':'章节测验'}</span><a href="#tests">测验目录</a></div><div class="progress"><i style="width:${100*round.idx/round.ids.length}%"></i></div><div class="reader"><div class="boxq" id="runQ"></div></div></section>`;question(t,'runQ');scrollTo(0,0)}
+app.innerHTML=`<section class="train"><div class="lessonhead"><span class="eyebrow">${round.mode==='trace'?'联调测验':round.mode==='loop'?'闭环小测':round.mode==='mix'?'跨章测评':round.mode==='retry'?'错题复习':'章节测验'}</span><a href="#tests">测验目录</a></div><div class="progress"><i style="width:${100*round.idx/round.ids.length}%"></i></div><div class="reader"><div class="boxq" id="runQ"></div></div></section>`;question(t,'runQ');scrollTo(0,0)}
 function advance(){round.idx++;persistRound();if(round.idx<round.ids.length)return showRound();
 let count=round.results.filter(Boolean).length;
 app.innerHTML=`<section class="train"><div class="eyebrow">本次结果</div><h1>答对 ${count} / ${round.ids.length} 题</h1>${suggestions(round.ids.map(getLesson))}<div class="actions"><a class="btn primary" href="#tests">测验目录</a>${misses().length?'<button class="btn" onclick="location.hash=\'test/retry\';if(round.mode===\'retry\')test(\'retry\',true)">重练错题</button>':''}<button class="btn" onclick="download()">导出学习记录</button></div>${round.ids.map((id,k)=>'<a class="review" href="#unit/'+id+'">'+getLesson(id).row[0]+'<span class="tag '+(round.results[k]?'teal':'warn')+'">'+(round.results[k]?'答对':'待复习')+'</span></a>').join('')}</section>`;scrollTo(0,0)}
-function labs(){app.innerHTML=`<section class="train"><div class="eyebrow">交互实验</div><h1>改变一个参数，观察结果</h1><div class="quizgrid"><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
+function labs(){app.innerHTML=`<section class="train"><div class="eyebrow">交互实验</div><h1>改变一个参数，观察结果</h1><div class="quizgrid"><a href="#trace"><strong>单线程逐帧实验</strong>定位排队、延迟和超龄拒绝</a><a href="#practice"><strong>首周实训</strong>排队、时效、标定与选板</a><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
 const levels=['入门必修','项目选修','科研进阶'];
 const levelOf=t=>t.row[9]??(['9-5','12-3','12-4'].includes(t.id)?2:t.j>=2?1:0);
 const jump=(id,label)=>'<a href="#unit/'+id+'">'+(label||getLesson(id).row[0])+'</a>';
@@ -2274,6 +2531,7 @@ let selectedStep=0;
 function home(){
 const routeIndex=routes[learning.path]?learning.path:1;
 app.innerHTML=`<section class="portal"><div class="start"><div class="eyebrow">具身智能与嵌入式系统</div><h1>小车怎么知道<br>自己该停了？</h1><p>给它一个 1 米外的目标。看传感器如何测量、处理器怎样判断、电机如何动作，再用下一次测量纠正偏差。</p><div class="actions"><a class="btn primary" href="#unit/1-5">开始第一课</a><a class="btn" href="#bench">试跑仿真</a></div><div class="resume">${jump(prevLesson().id,'继续学习 · '+prevLesson().row[0])}</div></div><div class="schematic"><div class="flex split"><strong>机器人控制闭环</strong><small>点选环节查看信号</small></div><div class="circuit"><svg class="wires" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M66 37H534V263H66Z" stroke="#64b8ac" fill="none" stroke-width="2"/><path d="M140 32l8 5-8 5M296 32l8 5-8 5M452 32l8 5-8 5M529 88l5 8 5-8M529 201l5 8 5-8M460 258l-8 5 8 5M304 258l-8 5 8 5M148 258l-8 5 8 5M61 213l5-8 5 8M61 99l5-8 5 8" stroke="#95e1cf" stroke-width="2.5" fill="none"/></svg>${stagesOfLoop.map(([name,id],i)=>`<button data-step="${i}" style="grid-area:${['1/1','1/3','1/5','1/7','3/7','5/7','5/5','5/3','5/1'][i]}" onclick="stepView(${i})"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]}"/></svg>${name}</button>`).join('')}<div class="rover">${$('#fleet').innerHTML}</div><span class="returnLine">反馈</span></div></div></section><div id="stepInfo" aria-live="polite"></div>
+<section class="fieldBanner"><div><h2>一帧图像，多久才变成动作？</h2><p>从排队到电机响应，逐帧对比两种处理策略。首周实训已通过 ${evidencePassed()} / ${fieldTasks.length} 项。</p></div><div class="actions"><a class="btn" href="#trace">逐帧实验</a><a class="btn" href="#practice">首周实训</a></div></section>
 <section class="plan"><div class="flex split"><h2>选择你的起点</h2><a href="#test/mix">先测基础</a></div><div class="options">${routes.map((r,i)=>`<button onclick="pathView(${i})">${r[0]}</button>`).join('')}</div><div id="planBody"></div></section>
 <section class="plan"><div class="flex split"><h2>技术栈目录</h2><small>${chapters.length} 章 · ${list.length} 节</small></div><div class="options">${['全部',...levels].map((n,i)=>`<button onclick="catalog(${i-1})">${n}</button>`).join('')}</div><div id="catalog"></div></section>
 <section class="plan"><h2>模型怎样从一次失败中进步？</h2><p>控制闭环每次纠正动作。开发团队还会用多次任务的记录，改进下一版程序或模型。</p><div class="sequence">${[['采集','6 次失败中，4 次来自旧帧，2 次发生了遮挡。保留失败前后的时间戳和动作。','12-6'],['训练与评测','整段留出未见场景。对比只改队列、只改模型和同时修改三种结果。','12-5'],['设备部署','核对输出单位和阈值翻转，在持续负载下检查慢帧。','13-7'],['现场回放','用旧版本复现，找出第一处差异。把这个失败写成自动检查，再采集新场景。','14-7']].map(([n,p,id])=>`<div><h3>${jump(id,n)}</h3><p>${p}</p></div>`).join('')}</div></section>
@@ -2317,7 +2575,7 @@ function bench(){
 app.innerHTML=`<section class="workbench"><div class="flex split"><div class="eyebrow">闭环实验　/　位置控制</div><a href="#home">返回路线</a></div><h1>让小车停在 1 米处</h1><p>先猜一猜，增加推理延迟，小车会停得更早还是冲得更远？选一个对照实验，拖动时间轴检查每个控制周期。</p><div class="options">${['恢复基线','降低采样率','推理变慢','通信中断'].map((a,i)=>`<button onclick="preset(${i})">${a}</button>`).join('')}</div><div class="desk"><div class="chart"><div class="flex split"><strong>位置 / m</strong><small><i></i> 当前　<span>┄</span> 基线　<b>─</b> 目标</small></div><div id="plot"></div><label class="flex split" for="tick">逐帧回放 <output id="moment"></output></label><input id="tick" type="range" min="0" max="3500" step="5" value="${cursor}" oninput="inspectTick(+this.value)"><div id="frame"></div></div><div class="knobs">${['传感器采样频率','观测到指令的延迟','通信中断时长'].map((name,i)=>`<label><span class="flex split">${name}<output id="val${i}"></output></span><input type="range" min="${[5,0,0][i]}" max="${[50,350,1000][i]}" step="${[5,5,25][i]}" value="${config[i]}" oninput="config[${i}]=+this.value;redraw()"></label>`).join('')}<small>中断从 600 ms 开始，丢弃期间到达的包。虚线固定为 20 Hz、50 ms 延迟、无中断。</small><div class="actions"><button class="btn primary" onclick="saveRun()">记录本次实验</button></div><p id="saved" role="status"></p></div></div>
 <div class="signals" id="stats"></div><div class="focusbox"><h3>从结果找原因</h3><p id="why"></p></div>
 <details open><summary>这个模型怎样算出下一步？</summary><p>起点 0 m，目标 1 m。每隔 5 ms 更新一次。传感器把位置取整到毫米，采样时刻向上对齐到控制周期。延迟是固定的流水线延迟，允许多帧在途。若只有一个串行推理线程，另做<a href="#lab">帧积压实验</a>。</p><p>控制器看见的是过去的位置。速度指令 = 4 ×（1 − 最近观测位置），限制在 ±1.3 m/s。电机用一阶惯性近似，每步实际速度向指令靠近 5/80，再用新速度乘 0.005 s 更新位置。接收间隔超过 200 ms 或观测年龄超过 400 ms，指令归零，已有速度逐渐衰减。</p><p>进入容差带指最后一次越界后到 3.5 s 末都在 ±2 cm 内，不代表以后必然稳定。忽略轮滑、碰撞和噪声。所有参数只供教学。${jump('14-5','学习时效判断')} · ${jump('9-3','理解控制器')}</p></details>
-<div class="actions"><a class="btn primary" href="#test/loop">做闭环小测</a><a class="btn" href="#unit/1-5">回看第一课</a><a href="#notes">查看笔记</a></div></section>`;redraw()}
+<div class="actions"><a class="btn primary" href="#test/loop">做闭环小测</a><a class="btn" href="#trace">进阶 · 逐帧排查</a><a class="btn" href="#unit/1-5">回看第一课</a><a href="#notes">查看笔记</a></div></section>`;redraw()}
 function preset(i){config=[[20,50,0],[5,50,0],[20,275,0],[20,50,550]][i];cursor=i===2?1300:900;document.querySelectorAll('.knobs input').forEach((el,k)=>el.value=config[k]);$('#tick').value=cursor;redraw()}
 const px=ms=>42+ms/3500*620;
 let py;
@@ -2343,14 +2601,117 @@ function suggestions(pool){
  let seq=[],x=target;
  while(x&&seq.length<8){seq.unshift(x);let p=getLesson(x.row[10]);x=p&&learning.scores[p.id]!==0?p:null}
  let group=[...new Set(weak.map(t=>chapters[t.i][0]))];
- return `<div class="gaps"><h3>${weak.length?'先补哪一块':'下一步建议'}</h3>${group.length?'<p>待复习领域　'+group.join('、')+'</p>':''}<p>${seq.length>1?'先补前置，再回到目标知识点。':'先独立完成练习，再重测。'}${seq.map((t,i)=>' '+(i+1)+'. '+jump(t.id)).join('　')}</p><p>验证任务　${safe(target.row[3])}</p><div class="actions"><button class="btn" onclick="reviewNote('${target.id}')">写复盘笔记</button><a href="#home">查看首周路线</a></div></div>`}
+ return `<div class="gaps"><h3>${weak.length?'先补哪一块':'下一步建议'}</h3>${group.length?'<p>待复习领域　'+group.join('、')+'</p>':''}<p>${seq.length>1?'先补前置，再回到目标知识点。':'先独立完成练习，再重测。'}${seq.map((t,i)=>' '+(i+1)+'. '+jump(t.id)).join('　')}</p><p>验证任务　${safe(target.row[3])}</p><div class="actions"><button class="btn" onclick="reviewNote('${target.id}')">写复盘笔记</button>${fieldLink(target.id)}<a href="#home">查看首周路线</a></div></div>`}
 function reviewNote(id){let t=getLesson(id);if(state.draft.title||state.draft.body){if(!confirm('已有草稿，是否保留草稿并把这次复盘单独保存到笔记列表？'))return;state.notes.unshift({title:t.row[0]+' · 复盘',body:t.row[4]+'\n验证步骤　'+t.row[3],date:new Date().toLocaleDateString()});save()}else{state.draft.title=t.row[0]+' · 复盘';state.draft.body='原问题　'+t.row[4]+'\n原先的判断　\n验证步骤　'+t.row[3]+'\n结果与原因　\n再测条件　';save()}location.hash='notes'}
 function follow(t){
 let path=routes[learning.path??1][3],n=path.indexOf(t.id),id=n>=0?path[n+1]:null;
 if(t.id==='1-5'&&!id)id='2-5';
-return '<div class="actions"><a href="#bench">试跑闭环仿真</a>'+(id?jump(id,'路线下一课 · '+getLesson(id).row[0]):'<a href="#home">选择学习路线</a>')+'</div>'}
+return '<div class="actions">'+fieldLink(t.id)+(['1-8','5-7','6-9','7-8','8-10','13-3','14-5','14-9'].includes(t.id)?'<a href="#trace">逐帧实验</a>':'<a href="#bench">试跑闭环仿真</a>')+(id?jump(id,'路线下一课 · '+getLesson(id).row[0]):'<a href="#home">选择学习路线</a>')+'</div>'}
 
-function render(){let [name,param]=location.hash.slice(1).split('/');let f={home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';let section=({bench:'labs',drive:'labs',lab:'labs',test:'tests',quiz:'map'})[name]||name;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+section));f[name](param);scrollTo(0,0)}
+function pipeline(hz,cost,ttl,outage,latest){
+ const queue=[],events=[],wire=[],points=[];
+ let busy=null,active=null,frame=0,x=0,v=0,u=0,replaced=0,lost=0,expired=0,valid=0,holding=0;
+ for(let ms=0;ms<=3000;ms++){
+  if(ms>=Math.round(frame*1000/hz)){
+   if(latest&&queue.length){queue.shift();replaced++}
+   queue.push({frame:++frame,born:ms,x:Math.round(x*1000)/1000})
+  }
+  if(busy&&busy.end===ms){
+   busy.arrival=ms+5;busy.tick=Math.ceil(busy.arrival/5)*5;
+   busy.age=busy.tick-busy.born;busy.cut=busy.arrival>=600&&busy.arrival<600+outage;
+   wire.push(busy);busy=null
+  }
+  if(!busy&&queue.length)busy={...queue.shift(),start:ms,end:ms+cost};
+  if(ms%5===0){
+   const msg=wire.length&&wire[0].tick===ms?wire.shift():null;
+   if(msg){
+    msg.reason=msg.cut?'传输丢失':msg.age>ttl?'超龄拒绝':'采用';
+    if(msg.cut)lost++;else if(msg.age>ttl)expired++;else{valid++;active=msg}
+   }
+   const live=active&&ms-active.born<=ttl;
+   u=live?Math.min(1.3,Math.max(-1.3,4*(1-active.x))):0;
+   if(active&&!live&&ms<3000)holding+=5;
+   if(msg)events.push({...msg,u,actual:x,v,used:live?active.frame:null});
+   points.push({ms,x,u,v})
+  }
+  if(ms<3000){v+=(u-v)/80;x+=v/1000}
+ }
+ return {events,points,replaced,lost,expired,valid,holding,pending:queue.length,x}
+}
+const newIds=["1-8","2-8","3-8","4-8","5-8","6-9","7-8","8-10","9-9","10-8","11-8","12-10","13-9","14-9"];
+const traceCases=[
+ ['帧积压',30,50,100,0,'为什么第 4 次按序输出已经过期，推理耗时却没有增加？','1-8'],
+ ['刚好到期',40,60,100,0,'先看按序处理的第 2 次结果，再把有效期调低 5 ms。','14-9'],
+ ['通信中断',20,25,100,400,'找到第一帧传输丢失的时刻。旧指令立刻失效了吗？','14-5'],
+ ['算力不足',20,120,100,0,'只留最新帧以后，第一帧能否赶上截止时间？','13-9']];
+let traceState={which:0,cfg:[30,50,100,0],mode:0,n:3},runs;
+const qModes=['按序处理','只留最新帧'];
+function traceLab(){
+app.innerHTML=`<section class="workbench traceLab"><div class="flex split"><span class="eyebrow">系统联调 · 单线程推理</span><a href="#home">学习路线</a></div><h1>收到新消息，为什么小车还不走？</h1><p>相机持续拍照，一次只能算一帧。对比两种排队方式，看看控制器在什么时刻失去了可用的观测。</p><div class="options">${traceCases.map((c,i)=>`<button onclick="tracePreset(${i})">${c[0]}</button>`).join('')}</div>
+<div class="tray"><div><h2 id="hypothesis"></h2><div class="tbKey">位置 / 米　<span>━ 按序</span>　<b>┅ 最新</b></div><div id="trPlot"></div><div id="comp"></div></div><div class="knobs">${[['采样频率',5,60,5],['每帧推理',10,200,5],['观测有效期',30,300,5],['通信中断',0,1000,50]].map(([key,min,max,step],i)=>`<label><span class="flex split">${key}<output id="out${i}"></output></span><input class="tRange" type="range" aria-label="${key}" min="${min}" max="${max}" step="${step}" value="${traceState.cfg[i]}" oninput="traceState.cfg[${i}]=+this.value;runTrace()"></label>`).join('')}<small>中断从 600 ms 开始。调参后点上方场景恢复该组初值。</small></div></div>
+<div class="flex split"><h2>逐帧排查</h2><div class="options">${qModes.map((m,i)=>`<button onclick="traceState.mode=${i};inspectFrame()">${m}</button>`).join('')}</div></div>
+<div class="lens"><label for="whichFrame" id="frameNo"></label><input id="whichFrame" type="range" min="1" step="1" aria-label="第几次输出" oninput="traceState.n=+this.value-1;inspectFrame()"><div id="explainFrame" aria-live="polite"></div></div>
+<div class="actions"><button class="btn" onclick="saveTrace()">保存对照数据</button><a class="btn primary" href="#test/trace">做联调测验</a><a href="#notes">技术笔记</a></div><p role="status" id="outcome"></p>
+<details><summary>实验假设与复算方法</summary><p>模拟 3 秒，目标 1 m。每毫秒积分，采样时间取整到最近毫秒。相机以毫米精度观测位置，假设时间已同步。按序模式等待区无限，最新模式只有一个待处理槽。先采样再启动空闲线程，已在计算的帧不会被替换。</p><p>推理完成后加 5 ms 传输，向上对齐到 5 ms 控制节拍。传输结束落在中断区间内则丢包。控制器每个节拍复查原始帧龄，等于上限仍有效。没有可用观测时目标速度为零。速度指令为 4 × (1 − 观测位置)，限幅 ±1.3 m/s。每毫秒实际速度向指令靠近差值的 1/80，再以新速度更新位置。</p><p>图中每条线都是独立闭环，队列改变后，车的轨迹和后续观测也会变化。统计只含 3 秒内到达控制节拍的输出尝试，未完成的任务不计入。没有模拟碰撞、轮滑或真实制动保护。对照<a href="#bench">固定延迟实验</a>可单独研究电机惯性。</p></details></section>`;runTrace()}
+function tracePreset(i){traceState={which:i,cfg:traceCases[i].slice(1,5),mode:0,n:[3,1,12,0][i]};document.querySelectorAll('.tRange').forEach((el,k)=>el.value=traceState.cfg[k]);runTrace()}
+function runTrace(){
+ const {which,cfg}=traceState;$('#hypothesis').textContent=traceCases[which][5];
+ cfg.forEach((x,i)=>$('#out'+i).textContent=x+(i?' ms':' Hz'));
+ document.querySelectorAll('button[onclick^=tracePreset]').forEach((b,i)=>b.setAttribute('aria-pressed',i===which&&cfg.join()===traceCases[i].slice(1,5).join()));
+ runs=[false,true].map(m=>pipeline(...cfg,m));$('#outcome').textContent='';inspectFrame()}
+function traceSummary(r){return '采用 '+r.valid+' 帧，超龄 '+r.expired+' 帧，丢包 '+r.lost+' 帧，替换 '+r.replaced+' 帧，待处理 '+r.pending+' 帧。'}
+function inspectFrame(){
+ const s=traceState,r=runs[s.mode];s.n=Math.min(s.n,r.events.length-1);const e=r.events[s.n],wait=e.start-e.born,align=e.tick-e.arrival;
+ const x=t=>42+t*.19,y=v=>212-v*130;
+ $('#trPlot').innerHTML=`<svg viewBox="0 0 646 258" role="img" aria-label="按序与仅保留最新帧的两辆模拟小车位置对比">${[0,.5,1,1.5].map(v=>`<text x="3" y="${y(v)+6}">${v}</text><path d="M42 ${y(v)}H612" stroke="${v===1?'#cf9057':'#d3e1e1'}" stroke-width="2"/>`).join('')}${[0,1,2,3].map(n=>`<text x="${x(1000*n)-6}" y="241">${n}s</text>`).join('')}<rect x="${x(600)}" y="15" width="${s.cfg[3]*.19}" height="197" fill="#eca14b33"/>${runs.map((a,k)=>`<polyline points="${a.points.map(p=>x(p.ms).toFixed(1)+','+y(p.x).toFixed(1)).join(' ')}" fill="none" stroke="${k?'#026b61':'#5066a9'}" stroke-width="4" stroke-dasharray="${k?'8 5':'none'}"/>`).join('')}<path d="M${x(e.tick)} 14V212" stroke="#824414" stroke-dasharray="4 4" stroke-width="2"/><circle cx="${x(e.tick)}" cy="${y(e.actual)}" r="6" fill="#bc591b" stroke="white" stroke-width="2"/></svg>`;
+ $('#comp').innerHTML=runs.map((a,k)=>`<div><b>${qModes[k]} · 3 秒时 ${a.x.toFixed(3)} m</b><p>${traceSummary(a)}</p></div>`).join('');
+ document.querySelectorAll('button[onclick^="traceState.mode"]').forEach((b,i)=>b.setAttribute('aria-pressed',s.mode===i));
+ $('#whichFrame').max=r.events.length;$('#whichFrame').value=s.n+1;
+ $('#frameNo').textContent='第 '+(s.n+1)+' / '+r.events.length+' 次输出 · 相机第 '+e.frame+' 帧 · '+e.tick+' ms';
+ const parts=[['排队',wait],['推理',e.end-e.start],['传输',5],['对齐节拍',align]];
+ $('#explainFrame').innerHTML=`<div class="statusLine"><strong>${e.reason}</strong>${e.cut?'本帧未到达，以下采用预计到达时间':'控制时帧龄 '+e.age+' ms　有效期 '+s.cfg[2]+' ms'}</div><div class="bars">${parts.map(([n,v])=>`<span style="width:${v/e.age*100}%"></span>`).join('')}</div><div class="parts">${parts.map(([n,v])=>`<span>${n} ${v} ms</span>`).join('')}</div>
+ <div class="signals">${[['曝光',e.born+' ms'],['推理开始',e.start+' ms'],['结果发布',e.end+' ms'],['控制节拍',e.tick+' ms'],['实际采用',e.used?'相机第 '+e.used+' 帧':'无有效帧']].map(([n,v])=>`<div><small>${n}</small><b>${v}</b></div>`).join('')}</div>
+ <p>这一帧拍到 ${e.x.toFixed(3)} m。控制节拍时，车已在 ${e.actual.toFixed(3)} m，速度指令为 ${e.u.toFixed(2)} m/s，实际车速为 ${e.v.toFixed(2)} m/s。</p>
+ <p>${e.cut?'传输中断时只能沿用尚在有效期内的旧观测。':e.age>s.cfg[2]?(e.end-e.start+5>s.cfg[2]?'即使完全不排队，推理和传输也已超过有效期。先查单帧耗时。':'等待与处理时间加起来越过了有效期。切换策略，比较同一次输出。'):e.age===s.cfg[2]?'恰好达到允许的上限。下一次控制节拍会重新计算年龄。':'本次观测未过期。拖动回放，注意有效观测也可能有明显位置误差。'}　${jump(traceCases[s.which][6],'查看原理')}</p>`}
+function saveTrace(){
+ let s=traceState,e=runs[s.mode].events[s.n];
+ let body=s.cfg[0]+' Hz，单帧 '+s.cfg[1]+' ms，有效期 '+s.cfg[2]+' ms，中断 '+s.cfg[3]+' ms。\n'+runs.map((r,i)=>qModes[i]+' '+r.x.toFixed(3)+' m，'+traceSummary(r)).join('\n')+'\n'+qModes[s.mode]+' · 输出 '+(s.n+1)+'，第 '+e.frame+' 帧，采集 '+e.born+' ms，控制 '+e.tick+' ms，'+e.reason+'。\n我的预测与证据　\n下一次只改　';
+ state.notes.unshift({title:'逐帧排查 · '+traceCases[s.which][0],date:new Date().toLocaleDateString(),body});save();$('#outcome').textContent='已保存到技术笔记。可用编辑笔记补充预测与证据。'}
+
+const fieldTasks=[
+ ['帧积压','1-8','队列','相机 30 Hz，第一帧在 0 ms 采集，采样时刻取整到毫秒。按序推理每帧 50 ms，传输 5 ms，控制周期 5 ms。','第 4 次输出被控制器读取时，图像已经多旧？','ms',105,'第 4 帧在 100 ms 采集。串行推理结束于 200 ms，传输后正好赶上 205 ms 的控制节拍。','把推理改为每帧 40 ms，其他不变。第 4 次输出的帧龄是多少？',65,'第 4 帧仍在 100 ms 采集。4 × 40 + 5 − 100 = 65 ms。','trace'],
+ ['指令时效','14-9','时钟','相机时钟比控制器快 12 ms。它给图像盖上 112 ms 的时间戳。允许的最大年龄为 80 ms，等号仍有效。控制器从 0 ms 起，每 5 ms 检查一次。','第一次必须拒绝该图像所生成指令的控制时刻是多少？','ms',185,'换到控制器时基，图像生于 100 ms。180 ms 时还有效，185 ms 时已经过期。','如果允许的最大年龄改为 87 ms，第一次拒绝的控制时刻是多少？',190,'187 ms 是有效期的末端。控制器要在下一个 5 ms 节拍才检查，因此是 190 ms。','bench'],
+ ['标定排错','10-8','定位','小车沿直线以 0.5 m/s 正反向匀速移动。测量减真值，正向为 −1 cm，反向为 +5 cm。假设固定偏置不变，时间滞后引起的误差反号。','静止时应测到的固定偏置是多少？','cm',2,'两次相加再除以 2，正反向的时间误差抵消，只留下 +2 cm。','若正反向读数变成 −4 cm 和 +2 cm，固定偏置变为多少？',-1,'(−4 + 2) / 2 = −1 cm。负号说明偏差方向发生了变化。','unit/10-5'],
+ ['算力选板','13-9','部署','两块教学板均满足接口与内存要求，同模型、同输入、同精度持续运行。预算要求至少 25 FPS、P95 延迟不超过 60 ms、功耗不超过 12 W。甲为 40 FPS、85 ms、10 W，乙为 28 FPS、55 ms、11 W。','满足三项约束的板卡还剩多少毫秒 P95 余量？','ms',5,'甲的 P95 超出 25 ms，只有乙通过。60 − 55 = 5 ms。这是实测分位数与阈值的差，不能保证每帧都准时。','只将乙的 P95 实测改成 58 ms，仍符合约束的板卡还有多少毫秒余量？',2,'甲仍然超期，乙的实测 P95 离限制还差 2 ms。','unit/13-8']
+];
+learning.evidence??={};
+const evidencePassed=()=>fieldTasks.filter(a=>learning.evidence[a[1]]?.passed).length;
+function practice(k){
+ let idx=Number(k);if(!fieldTasks[idx])idx=0;
+ let t=fieldTasks[idx],ev=learning.evidence[t[1]]||{},variant=ev.variant??0;
+ app.innerHTML=`<section class="train"><div class="flex split"><div class="eyebrow">首周实训 · 无需开发板</div><a href="#home">学习路线</a></div><h1>从现象算出原因</h1><p>给出数值，再换一组条件复算。每项两次都正确才通过，和选择题成绩分开保存。</p><div class="options">${fieldTasks.map((a,i)=>`<a class="btn ${idx===i?'primary':''}" href="#practice/${i}">${a[0]}${learning.evidence[a[1]]?.passed?' ✓':''}</a>`).join('')}</div>
+ <div class="reader"><div class="flex split"><h2 style="margin:0">${t[0]}</h2><small id="fieldProgress">已通过 ${evidencePassed()} / ${fieldTasks.length} 项</small></div><div class="focusbox"><p>${t[3]}</p></div>
+ <form id="fieldForm"><label for="numberAnswer"><strong>${variant?'变式 · '+t[8]:t[4]}</strong></label><div class="calcLine"><input id="numberAnswer" type="number" step="any" required placeholder="填写数值" value="${ev.last!=null?Number(ev.last):''}"><b>${t[5]}</b><button class="btn primary" type="submit">核对答案</button></div></form>
+ <div id="evidenceFeedback" aria-live="polite"></div>
+ <div class="actions">${jump(t[1],'补课 · '+getLesson(t[1]).row[0])}<a href="#${t[11]}">${idx<2?'打开仿真':'对照案例'}</a></div></div></section>`;
+ $('#fieldForm').onsubmit=event=>{event.preventDefault();const raw=$('#numberAnswer').value;if(raw.trim()&&Number.isFinite(+raw))gradeField(idx,+raw)};
+ if(ev.last!=null)fieldFeedback(idx)}
+function gradeField(idx,value){
+ const t=fieldTasks[idx],prev=learning.evidence[t[1]]||{},v=prev.variant??0,ok=value===t[v?9:6];
+ learning.evidence[t[1]]={variant:v,last:value,ok,first:prev.first||(!v&&ok),passed:prev.passed||!!(prev.first&&v&&ok),attempts:(prev.attempts||0)+1};
+ save();fieldFeedback(idx)}
+function fieldFeedback(idx){
+ const t=fieldTasks[idx],ev=learning.evidence[t[1]],v=ev.variant;
+ $('#fieldProgress').textContent='已通过 '+evidencePassed()+' / '+fieldTasks.length+' 项';
+ $('#evidenceFeedback').innerHTML=`<div class="notice ${ev.ok?'':'warn'}"><strong>${ev.ok?(ev.passed?'复算通过':'计算正确'):'再看一步'} · ${t[v?9:6]} ${t[5]}</strong><p>${t[v?10:7]}</p></div><div class="actions">${ev.ok&&!v?`<button class="btn primary" onclick="fieldVariant(${idx},1)">换条件复算</button>`:ev.ok?`<a class="btn primary" href="${idx===fieldTasks.length-1?'#tests':'#practice/'+(idx+1)}">${idx===fieldTasks.length-1?'查看学习记录':'下一项'}</a>`:''}<button class="btn" onclick="fieldVariant(${idx},${ev.ok&&v?0:v})">重做</button><button class="link" onclick="fieldNote(${idx},this)">存到笔记</button></div>`}
+function fieldVariant(idx,v){let a=learning.evidence[fieldTasks[idx][1]];a.variant=v;delete a.last;delete a.ok;save();practice(idx);$('#numberAnswer').focus()}
+function fieldNote(i,btn){let t=fieldTasks[i],a=learning.evidence[t[1]],v=a.variant;state.notes.unshift({title:'首周实训 · '+t[0],date:new Date().toLocaleDateString(),body:[t[3],t[v?8:4],'我的答案 '+a.last+' '+t[5],t[v?10:7],'复盘　我原先忽略了什么？'].join('\n')});save();btn.textContent='已存入笔记';btn.disabled=true}
+function fieldLink(id){
+ let i=fieldTasks.findIndex(t=>t[1]===id);
+ if(i<0)i=['13-3','14-5','10-5','13-5'].indexOf(id);
+ return i<0?'':`<a href="#practice/${i}">实训 · ${fieldTasks[i][0]}</a>`}
+
+function render(){let [name,param]=location.hash.slice(1).split('/');let f={trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';let section=({trace:'labs',practice:'labs',bench:'labs',drive:'labs',lab:'labs',test:'tests',quiz:'map'})[name]||name;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+section));f[name](param);scrollTo(0,0)}
 
 $('#export').onclick=download;window.onhashchange=render;render()
 </script></body></html>
