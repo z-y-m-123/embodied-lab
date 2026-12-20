@@ -35,3 +35,19 @@ python3 examples/frame_trace.py --cost 20 --json
 采样率用 Hz，推理时间、有效期、中断时长均用 ms。默认按序处理时第 4 帧在 100 ms 拍摄，等到 150 ms 才开始处理，200 ms 完成，205 ms 到达控制周期。帧龄 105 ms，超过有效期。换成只留最新帧，205 ms 时收到第 5 帧，帧龄只有 72 ms。试把有效期改为 105 ms，判断等于阈值时是否会拒绝。
 
 加入断连后，分别数一下传输丢失和到达后超龄的帧。JSON 按两种策略输出完整事件，比较同一控制时刻的帧号、采集时间、排队时间和采用结果。帧龄从采集开始计算，每 5 ms 检查一次，超时后目标速度归零，惯性使实际速度逐渐衰减。这是教学用的简化模型。
+
+## 嘉立创与立创 ESP32S3R8N8
+
+从仓库根目录运行以下命令，目标目录需要尚不存在。脚本与网页读取同一份源码。每个 C 文件生成一个独立工程，避免共享引脚的实验同时运行。
+
+```bash
+python3 examples/extract_kit.py joint-kit
+python3 joint-kit/cal.py
+cd joint-kit/pwm
+idf.py set-target esp32s3
+idf.py build
+```
+
+最后两条需 ESP-IDF 5.4.x 环境。先在[立创开发板资料中心](https://wiki.lckfb.com/zh-hans/esp32s3r8n8/download-center.html)核对板次。将所有外接模块断开，按网页中的实验说明单独烧录和接线。设备端 C 示例未经过实际编译、烧录与仪表验证。可先运行生成的 Python 示例学习帧解析、标定、时序和统计。不要把模拟数据当成实测。
+
+[嘉立创 EDA 专业版](https://lceda.cn/page/download)用于绘图和电路仿真，[乐鑫国内下载](https://dl.espressif.cn/dl/esp-idf/)提供 Windows 开发工具。课程不会自动上传或创建外部工程。

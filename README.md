@@ -2,6 +2,16 @@
 
 [继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
+## 嘉立创电子实操
+
+[实验目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics)覆盖电路测量、MCU、实时任务、总线和系统验证。原知识点 ID 保持不变。每个电子实验用独立 ID 保存预测记录，实测由学习者另填，保留纸面推算与软件仿真的区别。
+
+1. 先[安装嘉立创 EDA 专业版](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/setup)，画原理图、做[分压仿真](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/divide)，然后用脉冲源学习读波形。
+2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
+3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
+
+网站本地预览需同时保留 index.html、electronics.js、electronics.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
+
 ## 先用浏览器跑一次闭环
 
 [学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#home) · [第一课](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-5) · [1 米停车实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#bench) · [闭环小测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/loop)

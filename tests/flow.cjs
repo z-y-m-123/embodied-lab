@@ -20,6 +20,7 @@ const context=vm.createContext({document:{querySelector:element,querySelectorAll
    localStorage:{getItem(k){assert.equal(k,'joint-lab.v1');return saved},setItem(k,v){assert.equal(k,'joint-lab.v1');saved=v}},
    URL:class extends URL{static createObjectURL(blob){exported=blob;return 'blob:test'}}, Blob});
 const run=code=>vm.runInContext(code,context);
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'electronics.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -117,3 +118,36 @@ assert.equal(run('round.results[0]'),true);
 run('learning.scores["8-2"]=0;test("retry")');
 assert.equal(run('round.ids.join()'),'1-5,1-8');
 assert.equal(run('round.idx'),1);
+
+// Electronics records have their own keys. Passing the prediction never marks a physical lab.
+const kits=JSON.parse(run('JSON.stringify(kitRows)'));
+assert.equal(new Set(kits.map(r=>r[0])).size,kits.length);
+const linked=new Set(kits.flatMap(r=>r[2].split(' ')));
+for (const id of ids.filter(k=>/^[3456]-/.test(k)))assert.ok(linked.has(id),id);
+const original=run('JSON.stringify(learning.scores)');
+run('electronics()');
+for(const row of kits){
+ const id=JSON.stringify(row[0]);
+ assert.ok(run('kitRows.find(r=>r[0]==='+id+')[4].split(" ").every(k=>kitRefs[k].startsWith("https://"))'));
+ run('location.hash="#electronics/"+'+id+';render()');
+ assert.ok(element('#app').innerHTML.includes(row[1]));
+ assert.ok(!element('#app').innerHTML.includes('undefined'));
+ if(row[14])assert.ok(run('kitFiles['+JSON.stringify(row[14])+'].length>100'));
+ element('#kitNumber').value='-99';run('checkKitPrediction()');
+ assert.equal(JSON.parse(saved).electronics[row[0]].passed,false);
+ element('#kitNumber').value=row[11];run('checkKitPrediction()');
+ assert.equal(JSON.parse(saved).electronics[row[0]].passed,true);
+ assert.ok(!JSON.parse(saved).electronics[row[0]].measured);
+}
+assert.equal(run('JSON.stringify(learning.scores)'),original);
+run('electronics("divide")');element('#kitR').value='20';run('showMeter()');
+assert.match(element('#kitVolt').textContent,/1.100/);
+run('electronics("pwm")');
+for(const [name,value] of [['kitHz',2000],['kitScale',200],['kitDuty',25]])element('#'+name).value=String(value);
+run('showMeter()');assert.match(element('#kitVolt').textContent,/125 µs/);
+element('#kitMode').value='软件仿真';element('#kitResult').value='模拟 125 µs';
+run('kitRecord();download()');
+assert.equal(JSON.parse(saved).notes[0].body.includes('模拟 125 µs'),true);
+assert.deepEqual(JSON.parse(saved).draft,fixture.draft);
+exported.text().then(md=>assert.ok(md.includes('嘉立创电子实操')&&md.includes('模拟 125 µs')));
+console.log('OK:',kits.length,'labs, lesson coverage, prediction, meters, notes and export');
