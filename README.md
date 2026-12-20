@@ -1,14 +1,58 @@
 # 关节实验室 · 具身智能与嵌入式系统架构
 
-[学习网站](https://joint-lab-zym-123.knobbyox7.chatgpt.site/) · [基础测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#quiz) · [差速小车实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#drive) · [连杆与帧积压实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#lab) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
+[继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
-**先选一个机器人任务，再决定要补哪些知识。** 配送车要知道自己在哪里，云台要持续对准目标，四足机器人要判断脚有没有打滑。它们都要读传感器、估计状态、做决策、执行动作，并用反馈判断任务是否完成。
+## 先用一帧图像串起技术栈
 
-> [!TIP]
->
-> **建议先做配送小车。** 用你接触过的 ROS 2 和 YOLO，先画出相机、检测、决策和底盘之间的数据流，再试[差速小车实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#drive)。五个方向任选一个开练，机械臂的完整示例保留在第 2–4 节。
+相机每秒拍 30 帧，检测一次要 50 ms。画面里有识别框，机器人却总是慢半拍。先试着预测 10 秒后有多少帧没处理，再逐层查原因。下面四步不需要买板。
 
-# 五个场景怎么选
+1. **谁收到了图像？** 在[节点与话题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-1)里发布一帧，关闭录制订阅，再发一帧。画出发布者、话题和两个订阅者，解释一个订阅者退出后另一个为什么仍能工作。
+2. **识别结果有多旧？** 用[帧积压实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#lab)对比 25 ms 和 50 ms。先算每秒最多处理多少帧，再比较按序处理与只保留最新帧的代价。回看[队列与 QoS](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-3)。
+3. **检测到物体就能一直跟着它吗？** 在[跨帧跟踪](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-2)画两条交叉轨迹，标注遮挡前后的身份。给出一个检测准确、跟踪仍会失败的例子。
+4. **上位机卡住时谁负责？** 阅读[命令时效](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-4)和[系统分工](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-1)。在仿真里让新命令中断 100 ms，写出下位机的判断条件、降级动作和恢复条件。
+
+## 技术栈索引 · 14 章 60 节
+
+每节包含原理、例子、动手验证和一道自测。章节示例与交互实验供同一章各节共用。点知识点进入讲解，点右栏进入章节测验。跨章测评从每章抽一道题。
+
+| 章节 | 学完能做什么 | 讲解 | 测验 |
+| --- | --- | --- | --- |
+| 01 编程与工程基础 | 把传感器读数变成有单位、可测试的程序。 | [Python 与时间序列](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-1)、[C 的指针、数组与所有权](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-2)、[C++ 对象生命周期与并发](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-3)、[数据结构、构建与调试](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/1) |
+| 02 数学与物理 | 从离散读数推算运动，识别误差和参照系。 | [微积分、离散化与力矩](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-1)、[矩阵、坐标系与三维旋转](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-2)、[概率、协方差与最小二乘](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-3)、[采样、混叠与滤波](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/2) |
+| 03 电子电路与测量 | 读懂电源、接口电平和测量链路。 | [电压、电流与供电预算](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-1)、[逻辑电平与开漏输出](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-2)、[模拟前端与 ADC](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-3)、[原理图、PCB 与仪器](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/3) |
+| 04 MCU 与外设 | 用硬件按时采集信号、传输数据和产生输出。 | [MCU、寄存器与启动过程](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-1)、[GPIO、复用功能与中断](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-2)、[定时器、PWM 与编码器](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-3)、[ADC、DMA 与双缓冲](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/4) |
+| 05 实时操作系统 | 把工作分成有截止时间、能被测量的任务。 | [任务状态与抢占](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-1)、[周期、抖动与截止时间](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-2)、[队列、信号量与任务通知](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-3)、[优先级反转与死锁](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/5) |
+| 06 通信与系统互联 | 让设备知道数据属于谁、何时产生、还能不能用。 | [UART、RS-485 与吞吐预算](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-1)、[I²C、SPI 与总线选型](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-2)、[CAN 仲裁与总线负载](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-3)、[帧格式、时间戳与过期命令](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-4)、[TCP、UDP、DDS 与工业网络](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-5) | [5 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/6) |
+| 07 Linux 与上位机 | 把一次能运行的演示变成可复现的服务。 | [进程、线程与 IPC](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-1)、[设备、驱动与权限](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-2)、[服务启动、容器与交叉编译](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-3)、[调度、缓存与性能分析](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/7) |
+| 08 ROS 2 中间件 | 把采集、估计和控制拆成能独立验证的节点。 | [节点、话题与消息类型](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-1)、[Service、Action 与参数](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-2)、[DDS、QoS 与旧帧](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-3)、[Executor 与回调组](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-4)、[TF2、URDF 与坐标链](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-5)、[构建、启动、录包与生命周期](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-6) | [6 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/8) |
+| 09 机器人学与运动控制 | 把车体或末端的目标换成执行器指令，用反馈修正。 | [正逆运动学与雅可比矩阵](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-1)、[差速、阿克曼与全向底盘](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-2)、[PID、饱和与前馈](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-3)、[驱动、级联控制与轨迹](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-4)、[状态空间、LQR 与 MPC](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-5) | [5 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/9) |
+| 10 感知与状态估计 | 区分传感器看见的量和机器人真正想知道的量。 | [相机模型、标定与深度](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-1)、[检测、分割与跨帧跟踪](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-2)、[IMU、编码器与滤波](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-3)、[点云配准与 SLAM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/10) |
+| 11 规划、导航与决策 | 串起地图、路径、控制器与任务恢复。 | [地图、代价与可通行空间](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-1)、[Dijkstra、A* 与采样规划](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-2)、[全局路径、局部控制与重规划](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-3)、[状态机、行为树与恢复](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/11) |
+| 12 AI 与具身学习 | 从示范、奖励和语言中学习动作，并检验泛化。 | [张量、监督学习与泛化](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-1)、[模仿学习、行为克隆与 ACT](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-2)、[强化学习与仿真迁移](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-3)、[VLM、VLA 与世界模型](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/12) |
+| 13 边缘计算与部署 | 按真实负载选板，把时间和内存花在有效计算上。 | [CPU、GPU、NPU 与选板](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-1)、[模型导出、量化与正确性](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-2)、[吞吐量、排队与尾延迟](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-3)、[内存、功耗与持续性能](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/13) |
+| 14 架构、仿真与验证 | 为每个模块分配职责和时限，用失败样例检验设计。 | [上下位机分工与时间预算](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-1)、[仿真、SIL 与 HIL](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-2)、[故障检测、降级与恢复](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-3)、[可观测性、回归与工程交付](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-4) | [4 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/14) |
+
+## 按基础选入口
+
+- **编程刚入门**　从 01、02 开始。能读一段有时间戳的日志、算采样周期、画出误差，再做 03–06 的采集与通信实验。
+- **用 AI 调通过项目，想自己排查问题**　先完成上面四步。每次先自己预测，再请 AI 解释。接着补 01、07、05，独立改一个参数并用日志证明变化。
+- **能独立写驱动或 ROS 2 节点**　先做跨章测评。挑一道错题复现实验，再用 09–11 串起状态估计与控制。用 12–14 比较算法、端侧性能和故障恢复。
+
+## 本地实验与自检
+
+[实验目录](examples/README.md)包含 13 个独立 Python 示例和 [ROS 2 三终端练习](examples/08.md)。先运行 `python examples/01.py`，把最后一个时间戳从 45 改成 30，比较异常间隔和平均频率。用[实验模板](examples/experiment.md)记录预测与实际输出。练习可以复制到单独目录，保留原始示例做对照。
+
+更新课程后，在仓库根目录执行 `python tests/verify_course.py`。它会检查 60 节课的链接、每题选项和解析是否齐全，以及网页示例和文件是否一致。ROS 2 的收发结果需要在装有相应环境的终端验证。
+
+## 保存学习记录
+
+选择「暂时不确定」会把题目加入复习。已读、最近一次答题结果、实操自评分别统计。在技术笔记中记录自己的预测、实际结果和下一次只改的变量。进度只保存在当前浏览器和站点，换设备或清理数据前请导出 Markdown。导出文件可作为私有仓库里的学习日志。
+
+仓库根目录的 `index.html` 是完整静态网页。下载后可直接打开，也可在该目录执行 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开 http://127.0.0.1:8000/ 。在线版和本地版的学习记录独立。网页没有自动同步 GitHub 的功能。
+
+# 附录 · 五个应用场景
+
+用不同任务检验同一个知识点。下面保留初测、分阶段实战、选板和岗位方向。机械臂的长篇实验是选修案例。
 
 | 方向 | 任务 | 核心知识 |
 | --- | --- | --- |
@@ -20,7 +64,7 @@
 
 **共同基础**　先学 Python 读日志、C 实现周期任务、Linux 与 Git 复现实验，再用 ROS 2 把节点连起来。每个项目写清信号来源、单位、更新频率、超时行为和最终验收条件。选板时先列接口、时限和实际负载。
 
-## 本周练习 · 配送车为什么会转弯？
+## 场景练习 · 配送车为什么会转弯？
 
 假设左右轮中心距为 0.4 m，两轮线速度分别为 0.2 和 0.4 m/s。理想无滑移时，车体中心前进速度为两轮速度的平均值 0.3 m/s，角速度为右轮与左轮速度之差除以轮距，即 0.5 rad/s，向左转弯。持续 4 秒后朝向改变约 114.6°。
 
