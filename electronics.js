@@ -692,7 +692,7 @@ function kitProgress(){return state.electronics??={}}
 function kitIndex(){
  let p=kitProgress(),count=kitRows.filter(r=>p[r[0]]?.passed).length;
  return `<section class="kit"><div class="kitTop"><div class="eyebrow">关节实验室　/　电子实操</div><a href="#home">学习路线</a></div>
- <h1>从原理图到实物</h1><p>先知道电流走哪条路，再让程序控制它。每个实验都保留预测、操作、读数和一次故障对照。边学边记，蓝绿色标记代表算对了，实测单独记录。</p>
+ <h1>从原理图到实物</h1><div class="kitLinks"><a href="#start">先修 C 与电路</a><a href="#start/meter">两支表笔怎么放</a><a href="#start/holes">练习面包板插孔</a></div><p>先知道电流走哪条路，再让程序控制它。每个实验都保留预测、操作、读数和一次故障对照。边学边记，蓝绿色标记代表算对了，实测单独记录。</p>
  <section class="kitStart"><div><b>第一站 · 无需开发板</b><h2>在嘉立创 EDA 里搭一个分压器</h2><p>先装软件，认识一张图，再用两只电阻把 3.3 V 分成 1.65 V。改动其中一只，亲自读出变化。</p><div class="actions"><a class="btn primary" href="#electronics/setup">从安装开始</a><a class="btn" href="#electronics/divide">直接试分压</a></div></div>${kitCircuit('divider')}</section>
  <div class="kitLinks">${kitLinks('eda board pack cn')}<a href="#electronics/boot">配置烧录环境</a></div>
  <details><summary>准备哪些东西？先用手头的，不必一次买齐</summary><p>阶段一用电脑、嘉立创 EDA 专业版和站内模拟仪表。阶段二只需要立创 ESP32S3R8N8、USB 数据线。之后按实验添加面包板、跳线、红色直插 LED、常开按键和 1 kΩ、10 kΩ、20 kΩ、100 Ω 电阻。</p><p>量电压用万用表。观察边沿用示波器，解码协议用支持 3.3 V 的逻辑分析仪。总线模块按图选配。没有仪器时保留预测和仿真记录，实测留空。</p></details>

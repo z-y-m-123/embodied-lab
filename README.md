@@ -2,6 +2,21 @@
 
 [继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
+## 零基础预备课 · 从一个数字到一盏灯
+
+第一次写代码，先读[第一课](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/print)。可以从浏览器直接开始，课内另附 Windows x64 的 MSYS2 与 GCC 安装步骤。已有经验的同学可以从[预备课目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start)跳到需要补的部分。
+
+| 阶段 | 内容 | 独立验证 |
+| --- | --- | --- |
+| 01—06 | 打印、变量、单位、电流回路、欧姆定律、LED | [改变限流电阻](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/led)，预测支路电流 |
+| 07—12 | 万用表、串并联、面包板、嘉立创 EDA、分压、上拉 | 在[面包板](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/holes)找同一组孔，再把三排孔画成三张网 |
+| 13—18 | 整数除法、条件、循环、数组、函数、位掩码 | [逐步跟踪循环](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/repeat)，核对每次翻转和模拟时钟 |
+| 19—24 | 指针、RC、消抖、读引脚、工程配置、灯键控制 | 做完[结课练习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/final)，说明命令正确时灯为什么仍然可能熄灭 |
+
+24 课和 48 道自测独立于原 14 章。每课要达成网页操作目标，并通过预测计算与排错判断。到[复习清单](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/review)查看未过项。操作、历史错答和草稿存放在浏览器原记录的 zeroBasicsV1 字段，以固定英文课名作为键。保留已有键、题目和选项含义。导出 Markdown 包含已访问的预备课记录。
+
+网页对固定例程做逐行教学回放，支持切换参数、回退和选择代码行。下载的是可在电脑上重新编译的 C 程序。电路读数是理想模型，灯路的实际工作点需按器件、供电、板卡图纸与仪表确认。预备课目录末尾附有江协科技相关视频章节对照。
+
 ## 从一盏灯到视觉停车
 
 打开[工程实训](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio)。第一次学习可从 [PB0 芯片内部实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#inside)开始。用过 AI 跑通项目的同学可以先做[独立排错](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/lamp0)。在同一台设备上选测点、比较读数、只改一处、回到原位复测，再算一道换条件的题。完成后可以把前后读数和结论存成技术笔记。
@@ -35,7 +50,7 @@
 2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
 3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
 
-网站本地预览需同时保留 index.html、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
+网站本地预览需同时保留 index.html、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
 
 ## 先用浏览器跑一次闭环
 

@@ -23,6 +23,7 @@ const run=code=>vm.runInContext(code,context);
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'electronics.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'mcu.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'studio.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'primer.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -256,3 +257,62 @@ assert.deepEqual(JSON.parse(saved).course,beforeWorkshop.course);
 assert.deepEqual(JSON.parse(saved).mcuLab,beforeWorkshop.mcuLab);
 exported.text().then(md=>{for(const token of ['PB0 对照封装 18','旧笔记','表笔 <脚号>','纸样已审','模拟排错'])assert.ok(md.includes(token),token)});
 console.log('OK:',incidentIds.length*2,'failure replays, evidence gates, transfer, restart, old progress, note identity and export');
+
+// The primer has its own permanent ids, with independently saved lab and quiz evidence.
+run("save()");
+const beforeZero=JSON.parse(saved);
+const zrows=JSON.parse(run('JSON.stringify(zLessons)'));
+assert.equal(new Set(zrows.map(t=>t.id)).size,zrows.length);
+assert.equal(zrows.length,run('zGroups.length*6'));
+run("location.hash='#start';render()");
+assert.match(element('#app').innerHTML,/从一个数字到一盏灯/);
+const labParams={
+ units:{v:1},path:{v:1},ohm:{v:2},led:{v:1},meter:{v:0,b:1},network:{v:1},
+ holes:{hole:26},nets:{v:1},divider:{v:1},switch:{b:1,v:0},rc:{v:1,b:1},pin:{v:1},
+ config:{clock:1,output:1,high:1}
+};
+for(const t of zrows){
+ const id=t.id;
+ assert.equal(t.num.length,3);assert.equal(t.test.length,5);
+ assert.equal(new Set(t.test.slice(1,4)).size,3);
+ assert.equal(t.tasks.length,3);
+ assert.ok(run("zSources['"+t.ref+"'][1].startsWith('https://')"));
+ const [type,slug]=t.next.split('/');
+ if(type==='studio')assert.ok(run("swIds.includes('"+slug.slice(0,-1)+"')"));
+ else assert.ok(run("swLink('"+t.next+"')"));
+ run("location.hash='#start/"+id+"';render()");
+ assert.match(element('#app').innerHTML,/合上讲解/);
+ assert.ok(!run("zDone(zCurrent.id)"));
+ run("zAttempt('math','');zAttempt('math','999999');zAttempt('reason',3)");
+ assert.ok(run('zWeak(zCurrent.id)'));
+ run('zRetry(zCurrent.id);render()');
+ assert.ok(run('zWeak(zCurrent.id)'));
+ run("zAttempt('math',zCurrent.num[1]);zAttempt('reason',1)");
+ assert.ok(!run('zDone(zCurrent.id)'));
+ if(id in labParams){
+   for(const [key,val] of Object.entries(labParams[id]))run("zSet('"+key+"',"+val+")");
+ }else{
+   run("for(const n of zPrograms[zCurrent.id]){zSet('n',n);const tr=zTrace(zCurrent.id,n);for(const [k,e] of tr.events.entries()){zSet('k',k);if(!tr.source.split('\\n')[e.i])throw Error('Bad step')}}");
+ }
+ assert.ok(run('zDone(zCurrent.id)'),id);
+ assert.ok(!run('zWeak(zCurrent.id)'));
+ assert.equal(run('zPage(zCurrent.id).errors.length'),2);
+ run("render()");assert.ok(run("zDone(zCurrent.id)"));
+}
+assert.equal(run('zCount()'),zrows.length);
+run("start('meter');zSet('v',1);zSet('b',0)");
+assert.match(element('#zBench').innerHTML,/-1.40 V/);
+run("start('holes');zSet('v',2)");
+assert.match(element('#zBench').innerHTML,/禁止供电/);
+run("start('rc');zSet('b',1)");
+assert.match(element('#zBench').innerHTML,/2.09 V/);
+run("start('final');zDraft('测量 <记录>');zNote();start('review');download()");
+assert.match(element('#app').innerHTML,/当前没有待纠正/);
+assert.deepEqual(JSON.parse(saved).course,beforeZero.course);
+assert.deepEqual(JSON.parse(saved).workshopV1,beforeZero.workshopV1);
+assert.deepEqual(JSON.parse(saved).mcuLab,beforeZero.mcuLab);
+assert.deepEqual(JSON.parse(saved).electronics,beforeZero.electronics);
+assert.equal(JSON.parse(saved).draft.edit,beforeZero.draft.edit+1);
+assert.equal(JSON.parse(saved).draft.body,beforeZero.draft.body);
+exported.text().then(md=>{for(const token of ['测量 <记录>','历史错答','零基础预备课','旧笔记'])assert.ok(md.includes(token),token)});
+console.log('OK:',zrows.length,'primer lessons, all traces, independent quizzes, prerequisites, retry and export');

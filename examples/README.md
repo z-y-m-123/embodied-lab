@@ -68,3 +68,10 @@ idf.py build
 3. 在 Trace 中保持采集时间 1000 ms、结束时间 1060 ms，先后用接收时间 1100 和 1101。对比拒绝边界，并解释为什么这条检查本身不足以证明可以驱动电机。
 
 将自己改动过的输入、预期、实际和误差原因写进项目页。脚本使用标准库，不连接串口、开发板或机器人。
+## 从零开始跑 C 程序
+
+在仓库根目录执行 `node examples/primer.cjs primer-c`，请使用尚不存在的输出目录。每个文件名由课程标识和参数组成。以 `gcc -std=c11 -Wall -Wextra primer-c/print-7.c -o first` 编译，运行 `./first` 应输出 7。Windows 的 UCRT64 终端可用 `-o first.exe`，再执行 `./first.exe`。首课有详细安装步骤。
+
+在有 Python 3、Node.js 和 GCC 的电脑执行 `python3 tests/primer.py`，会在临时目录编译全部输入组合，逐一比对终端输出。用 `node tests/flow.cjs` 核对网页进度、操作达成、错题重测与笔记导出。
+
+最后一课的 final-0 与 final-2 电脑程序输出相同。灯回线断开只发生在网页电路模型，无法靠桌面程序知道。stm32-hal-fragment.txt 需要放进生成的 STM32CubeF1 工程，与这些独立的桌面程序分开使用。
