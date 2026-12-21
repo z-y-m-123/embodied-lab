@@ -1,0 +1,70 @@
+/* Roadmap controls and canvas share the academy palette. */
+.edPanel.rmPage{width:100%;max-width:1130px;margin-top:26px}
+.rmPage [hidden]{display:none!important}
+.rmTop,.rmSwitch,.rmTabs,.rmBar,.rmTools,.rmGo,#rmDetail,.rmNode,.rmBoard button,.rmSwitch button{display:flex;align-items:center}
+.rmTop,.rmBar,#rmDetail{justify-content:space-between;gap:10px}
+.rmTop h1{margin:0;font-size:clamp(1.6rem,2.4vw,2.1rem)}
+.rmSwitch{border:1px solid var(--rim);border-radius:12px;padding:4px;background:var(--surface);gap:3px}
+.rmSwitch button,.rmTabs button{font-weight:600;line-height:1.5;padding:8px 15px;gap:8px;border-radius:8px;color:var(--quiet);font-size:.96rem}
+.rmSwitch .edIcon,.rmTools .edIcon{width:18px;height:18px}
+.rmSwitch [aria-pressed=true]{color:var(--link);background:var(--soft)}
+.rmTabs{margin:14px 0 17px;gap:8px;flex-wrap:wrap}
+.rmTabs button:hover,.rmSwitch button:hover,.rmTools button:hover{background:var(--shade)}
+.rmTabs button[aria-pressed=true]{background:var(--accent);color:white}
+.rmBoard{background:var(--surface);border:1px solid var(--rim);border-radius:18px;box-shadow:0 6px 18px #12305d06;overflow:hidden}
+.rmBar{padding:9px 20px;border-bottom:1px solid var(--rim)}
+.rmBar strong{font-size:.96rem}
+.rmTools,.rmGo{gap:7px}
+.rmTools button{justify-content:center;padding:0 9px;gap:7px;color:var(--quiet);font-size:.9rem;border-radius:7px;height:35px}
+#rmPercent{text-align:center;min-width:43px;font:500 .92rem/1.5 system-ui;font-variant-numeric:tabular-nums}
+#rmCanvas{position:relative;isolation:isolate;overflow:hidden;overflow:clip;height:clamp(368px,34vw,440px);background-color:var(--paper);background-image:radial-gradient(var(--rim) 1.1px,transparent 1.3px);background-size:18px 18px;touch-action:none;user-select:none;cursor:grab;-webkit-user-select:none}
+#rmCanvas:focus-visible{outline:2px solid var(--link);outline-offset:-3px}
+#rmWorld,#rmWorld>svg,#rmNodes{position:absolute;top:0;left:0;width:1px;height:1px;overflow:visible;transform-origin:0 0}
+#rmWorld>svg{pointer-events:none;fill:none;stroke-linecap:round}
+#rmWorld>svg path{stroke:color-mix(in srgb,var(--tone) 65%,var(--surface))}
+.rmC0{--tone:#2664ec}.rmC1{--tone:#038770}.rmC2{--tone:#804cd2}.rmC3{--tone:#cb5a06}
+.rmNode{position:absolute;top:0;left:0;justify-content:center;gap:9px;white-space:nowrap;border:1.5px solid var(--edge);color:var(--type);border-radius:13px;background:var(--surface);cursor:grab;box-shadow:0 3px 6px #13335708;--edge:color-mix(in srgb,var(--tone) 40%,var(--surface));--label:var(--tone);--tint:color-mix(in srgb,var(--tone) 9%,var(--surface))}
+html[data-dark=yes] .rmNode{--label:color-mix(in srgb,var(--tone) 50%,white);--tint:color-mix(in srgb,var(--tone) 22%,var(--surface))}
+.rmPage .rmNode:hover,.rmPage .rmNode:focus-visible,.rmNode[aria-pressed=true]{z-index:3;filter:none;border-color:var(--label);box-shadow:0 0 0 3px var(--edge)}
+#rmCanvas.rmMoving,#rmCanvas.rmMoving button{cursor:grabbing}
+.rmNode>*{pointer-events:none}
+.rmRoot{--tone:var(--accent);flex-direction:column;color:white;background:linear-gradient(120deg,var(--accent),var(--deep));border:0;gap:3px;font-size:1.16rem;box-shadow:0 7px 16px #17357922}
+.rmRoot .edIcon{width:25px;height:25px;stroke:white}
+.rmBranch{color:var(--label);background:var(--tint);font-size:1.03rem;gap:7px}
+.rmNode i{font:600 17px/20px system-ui;color:var(--label);width:21px;height:21px;border-radius:50%;background:var(--surface)}
+.rmLeaf b{font-size:1rem;font-weight:600}
+.rmLeaf small{font-weight:600;font-size:.84rem;color:var(--label)}
+.rmLeaf i{color:#bc5c05;background:#fff2df;font-size:14px;width:17px;height:17px;line-height:17px}
+.rmLeaf .rmDone{background:#d6f9e9;color:#006a51}
+.rmLeaf[aria-pressed=true]{color:var(--label);background:var(--tint)}
+#rmHint{text-align:center;background:var(--paper);padding:8px 18px 11px;font-size:.85rem;color:var(--quiet);text-wrap:balance}
+#rmDetail{padding:16px 24px 19px;border-top:1px solid var(--rim);gap:26px;min-height:118px}
+#rmDetail h3{font-size:1.12rem;line-height:1.55;margin:2px 0}
+#rmDetail p{font-size:1rem;line-height:1.65;max-width:48em;overflow-wrap:anywhere}
+#rmDetail small{color:var(--link);font-weight:600}
+.rmGo{flex:none;gap:18px}
+.rmNote{margin-top:12px;font-size:.92rem}
+@media(max-width:810px){
+ .rmPage{width:100%}.rmBar{padding:7px 14px}.rmTools span{display:none}
+ .rmTools{gap:1px}.rmTabs{gap:4px}.rmTabs button{font-size:.9rem;padding:8px 10px}
+ #rmCanvas{height:602px}.rmRoot{flex-direction:row;font-size:1.03rem;gap:8px}
+ .rmBranch,.rmLeaf b{font-size:.94rem}.rmLeaf{gap:4px}.rmLeaf small{font-size:.79rem}
+ #rmDetail{flex-wrap:wrap;gap:10px;padding:14px 18px}.rmGo{margin-left:auto}
+}
+@media(max-width:550px){
+ .edPanel.rmPage{margin-top:15px}.rmTop{gap:4px}.rmTop h1{font-size:1.37rem}
+ .rmSwitch button{padding:7px 9px;font-size:.89rem}.rmSwitch .edIcon{display:none}
+ .rmTabs{display:grid;grid-template-columns:1fr 1.18fr;gap:4px;margin:10px 0}
+ .rmTabs button{border:1px solid var(--rim);background:var(--surface);padding:7px 4px}
+ .rmBar{padding:6px 9px;gap:2px}.rmBar strong{font-size:.81rem}
+ .rmTools button{padding:0;width:32px}.rmTools .edIcon{width:17px}.rmTools output{font-size:.77rem}
+ #rmCanvas{height:clamp(465px,min(164vw,72svh),602px)}.rmBoard{border-radius:13px}
+ #rmHint{font-size:.78rem;padding:5px 12px 9px}.rmGo .edBtn{min-height:40px}
+}
+@media(max-width:360px){.rmTools button{width:27px}.rmTools #rmPercent{min-width:32px}.rmBar{padding-inline:5px}.rmBar strong{font-size:.76rem}}
+
+#rmCanvas.rmCompact .rmBranch{gap:4px}
+#rmCanvas.rmCompact .rmLeaf:has(i) b{font-size:.87rem}
+#rmCanvas.rmCompact .rmLeaf:has(i) small{font-size:.74rem}
+#rmCanvas.rmCompact .rmLeaf:has(i){gap:3px}
+@media(max-width:810px){#rmCanvas:not(.rmCompact){height:370px}}

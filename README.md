@@ -8,6 +8,15 @@
 
 [继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
+## 用思维导图安排学习
+
+打开[学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#road)，根据经验选择起点，也能在「学科全景」里选方向。比如已用 AI 跑通过 YOLO，可点「用 AI 调通过项目」里的「帧积压与延迟」，先看动手任务，再进入课程。右上角可切换回任务清单。
+
+- 单独拖课程可调整位置，拖分支会连同子节点一起移动。点击分支可以折叠和展开。
+- 拖空白处平移，滚轮、双指或加减按钮缩放。「全览」把可见节点放回视野，准星定位首个未完成任务。「重置」只恢复当前图在当前屏宽下的默认布局。
+- 用 Tab 选中节点，方向键移动，Shift 加方向键可加大步幅。用加减键缩放，0 显示全览，Enter 或空格选择节点。
+- 路线、宽屏和窄屏分别记住布局。显示偏好写入本机 joint-lab.v1 的 routeMapV1 字段，不跨浏览器同步。拖动不改变课序，测验和实操仍按原课程 ID 记录。
+
 ## 零基础预备课 · 从一个数字到一盏灯
 
 第一次写代码，先读[第一课](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/print)。可以从浏览器直接开始，课内另附 Windows x64 的 MSYS2 与 GCC 安装步骤。已有经验的同学可以从[预备课目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start)跳到需要补的部分。
@@ -56,7 +65,7 @@
 2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
 3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
 
-网站本地预览需同时保留 index.html、academy.js、academy.css、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
+网站本地预览需同时保留 index.html、academy.js、academy.css、road.js、road.css、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
 
 ## 先用浏览器跑一次闭环
 

@@ -167,9 +167,14 @@ function resources(){
  <h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],new URL(mcuSources[k]).hostname]))}</div><h2>项目资料</h2>${edList([[repo,'课程源码与示例','GitHub · 私有仓库'],[page,'学习路线文档','ChatGPT Page']])}`)
 }
 function edRoad(){
- const routeIndex=routes[learning.path]?learning.path:0;
- app.innerHTML=`<section class="edPanel"><a class="edCrumb" href="#home">电子学社</a><h1>学习路线</h1><p>按基础选择第一周的任务，逐步过渡到独立排错和整机项目。</p>
- <div class="options">${routes.map((r,i)=>'<button onclick="pathView('+i+')">'+r[0]+'</button>').join('')}</div><div id="planBody"></div><h2>阶段项目</h2><div class="edBox">${edList([['practice','首周实训','从延迟到选板'],['studio','五级项目','从灯键板到视觉停车'],['map','应用场景','移动机器人、云台、足式、飞行与机械臂'],['courses','技术栈总目录','按学习层次筛选'],['loop','机器人闭环图','从任务目标到反馈纠偏'],['test/mix','跨章测评','检查知识缺口']])}</div></section>`;pathView(routeIndex)
+ const i=routes[learning.path]?Number(learning.path):0;
+ app.innerHTML=`<section class="edPanel rmPage">
+ <div class="rmTop"><h1>学习路线</h1><div class="rmSwitch" role="group" aria-label="查看方式">
+ <button id="rmMapBtn" onclick="roadMode(false)">${edIcon('way')}思维导图</button>
+ <button id="rmListBtn" onclick="roadMode(true)">${edIcon('menu')}任务清单</button></div></div>
+ <div class="rmTabs" role="group" aria-label="选择学习起点">${[...routes.map(t=>t[0]),'学科全景'].map((name,k)=>'<button data-road="'+k+'" onclick="roadSelect('+k+')">'+name+'</button>').join('')}</div>
+ <div id="rmMain"></div><div id="planBody" hidden></div>
+ <h2>阶段项目</h2><div class="edBox">${edList([['practice','首周实训','从延迟到选板'],['studio','五级项目','从灯键板到视觉停车'],['map','应用场景','移动机器人、云台、足式、飞行与机械臂'],['courses','技术栈总目录','按学习层次筛选'],['loop','机器人闭环图','从任务目标到反馈纠偏'],['test/mix','跨章测评','检查知识缺口']])}</div></section>`;roadSelect(state.routeMapV1?.overview?routes.length:i)
 }
 const edPrefs={
  mode:['主题模式',['浅色','深色','跟随系统']],
@@ -221,6 +226,7 @@ function edMount(){
  });
 }
 function edNavigate(name){
+ roadDispose();
  edClose();
  const section=({start:'courses',unit:'courses',stm32:'courses',electronics:'courses',inside:'labs',trace:'labs',loop:'road',practice:'road',map:'studio',quiz:'studio',bench:'labs',drive:'labs',lab:'labs',test:'me',tests:'me',notes:'me'})[name]||name;
  document.querySelectorAll('#edHead a').forEach(a=>a.classList.toggle('edActive',a.hash==='#'+section));

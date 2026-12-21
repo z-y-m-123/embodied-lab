@@ -25,6 +25,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'studio.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'primer.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'academy.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'road.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -361,3 +362,41 @@ assert.equal(context.document.documentElement.dataset.snippet,'light');
 delete preferences.appearanceV1;
 assert.deepEqual(preferences,prevState);
 console.log('OK:',areas.length,'subjects,',indexed.length,'unique searchable entries, catalog, navigation and preference isolation');
+
+// Map grouping must never replace lesson identity or redefine completion.
+const preRoad=JSON.parse(saved);
+for(let i=0;i<=run('routes.length');i++){
+ const data=JSON.parse(run('JSON.stringify(roadModel('+i+'))'));
+ assert.deepEqual(data.groups.flatMap(g=>g.items),data.items);
+ if(data.plan){
+  assert.deepEqual(data.days.map(d=>d.key),data.plan[3]);
+  for(const day of data.days){
+   assert.equal(day.href,'unit/'+day.key);
+   assert.equal(day.done,preRoad.course.scores[day.key]===0&&!!preRoad.course.done[day.key]);
+   assert.ok(indexed.includes(day.href));
+  }
+  run('roadSelect('+i+');roadMode(true)');
+  for(const d of data.days)assert.ok(element('#planBody').innerHTML.includes('href="#'+d.href+'"'));
+  run('roadMode(false)');
+  assert.match(element('#rmMain').innerHTML,/id="rmCanvas"/);
+ }else{
+  assert.deepEqual(data.items.map(d=>d.key).sort(),areas.map(a=>a[0]).sort());
+  assert.ok(data.items.every(d=>indexed.includes(d.extra)));
+ }
+ for(const [w,h] of [[330,552],[689,602],[1100,440]]){
+  const points=run('roadLayout(roadModel('+i+'),'+(w<730)+')');
+  assert.equal(new Set(points.map(t=>t.key)).size,points.length);
+  const cam=run('roadFit(roadLayout(roadModel('+i+'),'+(w<730)+'),'+w+','+h+')');
+  for(const t of points){
+   assert.ok(cam.x+(t.x-t.w/2)*cam.z>=0&&cam.x+(t.x+t.w/2)*cam.z<=w);
+   assert.ok(cam.y+(t.y-t.h/2)*cam.z>=0&&cam.y+(t.y+t.h/2)*cam.z<=h);
+   for(const u of points)if(u!==t)assert.ok(Math.abs(t.x-u.x)>=(t.w+u.w)/2||Math.abs(t.y-u.y)>=(t.h+u.h)/2,t.label+' overlaps '+u.label);
+  }
+ }
+}
+const magnified=run('roadZoom({z:1,x:30,y:20},1.2,200,150)');
+assert.equal((200-magnified.x)/magnified.z,170);
+assert.equal((150-magnified.y)/magnified.z,130);
+for(const key of ['scores','read','done','round'])assert.deepEqual(JSON.parse(saved).course[key],preRoad.course[key]);
+for(const key of ['draft','notes','appearanceV1'])assert.deepEqual(JSON.parse(saved)[key],preRoad[key]);
+console.log('OK: roadmap identity, map/list progress, subjects, responsive geometry and zoom anchor');
