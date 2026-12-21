@@ -1,7 +1,7 @@
 // Companion lessons. Keep IDs independent of the original course and electronics trials.
 const mcuSources={
   "chip": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
-  "ref": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+  "ref": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-microcontrollers-stmicroelectronics.pdf",
   "ds": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
   "timer": "https://www.st.com/resource/en/application_note/an4776-generalpurpose-timer-cookbook-for-stm32-microcontrollers-stmicroelectronics.pdf",
   "mx": "https://www.st.com.cn/zh/development-tools/stm32cubemx.html",
@@ -463,7 +463,7 @@ function stm32(id){
  if(['cube','pwm','clock'].includes(id))widget+=smClockPanel;
  if(id==='cube')widget=smRecipe+widget;
  if(['route','layout','review','schematic','joint'].includes(id))widget='<div class="kitDesk"><section><h3>原理图 · 灯键扩展板</h3>'+smCircuit+'<p>PB0 输出高电平，电流从 R1 流向 D1。按钮闭合时 PB1 接地，外部上拉 R2 限制电流。D1 的 A、K 要与实际封装编号对应。</p><details><summary>先自己回答三个问题</summary><p>拔掉 R2 后，PB1 在松开时还能保证高电平吗？把 D1 反装后 PB0 还有波形吗？J1 上下翻转后哪条电源网最危险？</p><p>若无其他上拉，输入可能悬空。反装时一般仍有输出波形，灯却不亮。反插导致引脚错接，先断电核对四根线。</p></details></section><section id="pcbLab">'+smBoard()+'</section></div>';
- app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#stm32">← STM32 与 Arduino 目录</a><span>${smSections.find(g=>i>=g[0]&&i<g[1])[2]}　${two(i+1)} / ${smRows.length}</span></div><h1>${r[1]}</h1><p>${r[3]}</p>
+ app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#stm32">← STM32 与 Arduino 目录</a><span>${smSections.find(g=>i>=g[0]&&i<g[1])[2]}　${two(i+1)} / ${smRows.length}</span></div><h1>${r[1]}</h1><p>${r[3]}</p>${swSheet('stm32',id)}${['blink','cube','pins'].includes(id)?swNav('inside'):''}
  <div class="kitLinks">${r[10].split(' ').map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+mcuSources[k]+'">'+(mcuLabels[k]||'STM32'+k.toUpperCase())+' ↗</a>').join('')}</div>
  ${i>=6&&i<24?'<div class="smSafe">先断电改线，使用同一参考地。STM32 实验仅接 3.3 V 逻辑，外设分开搭建。不要把电机、电池或 5 V 信号直接接到 IO。</div>':''}
  <section class="kitPiece"><h3>01　${i>=20&&i<24?'图纸与约束':'准备与接线'}</h3><p>${r[4]}</p><h3>02　${arduino?'在 Arduino IDE 中操作':i>=20?'在嘉立创 EDA 中操作':'动手配置'}</h3><p>${r[5]}</p>

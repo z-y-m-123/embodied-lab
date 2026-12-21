@@ -22,6 +22,7 @@ const context=vm.createContext({document:{querySelector:element,querySelectorAll
 const run=code=>vm.runInContext(code,context);
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'electronics.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'mcu.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'studio.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -194,3 +195,64 @@ assert.equal(run('JSON.stringify(learning.scores)'),original);
 assert.deepEqual(JSON.parse(saved).draft,fixture.draft);
 exported.text().then(md=>assert.ok(md.includes('PB0 对照封装 18')&&md.includes('旧笔记')));
 console.log('OK:',units.length,'MCU lessons, pin map, conflicts, clock, PCB and evidence');
+
+// Stable old progress and independent workshop state, including an active note edit.
+const beforeWorkshop=JSON.parse(saved);
+const incidentIds=run('swIds.slice()');
+assert.deepEqual(Array.from(run("swLevels.flatMap(t=>t[5].split(' '))")),Array.from(incidentIds));
+run("location.hash='#studio';render()");
+assert.match(element('#app').innerHTML,/视觉停车/);
+run("location.hash='#inside';render();swGpio('set')");
+assert.match(element('#swGpio').innerHTML,/未执行/);
+run("swGpio('clock');swGpio('set')");
+assert.match(element('#swGpio').innerHTML,/高阻/);
+run("swGpio('mode')");
+assert.match(element('#swGpio').innerHTML,/约 1.4 mA/);
+run("swGpio('wire')");
+assert.match(element('#swGpio').innerHTML,/没有回路/);
+run("swGpio('wire');swGpio('low')");
+assert.match(element('#swGpio').innerHTML,/0 V/);
+run("swLayers.forEach((_,i)=>swLayer(i));swParts.forEach((_,i)=>swPart(i))");
+run("list.forEach(t=>swSheet('unit',t.id));smRows.forEach(t=>swSheet('stm32',t[0]));kitRows.forEach(t=>swSheet('electronics',t[0]))");
+run("state.draft.edit=0;swDraft('sheets','unit-4-3','表笔 <脚号>');swNote('sheets','unit-4-3');swDraft('boards','lamp','纸样已审')");
+assert.equal(run('state.draft.edit'),1);
+assert.match(run("swSheet('unit','4-3')"),/&lt;脚号&gt;/);
+for(const id of incidentIds)for(const v of [0,1]){
+ run("location.hash='#studio/"+id+v+"';render();swFix("+v+")");
+ assert.ok(!run('swCurrent.a.fixed'));
+ const probes=run('swCurrent.c.points.map((_,i)=>i)');
+ assert.ok(run('swCurrent.f[3].length>=2'));
+ assert.ok(run('swCurrent.f[3].some(i=>swCurrent.f[2][i])'));
+ run("swProbe(0);state=JSON.parse(localStorage.getItem(key));render()");
+ assert.ok(run("swCurrent.a.seen.includes(0)"));
+ for(const i of probes)run('swProbe('+i+')');
+ if(id==='pulse'){run('swProbe(2)');assert.match(element('#swPanel').innerHTML,/200 µs/)}
+ run('swFix('+(1-v)+');swHint()');
+ assert.ok(!run('swCurrent.a.fixed'));
+ assert.equal(run('swCurrent.a.errors'),1);
+ run('swFix('+v+')');
+ assert.equal(run('swCurrent.a.fixed'),true);
+ element('#swNum').value=String(run('swCurrent.f[6]'));
+ run('swAnswer()');assert.ok(!run('swCurrent.a.pass'));
+ run('swCurrent.f[3].forEach(i=>swProbe(i))');
+ element('#swNum').value='-9999';run('swAnswer()');
+ assert.equal(run('swCurrent.a.errors'),2);assert.ok(!run('swCurrent.a.pass'));
+ element('#swNum').value=String(run('swCurrent.f[6]'));run('swAnswer()');
+ assert.equal(run('swCurrent.a.pass'),true);
+ if(id==='lamp'&&v===0){
+   run("location.hash='#studio/lamp';render()");
+   assert.equal(run('swCurrent.a.pass'),true);
+   assert.equal(run('swNext()'),'lamp1');
+ }
+ run('swSaveReport();swSaveReport()');
+}
+assert.equal(run('swCount()'),incidentIds.length*2);
+assert.equal(run('state.notes.length'),beforeWorkshop.notes.length+1+incidentIds.length*2);
+assert.equal(run("state.notes[state.draft.edit].title"),beforeWorkshop.notes[0].title);
+assert.equal(run("state.draft.body"),fixture.draft.body);
+run("swRestart();download()");
+assert.equal(run('swCount()'),incidentIds.length*2);
+assert.deepEqual(JSON.parse(saved).course,beforeWorkshop.course);
+assert.deepEqual(JSON.parse(saved).mcuLab,beforeWorkshop.mcuLab);
+exported.text().then(md=>{for(const token of ['PB0 对照封装 18','旧笔记','表笔 <脚号>','纸样已审','模拟排错'])assert.ok(md.includes(token),token)});
+console.log('OK:',incidentIds.length*2,'failure replays, evidence gates, transfer, restart, old progress, note identity and export');

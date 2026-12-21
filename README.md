@@ -2,6 +2,20 @@
 
 [继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
+## 从一盏灯到视觉停车
+
+打开[工程实训](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio)。第一次学习可从 [PB0 芯片内部实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#inside)开始。用过 AI 跑通项目的同学可以先做[独立排错](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/lamp0)。在同一台设备上选测点、比较读数、只改一处、回到原位复测，再算一道换条件的题。完成后可以把前后读数和结论存成技术笔记。
+
+| 项目 | 要证明的能力 | 两组练习 |
+| --- | --- | --- |
+| 灯键扩展板 | 分开检查程序、引脚、负载 | [输出](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/lamp0) · [按键](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/key0) |
+| 双路采样器 | 把表笔读数和内存内容对应起来 | [分压](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/volt0) · [DMA](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/buffer0) |
+| 轮速反馈台 | 用波形与实际计数检查比例和方向 | [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/pulse0) · [轮速](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/wheel0) |
+| 机器人接口板 | 追查封装、焊盘、设备树和实际总线 | [审图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/layout0) · [Linux](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/linux0) |
+| 视觉停车 | 区分消息没收到、收到太晚与动作未完成 | [ROS 2](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/topic0) · [帧龄](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/age0) |
+
+每组含 A、B 两台单故障模拟设备。读数是教学回放，PB0 电流采用理想模型。工程项目的作品由学习者自行核验。各节的六步练习可以单独记草稿。新记录保存在原浏览器数据的 workshopV1 下，使用固定的案例和故障名作为键。不要重排 A、B 或复用旧故障名。重练保留曾经通过的标记，详细过程请先保存到笔记。已有题目、错题和实操记录独立统计。
+
 ## STM32、CubeIDE 与 PCB 实操
 
 [控制板目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32)以立创地阔星 STM32F103C8T6、LQFP48 和 STM32CubeF1 HAL 为例。专题独立编号，答题状态保存在原记录的 mcuLab 字段。原来的章节顺序、随堂测验与电子实验标识保持不变。
@@ -21,7 +35,7 @@
 2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
 3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
 
-网站本地预览需同时保留 index.html、electronics.js、electronics.css、mcu.js、mcu.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
+网站本地预览需同时保留 index.html、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
 
 ## 先用浏览器跑一次闭环
 
@@ -80,11 +94,13 @@
 
 ## 本地实验与自检
 
-[实验目录](examples/README.md)包含 13 个章节 Python 示例、2 个跨章仿真和 [ROS 2 三终端练习](examples/08.md)。先运行 `python examples/01.py`，把最后一个时间戳从 45 改成 30，比较异常间隔和平均频率。用[实验模板](examples/experiment.md)记录预测与实际输出。练习可以复制到单独目录，保留原始示例做对照。
+[实验目录](examples/README.md)包含 13 个章节 Python 示例、2 个跨章仿真、[工程台读数复算](examples/workshop.py)和 [ROS 2 三终端练习](examples/08.md)。先运行 `python examples/01.py`，把最后一个时间戳从 45 改成 30，比较异常间隔和平均频率。用[实验模板](examples/experiment.md)记录预测与实际输出。练习可以复制到单独目录，保留原始示例做对照。
 
 更新课程后，在仓库根目录执行 `python tests/verify_course.py`。它会检查所有课程链接与旧版题目映射、每题选项和解析是否齐全，以及网页示例和文件是否一致。ROS 2 的收发结果需要在装有相应环境的终端验证。
 
 运行 `python examples/closed_loop.py` 可复现网页的四组对照实验。运行 `node tests/flow.cjs`（Node 20 或更高版本）检查旧进度、计分、导出和仿真，并与 Python 结果交叉核对。无需安装第三方包。
+
+执行 `python3 examples/workshop.py` 复算电流、脉宽、DMA 和帧龄。执行 `python3 tests/workshop.py` 检查错误输入与边界。网页流程测试也会逐台检查证据不足、修复前后对照、错答再试、刷新、笔记编辑位置和 Markdown 导出。
 
 ## 课程维护
 
@@ -94,7 +110,7 @@
 
 选择「暂时不确定」会把题目加入复习。已读、最近一次答题结果、实操自评分别统计。在技术笔记中记录自己的预测、实际结果和下一次只改的变量。进度只保存在当前浏览器和站点，换设备或清理数据前请导出 Markdown。导出文件可作为私有仓库里的学习日志。
 
-仓库根目录的 `index.html` 是完整静态网页。下载后可直接打开，也可在该目录执行 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开 http://127.0.0.1:8000/ 。在线版和本地版的学习记录独立。网页没有自动同步 GitHub 的功能。
+仓库根目录的 `index.html` 是静态网页入口。连同上述脚本和样式一起下载后可直接打开，也可在该目录执行 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开 http://127.0.0.1:8000/ 。在线版和本地版的学习记录独立。网页没有自动同步 GitHub 的功能。
 
 # 附录 · 五个应用场景
 
