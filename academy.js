@@ -174,7 +174,7 @@ function edRoad(){
  <button id="rmListBtn" onclick="roadMode(true)">${edIcon('menu')}任务清单</button></div></div>
  <div class="rmTabs" role="group" aria-label="选择学习起点">${[...routes.map(t=>t[0]),'学科全景'].map((name,k)=>'<button data-road="'+k+'" onclick="roadSelect('+k+')">'+name+'</button>').join('')}</div>
  <div id="rmMain"></div><div id="planBody" hidden></div>
- <h2>阶段项目</h2><div class="edBox">${edList([['practice','首周实训','从延迟到选板'],['studio','五级项目','从灯键板到视觉停车'],['map','应用场景','移动机器人、云台、足式、飞行与机械臂'],['courses','技术栈总目录','按学习层次筛选'],['loop','机器人闭环图','从任务目标到反馈纠偏'],['test/mix','跨章测评','检查知识缺口']])}</div></section>`;roadSelect(state.routeMapV1?.overview?routes.length:i)
+ <h2>阶段项目</h2><div class="edBox">${edList([['practice','基础实训','从延迟到选板'],['studio','五级项目','从灯键板到视觉停车'],['map','应用场景','移动机器人、云台、足式、飞行与机械臂'],['courses','技术栈总目录','按学习层次筛选'],['loop','机器人闭环图','从任务目标到反馈纠偏'],['test/mix','跨章测评','检查知识缺口']])}</div></section>`;roadSelect(state.routeMapV1?.overview?routes.length:i)
 }
 const edPrefs={
  mode:['主题模式',['浅色','深色','跟随系统']],

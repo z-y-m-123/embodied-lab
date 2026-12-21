@@ -111,8 +111,8 @@ answers.forEach(([a,b],i)=>{
 run('fieldNote(0,{});download()');
 assert.deepEqual(JSON.parse(saved).draft,fixture.draft);
 assert.equal(JSON.parse(saved).notes.at(-1).title,'旧笔记');
-exported.text().then(md=>assert.ok(md.includes('首周实训')&&md.includes('65 ms')&&md.includes('逐帧排查')));
-console.log('OK: event-by-event comparison, session switching, first-week practice, preserved draft and notes');
+exported.text().then(md=>assert.ok(md.includes('基础实训')&&md.includes('65 ms')&&md.includes('逐帧排查')));
+console.log('OK: event-by-event comparison, session switching, foundation practice, preserved draft and notes');
 
 // The retry list must include misses acquired while revisiting another quiz.
 run('learning.scores={"1-5":3,"8-2":1};test("retry",true);respond("1-5",order.indexOf(0),"runQ");advance()');
@@ -345,7 +345,7 @@ for(const [slug,name,,,first,links,,lab] of areas){
 assert.match(showRoute('courses'),/技术栈总目录/);
 for(const id of ids)assert.ok(element('#catalog').innerHTML.includes('#unit/'+id+'"'),id);
 assert.match(showRoute('loop'),/小车怎么知道/);
-assert.match(showRoute('road'),/首周实训/);
+assert.match(showRoute('road'),/基础实训/);
 assert.match(showRoute('resources'),/嘉立创 EDA/);
 assert.match(showRoute('me'),/技术笔记/);
 assert.match(run("edResults('pwm')"),/#stm32\/pwm/);
@@ -365,20 +365,31 @@ console.log('OK:',areas.length,'subjects,',indexed.length,'unique searchable ent
 
 // Map grouping must never replace lesson identity or redefine completion.
 const preRoad=JSON.parse(saved);
+const previousLayout={overview:false,list:false,layouts:{'car-wide':{selected:'1-5',offset:{'1-5':[18,-10]},fold:['group1'],cam:{z:1.2,cx:530,cy:207}}}};
+run('state.routeMapV1='+JSON.stringify(previousLayout));
 for(let i=0;i<=run('routes.length');i++){
  const data=JSON.parse(run('JSON.stringify(roadModel('+i+'))'));
  assert.deepEqual(data.groups.flatMap(g=>g.items),data.items);
  if(data.plan){
-  assert.deepEqual(data.days.map(d=>d.key),data.plan[3]);
-  for(const day of data.days){
-   assert.equal(day.href,'unit/'+day.key);
-   assert.equal(day.done,preRoad.course.scores[day.key]===0&&!!preRoad.course.done[day.key]);
-   assert.ok(indexed.includes(day.href));
+  assert.deepEqual(data.lessons.map(d=>d.key),data.plan[3]);
+  for(const step of data.lessons){
+   assert.equal(step.href,'unit/'+step.key);
+   assert.equal(step.done,preRoad.course.scores[step.key]===0&&!!preRoad.course.done[step.key]);
+   assert.ok(indexed.includes(step.href));
+  }
+  const noSchedule=/首周|第[ 0-9一二三四五六七八九十–-]+(?:天|周(?!期)|个月)|20–40 分钟/;
+  for(const [k,item] of data.items.entries()){
+   assert.equal(item.tag,'第 '+(k+1)+' 步');
+   assert.doesNotMatch(run('roadDetail(roadModel('+i+').items['+k+'])'),noSchedule);
   }
   run('roadSelect('+i+');roadMode(true)');
-  for(const d of data.days)assert.ok(element('#planBody').innerHTML.includes('href="#'+d.href+'"'));
+  const checklist=element('#planBody').innerHTML;
+  assert.doesNotMatch(checklist,noSchedule);
+  assert.deepEqual([...checklist.matchAll(/<small>(第 \d+ 步)<\/small>|<b>(第 \d+ 步) ·/g)].map(h=>h[1]||h[2]),data.items.map(t=>t.tag));
+  for(const d of data.lessons)assert.ok(element('#planBody').innerHTML.includes('href="#'+d.href+'"'));
   run('roadMode(false)');
   assert.match(element('#rmMain').innerHTML,/id="rmCanvas"/);
+  assert.doesNotMatch(element('#rmMain').innerHTML,noSchedule);
  }else{
   assert.deepEqual(data.items.map(d=>d.key).sort(),areas.map(a=>a[0]).sort());
   assert.ok(data.items.every(d=>indexed.includes(d.extra)));
@@ -397,6 +408,7 @@ for(let i=0;i<=run('routes.length');i++){
 const magnified=run('roadZoom({z:1,x:30,y:20},1.2,200,150)');
 assert.equal((200-magnified.x)/magnified.z,170);
 assert.equal((150-magnified.y)/magnified.z,130);
+assert.deepEqual(JSON.parse(saved).routeMapV1.layouts,previousLayout.layouts);
 for(const key of ['scores','read','done','round'])assert.deepEqual(JSON.parse(saved).course[key],preRoad.course[key]);
 for(const key of ['draft','notes','appearanceV1'])assert.deepEqual(JSON.parse(saved)[key],preRoad[key]);
 console.log('OK: roadmap identity, map/list progress, subjects, responsive geometry and zoom anchor');

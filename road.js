@@ -1,4 +1,5 @@
 // The map stores geometry and navigation only. Progress always comes from the course.
+const roadGuidance='按自己的节奏选学，可以跳过熟悉的步骤。答对测验并标记实操完成后，该课计入进度。';
 const roadNames={
  '1-5':'目标与反馈','2-5':'刻度与速度','1-6':'循环与边界','3-5':'传感器分压','4-3':'PWM 与编码器','9-6':'车轮里程计','14-5':'过期指令',
  '8-1':'ROS 2 话题','13-3':'帧积压与延迟','6-6':'时钟偏差','10-5':'标定误差','13-5':'算力选型','8-8':'回调阻塞',
@@ -16,16 +17,16 @@ const roadOverview=()=>['code','math','circuit','mcu','linux','mechanics','contr
 });
 function roadModel(i){
  const [key,label,groups,projects,links]=roadGroups[i],plan=routes[i];
- const days=plan?plan[3].map((id,k)=>{
+ const lessons=plan?plan[3].map((id,k)=>{
   const row=getLesson(id).row;
   const status=learning.scores[id]===0?(learning.done[id]?'已完成':'待实操'):learning.scores[id]>0?'待复习':learning.read[id]?'已读':'未开始';
-  return {key:id,label:roadNames[id]||row[0],title:row[0],desc:row[3],href:'unit/'+id,status,tag:'第 '+(k+1)+' 天',done:status==='已完成'};
+  return {key:id,label:roadNames[id]||row[0],title:row[0],desc:row[3],href:'unit/'+id,status,tag:'第 '+(k+1)+' 步',done:status==='已完成'};
  }):[];
- const items=plan?[...days,...projects.map((label,k)=>({
-  key:'project'+k,label,tag:k?'4–6 周':'2–3 周',title:label,desc:plan[4+k],href:links[k],project:true
+ const items=plan?[...lessons,...projects.map((label,k)=>({
+  key:'project'+k,label,tag:'第 '+(lessons.length+k+1)+' 步',title:label,desc:plan[4+k],href:links[k],project:true
  }))]:roadOverview();
  const cuts=plan?[0,2,4,7,9]:[0,2,5,7,9];
- return {key,label,items,plan,days,first:items.find(n=>!n.done),groups:groups.map((label,j)=>({
+ return {key,label,items,plan,lessons,first:items.find(n=>!n.done),groups:groups.map((label,j)=>({
   key:'group'+j,label,items:items.slice(cuts[j],cuts[j+1])
  }))};
 }
@@ -44,7 +45,7 @@ function roadSelect(i){
  $('#rmMapBtn').setAttribute('aria-pressed',!list);
  $('#rmListBtn').setAttribute('aria-pressed',list);
  $('#planBody').hidden=!list||!m.plan;
- if(m.plan)pathView(i);else save();
+ if(m.plan)pathView(i,m);else save();
  if(list){
   main.innerHTML=m.plan?'':m.groups.map(g=>'<h2>'+g.label+'</h2><div class="edBox">'+edList(g.items.map(n=>[n.href,n.title,n.desc]))+'</div>').join('');
   return
@@ -63,17 +64,17 @@ function roadTool(k,title,caption=''){
 }
 function roadDetail(n){
  const side=n.extra?'<a href="#'+n.extra+'">第一课</a>':'';
- return '<div><small>'+[n.tag,n.status,n.status?'20–40 分钟':''].filter(Boolean).join('　·　')+'</small><h3>'+safe(n.title)+'</h3><p>'+safe(n.desc)+'</p></div><div class="rmGo">'+side+'<a class="edBtn filled" href="#'+n.href+'">'+(n.extra?'进入学科':n.project?'打开练习':n.done?'回顾课程':'进入课程')+'</a></div>'
+ return '<div><small>'+[n.tag,n.status].filter(Boolean).join('　·　')+'</small><h3>'+safe(n.title)+'</h3><p>'+safe(n.desc)+'</p></div><div class="rmGo">'+side+'<a class="edBtn filled" href="#'+n.href+'">'+(n.extra?'进入学科':n.project?'打开练习':n.done?'回顾课程':'进入课程')+'</a></div>'
 }
 function roadShell(m){
- const done=m.days.filter(d=>d.done).length;
+ const done=m.lessons.filter(d=>d.done).length;
  return `<div class="rmBoard">
- <div class="rmBar"><strong>${m.plan?'首周已完成 '+done+' / '+m.days.length:'九大学习方向'}</strong>
+ <div class="rmBar"><strong>${m.plan?'课程已完成 '+done+' / '+m.lessons.length:'九大学习方向'}</strong>
  <div class="rmTools">${roadTool('minus','缩小')}<output id="rmPercent" aria-label="缩放比例">100%</output>${roadTool('plus','放大')}${roadTool('fit','适应画布','<span>全览</span>')}${roadTool('focus',m.plan?'定位下一项':'定位起点')}${roadTool('reset','恢复本图默认布局','<span>重置</span>')}</div></div>
  <div id="rmCanvas" role="region" tabindex="0" aria-label="可拖动的学习路线" aria-describedby="rmHint"><div id="rmWorld"><svg aria-hidden="true"></svg><div id="rmNodes"></div></div></div>
  <div id="rmHint">拖动节点或画布 · 滚轮或双指缩放 · 点分支折叠 · 点课程看任务</div>
  <div id="rmDetail" aria-live="polite">${roadDetail(m.first)}</div></div>
- <p class="rmNote">${m.plan?(m.key==='car'?'第一次写程序？先学<a href="#start/print">零基础预备课</a>。':'')+'答对测验并标记实操完成后，首周进度才会增加。':'选择一个方向查看课程，或从第一课开始。'}布局保存在当前浏览器。</p>`
+ <p class="rmNote">${m.plan?(m.key==='car'?'第一次写程序？先学<a href="#start/print">零基础预备课</a>。':'')+roadGuidance:'选择一个方向查看课程，或从第一课开始。'}布局保存在当前浏览器。</p>`
 }
 
 // Positions are in diagram coordinates. Zooming and panning never change them.
