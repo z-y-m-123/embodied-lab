@@ -8,6 +8,19 @@
 
 [继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
+## 从一行程序到实时控制
+
+打开[零基础实践主线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#path)，可以按 C 语言、电路、仪器、STM32、嘉立创 PCB、实时系统、机器人控制的顺序做实验。点开学科全景的节点或从课程中心进入学科，可按专题展开。建设中的条目不计入已开课程。
+
+| 动手课 | 你要证明什么 |
+| --- | --- |
+| [分频与计数](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/tick) | 两套计数参数可以得到同一个周期 |
+| [PWM 与示波器](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/pulse) | 保持周期，改变高电平的宽度 |
+| [任务调度](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/rtos) | 区分主动分段、优先级抢占和计算过载 |
+| [消息与过期](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/mail) | 解释为什么最后收到的目标也可能已经失效 |
+
+实验使用浏览器模型。FreeRTOS 片段需要目标工程，桌面比对使用[独立 C 模型](examples/rtos_trace.c)。本地测试需要 C11 编译器 cc。验收记录与每题历次作答按课程和题目名称标识独立存入 joint-lab.v1 的 guideV1 字段。通过测验与复习页可重练，实验页可将当前记录保存到技术笔记。
+
 ## 用思维导图安排学习
 
 打开[学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#road)，根据经验选择起点，也能在「学科全景」里选方向。比如已用 AI 跑通过 YOLO，可点「用 AI 调通过项目」里的「帧积压与延迟」，先看动手任务，再进入课程。右上角可切换回任务清单。
@@ -65,7 +78,7 @@
 2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
 3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
 
-网站本地预览需同时保留 index.html、academy.js、academy.css、road.js、road.css、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
+网站本地预览需同时保留 index.html、academy.js、academy.css、road.js、road.css、pathways.js、pathways.css、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
 
 ## 先用浏览器跑一次闭环
 

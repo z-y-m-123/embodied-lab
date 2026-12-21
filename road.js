@@ -50,7 +50,7 @@ function roadSelect(i){
   main.innerHTML=m.plan?'':m.groups.map(g=>'<h2>'+g.label+'</h2><div class="edBox">'+edList(g.items.map(n=>[n.href,n.title,n.desc]))+'</div>').join('');
   return
  }
- main.innerHTML=roadShell(m);
+ main.innerHTML=roadShell(m)+(m.plan?'':'<div id="ptOutline"></div>');
  if(main.querySelector('#rmCanvas')?.addEventListener)roadCanvas(m);
 }
 const roadIcons={
@@ -149,6 +149,7 @@ function roadCanvas(m){
   view.selected=n.key;
   for(const [key,el] of parts)if(byKey(key).item)el.setAttribute('aria-pressed',String(key===n.key));
   $('#rmDetail').innerHTML=roadDetail(n.item);
+  if(!m.plan)$('#ptOutline').innerHTML='<h2>'+n.item.title+' · 知识树</h2>'+pathTree(n.key);
  }
  function fold(g,closed){
   view.fold=view.fold.filter(k=>k!==g.key);

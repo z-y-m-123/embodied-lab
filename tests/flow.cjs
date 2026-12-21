@@ -26,6 +26,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'primer.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'academy.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'road.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -322,7 +323,7 @@ console.log('OK:',zrows.length,'primer lessons, all traces, independent quizzes,
 // The new subject routes are views of existing lessons, never a second progress index.
 const areas=JSON.parse(run('JSON.stringify(edAreas)'));
 const indexed=run('edItems().map(t=>t[0])');
-assert.equal(new Set(indexed).size,ids.length+units.length+zrows.length+kits.length+incidentIds.length);
+assert.equal(new Set(indexed).size,ids.length+units.length+zrows.length+kits.length+incidentIds.length+run('Object.keys(guides).length'));
 assert.equal(new Set(areas.map(a=>a[0])).size,9);
 const showRoute=path=>{
  run("location.hash="+JSON.stringify('#'+path)+";render()");
@@ -412,3 +413,59 @@ assert.deepEqual(JSON.parse(saved).routeMapV1.layouts,previousLayout.layouts);
 for(const key of ['scores','read','done','round'])assert.deepEqual(JSON.parse(saved).course[key],preRoad.course[key]);
 for(const key of ['draft','notes','appearanceV1'])assert.deepEqual(JSON.parse(saved)[key],preRoad[key]);
 console.log('OK: roadmap identity, map/list progress, subjects, responsive geometry and zoom anchor');
+
+// Check the learning tree against the full catalog, including every older lesson.
+const legacyBeforeLabs=JSON.parse(saved);
+assert.match(showRoute('path'),/七个环节/);
+const treeLinks=run("edAreas.flatMap(([k])=>pathTopics[k].flatMap(g=>g[2].split(' ').map(pathURL)))");
+assert.deepEqual([...new Set(treeLinks)].sort(),[...indexed].sort());
+assert.match(showRoute('courses/mcu'),/建设中/);
+assert.match(run("edResults('FreeRTOS')"),/#guide\/rtos/);
+const answersByLab={tick:[15,499,16],pulse:[750,1000],rtos:[8,2,2],mail:[19,6,1]};
+for(const [id,inputs] of Object.entries(answersByLab)){
+ const page=showRoute('guide/'+id);
+ assert.ok(page.includes('对照代码')&&page.includes('查原始资料'));
+ assert.ok(!page.includes('undefined'));
+ run("labProve('"+id+"')");
+ assert.ok(!run("state.guideV1?.['"+id+"']?.proof"));
+ inputs.forEach((x,j)=>run("labSet('"+id+"',"+j+","+x+")"));
+ run("labProve('"+id+"')");
+ const qs=run("guides."+id+".questions");
+ qs.forEach((q,k)=>{
+  const choose=a=>run("labAnswer('"+id+"',"+k+","+a+")");
+  assert.ok(q[4].length>8);
+  choose((q[3]+1)%q[2].length);
+  assert.equal(run("labStatus('"+id+"')"),'待复习');
+  choose(q[3]);
+ });
+ assert.equal(run("labStatus('"+id+"')"),'已通过');
+ assert.ok(run("labRecord('"+id+"')").includes('历次作答'));
+}
+run("labSave('rtos',{});download()");
+const currentLabs=JSON.parse(saved);
+assert.deepEqual(currentLabs.notes.slice(1),legacyBeforeLabs.notes);
+for(const k of ['course','draft','routeMapV1','appearanceV1','mcuLab','electronics','workshopV1'])
+ assert.deepEqual(currentLabs[k],legacyBeforeLabs[k]);
+exported.text().then(md=>assert.ok(md.includes('实践主线')&&md.includes('优先级抢占')&&md.includes('历次作答')));
+assert.equal(run('labTimer(7,999,250).duty'),25);
+assert.equal(run('labTimer(7,499,750).duty'),100);
+assert.equal(run('labMail(18,6,1).valid'),true);
+assert.equal(run('labMail(19,6,1).valid'),false);
+assert.equal(run('labTrace(8,2,0).late'),2);
+assert.equal(run('labTrace(8,2,2).late'),0);
+assert.equal(run('labTrace(8,6,2).late'),4);
+const traceTemp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'trace-'));
+try{
+ const exe=path.join(traceTemp,'trace');
+ execFileSync('cc',['-std=c11','-Wall','-Wextra','-Werror',path.join(root,'examples/rtos_trace.c'),'-o',exe]);
+ for(const duration of [0,1,2,7,8,13,14])for(const cost of [1,2,4,5,6,7]){
+  const rows=execFileSync(exe,[String(duration),String(cost)],{encoding:'utf8'}).trim().split('\n').slice(1);
+  assert.equal(rows.length,12);
+  for(let policy=0;policy<3;policy++){
+   const trace=run('labTrace('+[duration,cost,policy].join(',')+')');
+   assert.equal(trace.bar.filter(v=>v===-1).length,duration);
+   trace.jobs.forEach((t,k)=>assert.equal(rows[4*policy+k],[policy,k+1,t.at,t.start,t.end,t.due].join(',')));
+  }
+ }
+}finally{fs.rmSync(traceTemp,{force:true,recursive:true})}
+console.log('OK: full knowledge tree, interactive lessons, retry history, notes, export and 126 C vs JS schedules');
