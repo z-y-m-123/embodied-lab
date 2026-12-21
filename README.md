@@ -1,6 +1,8 @@
 # 电子学社 · 从第一行代码到第一台机器人
 
 [首页](https://joint-lab-zym-123.knobbyox7.chatgpt.site/) · [课程中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#courses) · [学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#road) · [项目工坊](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio) · [资源中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#resources) · [个人中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#me)
+[STM32 引脚速查图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#pinout) 可按端口、封装脚号或外设查询。进入 [PWM 回测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/loopback)，点击本课引脚即可定位。图按 ST DS5319 图 8 绘制，适用于 STM32F103C8T6 的 LQFP48 封装。实物请按开发板丝印和原理图找同名网络，排针与封装编号不同。
+
 
 零基础先用浏览器运行第一行 C 程序。已有经验可以按编程基础、数学与物理、电子技术、嵌入式系统、Linux 与上位机、机械设计、控制与电机、机器人学、人工智能与具身智能九个方向找课。一个知识点可被几个方向引用，始终共用原课程编号和记录。机械设计先从传动、尺寸和装配入手。
 

@@ -28,6 +28,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'road.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -507,3 +508,42 @@ for(const id of ['output','loopback']){
 run('download()');
 exported.text().then(md=>assert.ok(md.includes('对照记录')&&md.includes('CCR3 750')));
 console.log('OK: GPIO truth table, capture timing, 164 C vs JS waveforms, code views, journal and export');
+// Pin lookup and the original assignment exercise must refer to one chip.
+const pinSnapshot=JSON.parse(saved);
+const pinNames='VBAT PC13 PC14 PC15 PD0 PD1 NRST VSSA VDDA PA0 PA1 PA2 PA3 PA4 PA5 PA6 PA7 PB0 PB1 PB2 PB10 PB11 VSS_1 VDD_1 PB12 PB13 PB14 PB15 PA8 PA9 PA10 PA11 PA12 PA13 VSS_2 VDD_2 PA14 PA15 PB3 PB4 PB5 PB6 PB7 BOOT0 PB8 PB9 VSS_3 VDD_3'.split(' ');
+const coords=new Set();
+pinNames.forEach((name,i)=>{
+ const [row,col]=run(`pinPosition(${i})`);
+ assert.equal(run(`pinRows[${i}][0]`),name);
+ assert.deepEqual([...run(`pinMatches('${name.toLowerCase()}')`)], [i]);
+ assert.deepEqual([...run(`pinMatches('${i+1}')`)], [i]);
+ assert.ok([row,col].filter(x=>x===1||x===14).length===1);
+ coords.add(row+'/'+col);
+});
+assert.equal(coords.size,48);
+assert.deepEqual([...run('[0,11,12,23,24,35,36,47].map(i=>pinPosition(i).slice(0,2).join("/"))')],['2/1','13/1','14/2','14/13','13/14','2/14','1/13','1/2']);
+for(const [key,pin] of [['TIM3_CH3',17],['I²C1',41],['UART1',29],['ADC1_IN5',14],['#11',10],['PWM',17]])assert.ok(run(`pinMatches('${key}').includes(${pin})`));
+assert.equal(run("pinMatches('49').length"),0);
+assert.match(showRoute('courses/mcu'),/#pinout/);
+assert.match(run("edResults('引脚速查')"),/#pinout/);
+for(const scene of run('Object.keys(pinScenes)')){
+ const map=showRoute('pinout/'+scene);
+ assert.equal((map.match(/class="poPad /g)||[]).length,48);
+ assert.ok(run(`Object.keys(pinScenes.${scene}[2]).every(n=>pinNum(n)>=0)`));
+}
+assert.match(showRoute('pinout/PA1'),/PA1<\/b>封装第 11 脚/);
+assert.match(showRoute('pinout/PB0'),/PB0<\/b>封装第 18 脚/);
+assert.match(showRoute('pinout/unknown'),/PWM 回测/);
+for(const t of ['guide','stm32']){
+ const dict=t==='guide'?'pinGuideScenes':'pinLessonScenes';
+ for(const id of run(`Object.keys(${dict})`)){
+   const body=showRoute(t+'/'+id);
+   assert.equal((body.match(/id="poWidget"/g)||[]).length,1);
+   assert.ok(body.includes('data-scene="'+run(`${dict}.${id}`)+'"'));
+ }
+}
+run("smPicks=['spi','adc'];smPin=14");
+assert.match(run('smPackage()'),/poPad bottom collision/);
+assert.deepEqual(JSON.parse(saved).guideV1,pinSnapshot.guideV1);
+assert.deepEqual(JSON.parse(saved).notes,pinSnapshot.notes);
+console.log('OK: 48 pin positions, port and peripheral lookup, diagrams, shared pins and existing lab progress');

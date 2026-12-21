@@ -317,6 +317,7 @@ function guide(id){
  labValues=[...labDefaults[id]];
  app.innerHTML=`<article class="ptGuide"><div class="ptRow"><a href="#path">零基础实践主线</a><a href="#${g.before[0]}">前置 · ${g.before[1]}</a></div>
  <h1>${g.title}</h1><p class="ptGoal">${g.goal}</p><p>${g.intro}</p>
+ ${pinWidget(pinGuideScenes[id])}
  ${g.steps.map(([t,p],j)=>'<h2>'+t+'</h2><p>'+p+'</p>'+(id==='pulse'&&j===1?labWire()+'<a href="#stm32/blink">查看接线和单步调试</a>':'')+(benchCode[id]&&j===3?benchWiring(id):'')+(j===2?'<section id="ptLab">'+labPanel(id)+'</section>':'')).join('')}
  ${benchExtra(id)||`<h2>对照代码</h2><pre><code>${safe(g.code)}</code></pre><p>${g.explain}</p>`}
  <div class="ptGoal"><b>结果对不上，先查哪里？</b><p>${g.fault}</p></div>

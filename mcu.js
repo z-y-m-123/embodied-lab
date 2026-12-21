@@ -51,14 +51,14 @@ NRST|低有效复位|追到复位按键与调试接头。若始终为低，应�
 VSSA|模拟地|ADC 的参考地，检查采样回流路径。
 VDDA|模拟电源|即使暂不用 ADC 也要按手册供电与去耦。
 PA0|ADC_IN0 TIM2_CH1 WKUP USART2_CTS|地阔星 KEY 占用。按下高，松开低，先读输入。
-PA1|ADC_IN1 TIM2_CH2 USART2_RTS|本课用作输入捕获，接收 PB0 的测试方波。
+PA1|ADC_IN1 TIM2_CH2 USART2_RTS|在回测实验中用作输入捕获，接收 PB0 的测试方波。
 PA2|ADC_IN2 USART2_TX TIM2_CH3|串口 2 发送，接对端 RX。
 PA3|ADC_IN3 USART2_RX TIM2_CH4|串口 2 接收，先核对逻辑电平。
 PA4|ADC_IN4 SPI1_NSS USART2_CK|可设为普通推挽输出手动拉低片选。
 PA5|ADC_IN5 SPI1_SCK|分压采样或 SPI 时钟，不能同时接模拟源和时钟。
 PA6|ADC_IN6 SPI1_MISO TIM3_CH1|SPI 从机返回数据，或定时器输入。
 PA7|ADC_IN7 SPI1_MOSI TIM3_CH2|SPI 主机输出，和 PA6 区分方向。
-PB0|ADC_IN8 TIM3_CH3|本课外接红灯。推挽 GPIO 与定时器复用输出二选一。
+PB0|ADC_IN8 TIM3_CH3|可用于点灯或输出 PWM。普通 GPIO 与定时器复用输出二选一。
 PB1|ADC_IN9 TIM3_CH4|练习板外置按键低有效，与地阔星 PA0 的方向不同。
 PB2|BOOT1|启动时参与选择启动源，先查跳线，不随意给外部电平。
 PB10|I2C2_SCL USART3_TX|第二组 I²C 时钟，或第三路串口的发送脚。
@@ -364,15 +364,12 @@ for (;;) {
 let smId='',smPin=17,smMission=0,smPicks=['swd'];
 function smPackage(){
  let {used,bad}=muxConflicts(smPicks);
- let buttons=pinRows.map(([name],i)=>{
- let s=Math.floor(i/12),p=i%12,row=[p+2,14,13-p,1][s],col=[1,p+2,14,13-p][s];
- return '<button aria-label="'+(i+1)+' '+name+'" title="'+name+'" class="'+(used[name]?.length>1?'pinBad':used[name]?'pinUsed':'')+(i===smPin?' pinOn':'')+'" style="grid-area:'+row+'/'+col+'" onclick="smPick('+i+')">'+(i+1)+'</button>'
- }).join('');
+ const diagram=pinGrid(smPin,Object.keys(used),Object.keys(used).filter(p=>used[p].length>1),true);
  let [name,roles,desc]=pinRows[smPin];
- return `<div class="smChip"><div class="smMiddle"><span>● 1　　俯视图</span><strong>STM32<br>F103C8T6</strong><span>LQFP48</span><b>${smPin+1}　${name}</b></div>${buttons}</div>
+ return `${diagram}
  <label>按端口找引脚 <select onchange="smPick(+this.value)" aria-label="按端口找引脚">${pinRows.map(([pn],i)=>'<option value="'+i+'" '+(smPin===i?'selected':'')+'>'+(i+1)+' · '+pn+'</option>').join('')}</select></label>
  <div class="kitAccept" aria-live="polite"><b>${name} · 封装第 ${smPin+1} 脚</b><p>${roles.replaceAll(' ',' · ')}</p><p>${desc}</p><small>本次已配　${used[name]?.map(k=>muxGroups[k][0]).join('、')||'未分配'}</small></div>
- <p>点脚号看功能。蓝绿表示占用，红色表示冲突。这里只列常用功能，重映射与电气条件还要查手册。</p>
+ <p>点端口看功能。蓝色为选中，绿色为占用，红色为冲突。这里只列常用功能，重映射与电气条件还要查手册。</p>
  ${bad.length?'<p class="smWarn">'+bad.join('。')+'</p>':''}`
 }
 function smPick(i){smPin=i;$('#smPackage').innerHTML=smPackage()}
@@ -426,7 +423,7 @@ function smIndex(){
  return `<section class="kit"><div class="kitTop"><a href="#road">← 学习路线</a><a href="#electronics">嘉立创与 ESP32-S3 实验</a></div>
  <section class="kitStart"><div><div class="eyebrow">立创地阔星　/　STM32F103C8T6</div><h1>从引脚到控制板</h1><p>先在电脑上看图、配脚、画时钟树。再把 PB0 变成调光输出，用另一个引脚测回来，最后设计一块灯键扩展板。</p><div class="actions"><a class="btn primary" href="#stm32/uses">第一课 · 用在哪里</a><a class="btn" href="#stm32/cube">CubeIDE 上手</a></div></div>${smCircuit}</section>
  <div class="kitLinks"><a href="#start">从零学 C 与电路</a><a href="#start/pin">从圆点认芯片引脚</a><a href="#start/final">先做灯键项目</a></div><p>原理视频可配合江协科技，板级连接以立创地阔星为例。示例采用 STM32CubeF1 HAL。标准库视频里的函数名不能直接粘进 HAL 工程。</p>
- <div class="kitLinks"><a href="#stm32/pins">48 脚配图</a><a href="#stm32/clock">时钟树</a><a href="#stm32/route">PCB 连线</a><a href="#stm32/uno">Arduino 对照</a><a href="#notes">技术笔记</a></div>
+ <div class="kitLinks"><a href="#pinout">引脚速查图</a><a href="#stm32/pins">48 脚配图</a><a href="#stm32/clock">时钟树</a><a href="#stm32/route">PCB 连线</a><a href="#stm32/uno">Arduino 对照</a><a href="#notes">技术笔记</a></div>
  ${smStatus()}<div class="kitGrid">${smSections.map(([a,b,title],i)=>'<section><h3>0'+(i+1)+'　'+title+'</h3>'+smRows.slice(a,b).map((r,k)=>'<a href="#stm32/'+r[0]+'"><small>'+two(a+k+1)+'</small><span>'+r[1]+'</span><em>'+(data[r[0]]?.correct?'✓':data[r[0]]?.correct===false?'↻':'→')+'</em></a>').join('')+'</section>').join('')}</div></section>`
 }
 function smGrade(){
@@ -465,7 +462,7 @@ function stm32(id){
  if(id==='blink')widget+='<div class="kitLinks"><a href="#guide/output">实验 · 写 1 后为什么还读到低电平？</a></div>';
  if(id==='capture'||id==='pwm')widget+='<div class="kitLinks"><a href="#guide/loopback">实验 · 同时测回 PWM 周期和脉宽</a></div>';
  if(['route','layout','review','schematic','joint'].includes(id))widget='<div class="kitDesk"><section><h3>原理图 · 灯键扩展板</h3>'+smCircuit+'<p>PB0 输出高电平，电流从 R1 流向 D1。按钮闭合时 PB1 接地，外部上拉 R2 限制电流。D1 的 A、K 要与实际封装编号对应。</p><details><summary>先自己回答三个问题</summary><p>拔掉 R2 后，PB1 在松开时还能保证高电平吗？把 D1 反装后 PB0 还有波形吗？J1 上下翻转后哪条电源网最危险？</p><p>若无其他上拉，输入可能悬空。反装时一般仍有输出波形，灯却不亮。反插导致引脚错接，先断电核对四根线。</p></details></section><section id="pcbLab">'+smBoard()+'</section></div>';
- app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#stm32">← STM32 与 Arduino 目录</a><span>${smSections.find(g=>i>=g[0]&&i<g[1])[2]}　${two(i+1)} / ${smRows.length}</span></div><h1>${r[1]}</h1><p>${r[3]}</p>${swSheet('stm32',id)}${['blink','cube','pins'].includes(id)?swNav('inside'):''}
+ app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#stm32">← STM32 与 Arduino 目录</a><span>${smSections.find(g=>i>=g[0]&&i<g[1])[2]}　${two(i+1)} / ${smRows.length}</span></div><h1>${r[1]}</h1><p>${r[3]}</p>${pinWidget(pinLessonScenes[id])}${swSheet('stm32',id)}${['blink','cube','pins'].includes(id)?swNav('inside'):''}
  <div class="kitLinks">${r[10].split(' ').map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+mcuSources[k]+'">'+(mcuLabels[k]||'STM32'+k.toUpperCase())+' ↗</a>').join('')}</div>
  ${i>=6&&i<24?'<div class="smSafe">先断电改线，使用同一参考地。STM32 实验仅接 3.3 V 逻辑，外设分开搭建。不要把电机、电池或 5 V 信号直接接到 IO。</div>':''}
  <section class="kitPiece"><h3>01　${i>=20&&i<24?'图纸与约束':'准备与接线'}</h3><p>${r[4]}</p><h3>02　${arduino?'在 Arduino IDE 中操作':i>=20?'在嘉立创 EDA 中操作':'动手配置'}</h3><p>${r[5]}</p>

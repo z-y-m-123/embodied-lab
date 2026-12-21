@@ -59,6 +59,7 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <link rel="stylesheet" href="academy.css">
 <link rel="stylesheet" href="road.css">
 <link rel="stylesheet" href="pathways.css">
+<link rel="stylesheet" href="pinout.css">
 </head><body>
 <header id="edHead"></header>
 <dialog id="edDialog" aria-labelledby="edDialogTitle"></dialog>
@@ -144,6 +145,7 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <script src="road.js"></script>
 <script src="pathways.js"></script>
 <script src="bench.js"></script>
+<script src="pinout.js"></script>
 <script src="electronics.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
@@ -2733,7 +2735,7 @@ function fieldLink(id){
  if(i<0)i=['13-3','14-5','10-5','13-5'].indexOf(id);
  return i<0?'':`<a href="#practice/${i}">实训 · ${fieldTasks[i][0]}</a>`}
 
-function render(){let [name,param]=location.hash.slice(1).split('/');let f={path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
+function render(){let [name,param]=location.hash.slice(1).split('/');let f={pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
 
 edMount();$('#export').onclick=download;window.onhashchange=render;render()
 </script></body></html>
