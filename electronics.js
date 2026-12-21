@@ -691,7 +691,7 @@ function kitBanner(){return '<section class="kitEntry"><div><div class="eyebrow"
 function kitProgress(){return state.electronics??={}}
 function kitIndex(){
  let p=kitProgress(),count=kitRows.filter(r=>p[r[0]]?.passed).length;
- return `<section class="kit"><div class="kitTop"><div class="eyebrow">关节实验室　/　电子实操</div><a href="#home">学习路线</a></div>
+ return `<section class="kit"><div class="kitTop"><div class="eyebrow">电子学社　/　电子实操</div><a href="#road">学习路线</a></div>
  <h1>从原理图到实物</h1><div class="kitLinks"><a href="#start">先修 C 与电路</a><a href="#start/meter">两支表笔怎么放</a><a href="#start/holes">练习面包板插孔</a></div><p>先知道电流走哪条路，再让程序控制它。每个实验都保留预测、操作、读数和一次故障对照。边学边记，蓝绿色标记代表算对了，实测单独记录。</p>
  <section class="kitStart"><div><b>第一站 · 无需开发板</b><h2>在嘉立创 EDA 里搭一个分压器</h2><p>先装软件，认识一张图，再用两只电阻把 3.3 V 分成 1.65 V。改动其中一只，亲自读出变化。</p><div class="actions"><a class="btn primary" href="#electronics/setup">从安装开始</a><a class="btn" href="#electronics/divide">直接试分压</a></div></div>${kitCircuit('divider')}</section>
  <div class="kitLinks">${kitLinks('eda board pack cn')}<a href="#electronics/boot">配置烧录环境</a></div>

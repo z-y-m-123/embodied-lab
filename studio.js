@@ -112,7 +112,7 @@ const swRefs={
  lamp:['ST · 引脚表',mcuSources.ds],age:['ROS 2 · 时间语义','https://design.ros2.org/articles/clock_and_time.html']
 };
 function swHome(){
- app.innerHTML=`<section class="kit sw"><div class="kitTop"><a href="#home">← 学习路线</a><a href="#tests">测验与复习</a></div>
+ app.innerHTML=`<section class="kit sw"><div class="kitTop"><a href="#road">← 学习路线</a><a href="#tests">测验与复习</a></div>
  <h1>从一盏灯到视觉停车</h1><p>零基础先拆开看一次 PB0。能用 AI 跑通工程的同学，可以先选一台故障机，自己决定在哪儿测。已有开发经验，试着不看提示通过同一现象的两种故障。</p>
  <div class="actions"><a class="btn primary" href="#inside">第一站 · 点亮 PB0</a><a class="btn" href="#studio/${swNext()}">继续排错</a><a class="btn" href="#notes">查看实验笔记</a></div>${swReview()}
  <p>无需购买器材。读数为固定教学回放，每台只放一个故障。仿真通过与个人作品分开记录，网页不判定硬件合格。</p>

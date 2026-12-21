@@ -24,6 +24,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'mcu.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'studio.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'primer.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'academy.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -316,3 +317,47 @@ assert.equal(JSON.parse(saved).draft.edit,beforeZero.draft.edit+1);
 assert.equal(JSON.parse(saved).draft.body,beforeZero.draft.body);
 exported.text().then(md=>{for(const token of ['测量 <记录>','历史错答','零基础预备课','旧笔记'])assert.ok(md.includes(token),token)});
 console.log('OK:',zrows.length,'primer lessons, all traces, independent quizzes, prerequisites, retry and export');
+
+// The new subject routes are views of existing lessons, never a second progress index.
+const areas=JSON.parse(run('JSON.stringify(edAreas)'));
+const indexed=run('edItems().map(t=>t[0])');
+assert.equal(new Set(indexed).size,ids.length+units.length+zrows.length+kits.length+incidentIds.length);
+assert.equal(new Set(areas.map(a=>a[0])).size,9);
+const showRoute=path=>{
+ run("location.hash="+JSON.stringify('#'+path)+";render()");
+ const markup=element('#app').innerHTML;
+ assert.doesNotMatch(markup,/undefined|\[object Object\]/,path);
+ return markup;
+};
+const homePage=showRoute('home');
+assert.match(homePage,/探索学习方向/);
+for(const [slug,name,,,first,links,,lab] of areas){
+ assert.ok(homePage.includes('href="#courses/'+slug+'"'));
+ const markup=showRoute('courses/'+slug);
+ assert.ok(markup.includes('<h1>'+name+'</h1>'));
+ for(const key of [first,...links.split(' '),lab]){
+  assert.ok(markup.includes('href="#'+key+'"'),key);
+  const canonical=key.replace(/^(studio\/\w+)[01]$/,'$1');
+  assert.ok(indexed.includes(canonical)||['stm32','trace','inside','bench','drive'].includes(key),key);
+ }
+}
+assert.match(showRoute('courses'),/技术栈总目录/);
+for(const id of ids)assert.ok(element('#catalog').innerHTML.includes('#unit/'+id+'"'),id);
+assert.match(showRoute('loop'),/小车怎么知道/);
+assert.match(showRoute('road'),/首周实训/);
+assert.match(showRoute('resources'),/嘉立创 EDA/);
+assert.match(showRoute('me'),/技术笔记/);
+assert.match(run("edResults('pwm')"),/#stm32\/pwm/);
+assert.match(run("edResults('ros 2')"),/#studio\/topic/);
+assert.doesNotMatch(run("edResults('<img>')"),/<img>/);
+const prevState=JSON.parse(run("JSON.stringify(state)"));
+context.document.documentElement={dataset:{}};
+context.window.matchMedia=()=>({matches:true});
+run("edChoose('mode',2);edChoose('hue',3);edChoose('focus',1);edChoose('code',1);edChoose('width',8)");
+const preferences=JSON.parse(saved);
+assert.deepEqual(preferences.appearanceV1,{mode:2,hue:3,focus:1,code:1});
+assert.equal(context.document.documentElement.dataset.dark,'yes');
+assert.equal(context.document.documentElement.dataset.snippet,'light');
+delete preferences.appearanceV1;
+assert.deepEqual(preferences,prevState);
+console.log('OK:',areas.length,'subjects,',indexed.length,'unique searchable entries, catalog, navigation and preference isolation');

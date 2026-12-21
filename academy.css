@@ -1,0 +1,123 @@
+:root{--accent:#2563eb;--deep:#14378e;--shine:#75b5ff;--paper:#f8faff;--surface:#fff;--type:#10203e;--quiet:#5a6b85;--rim:#dfe6f0;--soft:color-mix(in srgb,var(--accent) 7%,var(--surface));--shade:color-mix(in srgb,var(--accent) 20%,var(--surface));--trace:color-mix(in srgb,var(--accent) 22%,var(--surface));--link:var(--accent);--base:1rem;--measure:760px}
+:root[data-hue="1"]{--accent:#5a4ee5;--deep:#32298b;--shine:#a49fff}
+:root[data-hue="2"]{--accent:#008461;--deep:#06584d;--shine:#56dfba}
+:root[data-hue="3"]{--accent:#d6520a;--deep:#883705;--shine:#ffb067}
+:root[data-dark=yes]{color-scheme:dark;--paper:#101724;--surface:#172235;--type:#edf3ff;--quiet:#afbed7;--rim:#30415b;--soft:color-mix(in srgb,var(--accent) 15%,var(--surface));--link:color-mix(in srgb,var(--accent) 48%,white);--trace:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+:root[data-size="1"]{--base:1rem} :root[data-size="0"]{--base:1.075rem} :root[data-size="2"]{--base:1.2rem} :root[data-size="3"]{--base:1.35rem}
+:root[data-width="1"]{--measure:635px}:root[data-width="2"]{--measure:1000px}
+body{--ink:var(--type);--sub:var(--quiet);--mut:var(--quiet);--line:var(--rim);--dust:var(--rim);--sea:var(--link);--green:var(--link);--mint:var(--soft);color:var(--type);background:var(--paper)}
+#edHead{background:var(--surface);border-bottom:1px solid var(--rim);position:relative;z-index:15}
+.edHead,.edTools,.edBrand,.edHead a,.edHead button,.edActions,.edBtn,.edTitle,.edTitle a,.edDialogBar,.edOption button,.edLine{display:flex;align-items:center}
+.edHead{width:min(92%,1260px);height:76px;margin:auto;justify-content:space-between;gap:26px}
+.edHead a,.edHome a,.edPanel a,.edLine{text-decoration:none}
+.edHead a,.edHead button{gap:7px;color:var(--type);white-space:nowrap}
+.edHead .edBrand{font-size:1.4rem;letter-spacing:.02em;font-weight:800;gap:10px}.edBrand svg{width:39px;height:39px;color:var(--link)}
+.edIcon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#edNav{display:flex;gap:clamp(17px,2.55vw,42px);margin-right:auto;margin-left:clamp(0px,2vw,32px);order:0;width:auto;overflow:visible}
+#edNav a{line-height:76px;font-size:1rem;font-weight:550}
+#edNav a.edActive,#edNav a:hover,.edTools>*:hover,.edLine:hover b,.edTitle a{color:var(--link)}
+.edFly{position:relative}.edFly .edIcon{width:15px}
+.edFlyout{display:none;position:absolute;left:-18px;top:66px;width:490px;grid-template-columns:1fr 1fr;padding:12px;border-radius:16px;border:1px solid var(--rim);background:var(--surface);box-shadow:0 12px 45px #182d4c20}
+.edFly:hover .edFlyout,.edFly:focus-within .edFlyout{display:grid}
+#edNav .edFlyout a{font-size:.95rem;line-height:1.5;padding:9px;border-radius:10px}
+.edFlyout a:hover{background:var(--paper)}.edFlyout .edGlyph{width:32px;height:32px;border-radius:9px}.edFlyout .edGlyph svg{width:21px}
+.edTools{gap:14px}.edTools>*{justify-content:center;height:38px;min-width:34px}
+.edTools .edSearch{font-size:.875rem;background:var(--paper);padding:0 10px;border:1px solid var(--rim);border-radius:10px;color:var(--quiet)}.edSearch .edIcon{width:18px}.edSearch kbd{margin-left:18px;padding:0 5px;font:12px/1.6 system-ui;background:var(--surface);border:1px solid var(--rim);border-radius:5px}
+.edHead .edAccount{background:var(--soft);color:var(--link);border:1px solid var(--shade);border-radius:50%;width:38px}
+#edMenu{display:none}
+html[data-view=home] #app{width:100%;max-width:none;margin:0 auto;padding:0}
+.edHome{padding-bottom:40px}.edHero{display:grid;place-items:center;isolation:isolate;position:relative;overflow:hidden;min-height:clamp(352px,29vw,425px);background:linear-gradient(175deg,var(--surface),var(--soft));border-bottom:1px solid var(--rim)}
+.edHero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(var(--trace) 1px,transparent 1.1px);background-size:21px 21px;mask-image:linear-gradient(90deg,#000,transparent 39%,transparent 61%,#000);opacity:.75;z-index:-1}
+.edArt{position:absolute;inset:0;margin:auto;max-width:1510px;pointer-events:none;z-index:-1}.edTraces{width:100%;height:100%;position:absolute;inset:0;opacity:.8}
+.edBoard,.edBot{position:absolute;width:min(21%,317px);top:50%;transform:translateY(-50%);overflow:visible}.edBoard{left:2%}.edBot{right:2%}
+.edIntro{padding:24px 0 32px;text-align:center}.edIntro h1{font-size:clamp(2.25rem,3.55vw,3.54rem);font-weight:830;line-height:1.4;letter-spacing:-.047em;margin:0 0 17px;color:var(--type)}
+.edBreak{display:none}.edIntro h1{white-space:nowrap}.edIntro h1 span{color:var(--link)}.edIntro em{font-style:normal;color:#ff8c31;display:inline-block;width:.45em;text-align:left}
+.edIntro p{font-size:clamp(1rem,1.27vw,1.19rem);color:var(--quiet);line-height:1.85}
+.edActions{justify-content:center;gap:14px;flex-wrap:wrap;margin:30px 0 0}
+.edBtn{border:1px solid var(--rim);background:var(--surface);border-radius:11px;padding:0 24px;min-height:49px;font-weight:650;color:var(--type);gap:10px;justify-content:center;box-shadow:0 3px 6px #14214806}
+.edBtn.filled{color:white;background:var(--accent);border-color:var(--accent);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 21%,transparent)}
+.edBtn:hover,.edHome a:hover,#edHead a:hover,#edHead button:hover{filter:none}
+.edBtn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.edBlock,.edPanel{width:min(89%,1150px);margin:46px auto 0}.edTitle,.edDialogBar,.edLine{justify-content:space-between}
+.edTitle{margin:0 0 22px}.edTitle h2{font-size:1.63rem;letter-spacing:-.04em}.edTitle a{font-size:.95rem;gap:7px;font-weight:550}.edTitle .edIcon{width:17px}
+.edGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 20px}
+.edGrid a{display:flex;align-items:center;gap:18px;min-height:111px;padding:19px 22px;color:var(--type);background:var(--surface);border:1px solid var(--rim);border-radius:16px;box-shadow:0 3px 8px #17367403;transition:border-color .2s,box-shadow .2s,transform .2s}
+.edGrid a:hover,.edGrid a:focus-visible{border-color:var(--link);box-shadow:0 10px 25px #1c3d8211;transform:translateY(-3px);filter:none}.edGrid h3{font-size:1.18rem;font-weight:700;line-height:1.5}
+.edGrid p{font-size:.95rem;color:var(--quiet);line-height:1.6;margin-top:4px}
+.edGlyph{display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:16px;background:var(--tile);color:var(--glyph);--tile:#edf3ff;--glyph:#2563eb}
+.edGlyph svg{width:61%;stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.g1{--tile:#f2eefe;--glyph:#814fde}.g2{--tile:#e0f7f1;--glyph:#009578}.g3{--tile:#fff0e1;--glyph:#ed750f}.g4{--tile:#e6f5ff;--glyph:#1384cb}.g5{--tile:#eaf0ff;--glyph:#4c62c5}.g6{--tile:#fcebf0;--glyph:#dc4671}.g7{--tile:#e2f6f9;--glyph:#008f9e}.g8{--tile:#f4ebff;--glyph:#9646d2}
+.edFeatures a{display:block;padding:0 0 19px;overflow:hidden}.edFeatures h3,.edFeatures p{padding:0 22px}
+.edScene{display:grid;place-items:center;height:155px;margin-bottom:17px;background:var(--soft);overflow:hidden}.edScene pre{color:#ccdcff;background:#1d3057;padding:14px 17px;border-radius:10px;font:14px/1.65 monospace}.edScene pre span{color:#fca864}.edScene pre b{color:#74f1c7}.edScene svg{max-height:145px;width:auto;max-width:94%;margin:0}.edScene .zDiagram{background:#f6faff;border-radius:10px;height:133px}
+.edPanel{width:min(100%,1060px);margin:36px auto 75px}.edPanel h1{font-size:clamp(1.85rem,3vw,2.5rem);margin:16px 0 12px}.edPanel h2{margin:32px 0 14px}.edPanel .edActions{justify-content:flex-start;margin:22px 0 30px}.edPanel .edBox,.edPanel #planBody{background:var(--surface);border:1px solid var(--rim);border-radius:15px;padding:5px 24px}.edPanel #planBody{padding:24px}
+.edLine{gap:14px;line-height:1.6;color:var(--type);padding:15px 0;border-bottom:1px solid var(--rim)}.edLine:last-child{border-bottom:0}.edLine small{color:var(--quiet);text-align:right;max-width:50%;font-size:.92rem}.edLine b{font-weight:600}
+#edDialog{margin:auto;width:min(540px,93vw);max-height:84dvh;overflow:auto;border:1px solid var(--rim);border-radius:20px;color:var(--type);background:var(--surface);padding:0 24px 22px;box-shadow:0 30px 120px #101d4340}
+#edDialog::backdrop{background:#0a193f66;backdrop-filter:blur(4px)}
+.edDialogBar{position:sticky;top:0;padding:17px 0 13px;z-index:2;background:var(--surface)}.edDialogBar h2{font-size:1.3rem}.edDialogBar button{width:38px;height:38px;display:grid;place-items:center}
+#edQuery{border:1px solid var(--rim);border-radius:10px;color:var(--type);background:var(--paper);width:100%;padding:10px 14px}
+.edOption{margin-bottom:14px}.edOption b{font-size:.94rem}.edOption>div{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.edOption button{border:1px solid var(--rim);padding:6px 12px;gap:6px;min-height:38px;border-radius:8px;font-size:.94rem}.edOption button[aria-pressed=true]{background:var(--soft);border-color:var(--link);color:var(--link);font-weight:650}.edOption i{width:13px;height:13px;border-radius:50%}.edDim{margin-top:15px}
+.edFloat{animation:edHover 5s ease-in-out infinite}.edWave{transform-origin:237px 175px;animation:edHello 6s ease-in-out infinite}.edEyes{transform-origin:120px 113px;animation:edBlink 5s ease infinite}.edPulse{stroke-dasharray:16 984;animation:edRun 6s linear infinite}
+@keyframes edHover{50%{transform:translateY(-7px)}}@keyframes edHello{10%,20%{transform:rotate(14deg)}0%,15%,25%,100%{transform:rotate(-3deg)}}@keyframes edBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.11)}}@keyframes edRun{to{stroke-dashoffset:-1000}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+html[data-motion="1"] :is(.edWave,.edFloat,.edEyes){animation:none}
+html[data-motion="2"] *,html[data-motion="2"] *:after,html[data-motion="2"] *:before{animation:none!important;transition:none!important}
+
+/* Reading preferences use the existing lesson and practice layouts. */
+#app :is(.reader,.zArticle){width:100%;max-width:var(--measure);margin-inline:auto}
+#app :is(.reader p,.reader .copytext,.zArticle p,.zArticle li,.kitPiece p,.swLevel p){font-size:var(--base)}
+html[data-focus="1"] :is(.zLayout,.learn){display:block}
+html[data-focus="1"] :is(.rail,.mobile-menu,.zSide,.zToc,.zMobile){display:none!important}
+.edPanel .options button,.edPanel .btn:not(.primary){background:var(--surface);border:1px solid var(--rim);color:var(--type)}
+.edPanel .options button[aria-pressed=true],#app .btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+html[data-dark=yes] #app :is(.zRoot,.kit,.sw,.zRoot p,.reader p,.copytext,.zRoot small,.zToc>*,.swLevel strong,.kitGrid em){color:var(--type);--edge:var(--rim);--bg:var(--soft)}
+html[data-dark=yes] #app :is(.panel,.tile,.reader,.boxq,.plan,.workbench,.knobs,.zShelf section,.zIndex article,.zArticle,.kitGrid section,.kitDesk>*,.kitPiece,.meterkit,.swPairs a,.swPoints button,.swFix,input:not([type=range]),select,textarea,.btn:not(.primary),.zAnswer,.zSteps button,.zChoices button,.zBoard button){color:var(--type);background:var(--surface);border-color:var(--rim)}
+html[data-dark=yes] #app :is(.row:hover,.tag,.opt:hover,.opt.chosen,#stepInfo,.notice,.after,.gaps,.zHero,.zExample,#zTrap,#zBench,.zHere,.zRow:hover,.zRead,.kitGrid a:hover,.kitEntry,.kitAside,.kitStart,.kitAccept,.smEntry,.smSafe,.smFlow span,.kit output,.swSheet,.statusLine strong,.zRight,.zWrong){color:var(--type);background:var(--soft);border-color:var(--shade)}
+html[data-dark=yes] #app :is(.zRoot a:not(.btn),summary,.zMobile,.kit a:not(.btn),.rail a,.link,.row strong,.sw .swMsg,.swLog strong){color:var(--link)}
+html[data-dark=yes] #app :is(.smSvg,.zDiagram,.swDiagram){background:#edf6fc;border-radius:10px}
+html[data-dark=yes] #app :is(.swPoints,.zChoices,.zBoard,.zSteps,.swFix,.zAnswer) [aria-pressed=true],html[data-dark=yes] #app :is(.swFix,.zAnswer)[aria-pressed=true]{background:var(--accent);color:white}
+html[data-snippet=light] #app :is(pre:not(.edScene pre),.zRun,.zState){background:#f0f4fc;color:#15355a}
+html[data-snippet=light] #app .zRun :is(.zBar,.zVars,.zEditor button,.zEditor button span){color:#243b5b}
+html[data-snippet=light] #app .zRun :is(.zBar,.zEditor>button:hover,.zEditor>button.zMark){background:#d9e8ff;border-color:#2563eb}
+html[data-snippet=light] #app .zRun :is(.zVars b,.zState pre,.zBar button){color:#00598d}
+html[data-snippet=dark] #app pre{background:#142c3f;color:#ddf9f6}
+@media(max-width:1140px){
+ .edSearch kbd{display:none}.edHead{gap:15px}#edNav{gap:20px;margin:0}.edTools{gap:9px}
+ .edGrid a:not(.edFeatures a){gap:13px;padding:15px}.edGrid{gap:14px}.edGrid p{font-size:.88rem}.edGlyph{width:49px;height:49px}.edGrid h3{font-size:1.05rem}
+ .edBlock{width:92%}.edIntro h1{font-size:3.65vw}
+}
+@media(max-width:980px){
+ .edHead{height:66px}.edHead .edBrand{font-size:1.28rem}.edBrand svg{width:34px;height:34px}
+ #edMenu{display:flex}#edNav{display:none;position:absolute;top:100%;left:0;width:100%;grid-template-columns:repeat(2,1fr);background:var(--surface);padding:11px 5% 22px;gap:8px;border-bottom:1px solid var(--rim);box-shadow:0 15px 24px #0e264612}
+ #edNav.edOn{display:grid}#edNav a{line-height:44px;justify-content:center;background:var(--paper);border-radius:8px}#edNav .edFlyout,.edFly .edIcon{display:none}
+ .edHero{min-height:290px}.edGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .edGrid a{min-height:95px}.edIntro p{max-width:23em;margin:auto;text-wrap:balance}
+ .edBlock{margin-top:30px}.edTitle{margin-bottom:15px}.edTitle h2{font-size:1.4rem}
+}
+@media(max-width:800px){
+ .edHero{display:flex;flex-direction:column;padding-top:11px}
+ .edArt{position:relative;order:1;width:min(500px,100%);height:clamp(115px,32vw,172px);margin:0 auto 15px}
+ .edBot,.edBoard{width:35%}.edBot{right:5%}.edBoard{left:5%}.edTraces{transform:scaleX(1.2)}
+ .edIntro{padding:22px 15px 10px}.edIntro h1{font-size:clamp(1.9rem,5.3vw,2.5rem);margin-bottom:12px}
+ .edIntro p{font-size:.98rem}.edActions{margin-top:19px;gap:10px}
+ .edBtn{min-height:45px;padding:0 16px;font-size:.94rem;gap:7px}
+}
+@media(max-width:660px){
+ .edHead{height:59px;gap:5px}.edHead .edBrand{font-size:1.16rem;gap:6px}.edBrand svg{width:30px}
+ .edSearch span{display:none}.edTools{gap:5px}.edTools .edSearch{background:transparent;border:0;padding:0;color:var(--type)}
+ .edSearch .edIcon{width:21px}.edTools .edAccount{width:34px;height:34px}
+ .edBreak{display:block}.edIntro h1{max-width:8em;margin-inline:auto;font-size:clamp(1.9rem,8.7vw,2.32rem);line-height:1.28}
+ .edIntro p{max-width:18em;font-size:.93rem}
+ .edGrid{grid-template-columns:1fr;gap:10px}.edGrid a{min-height:83px;border-radius:13px}.edGrid p{margin:1px 0 0}.edGrid h3{font-size:1.05rem}
+ .edTitle h2{font-size:1.21rem}.edTitle a{font-size:.88rem}.edBlock{margin-top:24px}.edGlyph{border-radius:13px}
+ .edPanel{margin:22px auto 40px}.edPanel h1{margin-top:10px}.edPanel h2{font-size:1.2rem;margin:23px 0 10px}
+ .edPanel .edBox,.edPanel #planBody{padding:8px 15px}.edLine{gap:4px;align-items:start;flex-direction:column;padding:12px 0}
+ .edLine small{text-align:left;max-width:100%;font-size:.85rem}
+ #edDialog{padding:0 16px 15px}.edOption button{font-size:.9rem;padding:6px 9px}
+}
+@media(max-width:365px){.edBtn{padding:0 10px}.edBtn .edIcon{width:16px}.edIntro{padding-inline:6px}.edTools{gap:2px}}
+html[data-dark=yes] #app :is(.find,.quizgrid a,.zWelcome,.miniwork,.dir .here,.dir a:hover,.zRow:hover){color:var(--type);background:var(--soft);border-color:var(--rim)}
+html[data-dark=yes] #app :is(.zWelcome p,.zWelcome small,.dir a .mono,.miniwork .dial,.checks b,.zRow span){color:var(--quiet)}
+html[data-dark=yes] #app :is(.zRead,.kit output,.zRight){color:#8fe6d1}
+html[data-dark=yes] #app :is(.zWrong,#zTrap,.sw .swMsg){color:#ffc295}
+html[data-dark=yes] #app :is(.kit .btn.primary,.zRoot .btn.primary){color:white}
+html[data-dark=yes] .edGlyph{background:color-mix(in srgb,var(--glyph) 20%,var(--surface));color:color-mix(in srgb,var(--glyph) 48%,white)}

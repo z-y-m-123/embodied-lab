@@ -524,7 +524,7 @@ function zWelcome(){
 }
 function zCatalog(){
  const t=zFirst();
- app.innerHTML=`<section class="zRoot zIndex"><a href="#home">← 学习路线</a>
+ app.innerHTML=`<section class="zRoot zIndex"><a href="#road">← 学习路线</a>
  <div class="zHero"><div><div class="eyebrow">预备课　 /　C 语言与电子电路</div><h1>从一个数字到一盏灯</h1><p>先用浏览器和纸笔，每次只做一课。有板后再补实测。每课通过一个网页操作和两道题，答错的内容会单独列出来。</p><div class="actions"><a class="btn primary" href="#start/${t.id}">${zBook().last?'继续学习':'从第一课开始'}　→</a><a href="#start/review">查看复习清单</a></div></div><div class="zCover"><div><span>输入 PB1</span><b>0　按下</b></div><code>led = (raw == 0);</code><div><span>输出 PB0</span><b>1　<span style="color:#ffac83">●</span> 灯亮</b></div></div></div>
  <div class="zMeta"><b>已过 ${zCount()} / ${zLessons.length}</b><progress value="${zCount()}" max="${zLessons.length}"></progress><span>${zLessons.length*2} 道理解题</span></div>
  <div class="zShelf">${zGroups.map(([name,goal],i)=>`<section><small>第 ${i+1} 阶段</small><h2>${name}</h2><p>${goal}</p>${zLessons.filter(x=>x.g===i).map(zRow).join('')}</section>`).join('')}</div>

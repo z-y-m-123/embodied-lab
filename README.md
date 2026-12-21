@@ -1,4 +1,10 @@
-# 关节实验室 · 具身智能与嵌入式系统架构
+# 电子学社 · 从第一行代码到第一台机器人
+
+[首页](https://joint-lab-zym-123.knobbyox7.chatgpt.site/) · [课程中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#courses) · [学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#road) · [项目工坊](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio) · [资源中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#resources) · [个人中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#me)
+
+零基础先用浏览器运行第一行 C 程序。已有经验可以按编程基础、数学与物理、电子技术、嵌入式系统、Linux 与上位机、机械设计、控制与电机、机器人学、人工智能与具身智能九个方向找课。一个知识点可被几个方向引用，始终共用原课程编号和记录。机械设计先从传动、尺寸和装配入手。
+
+用 Ctrl + K 或 ⌘ + K 搜索课程和实验。右上角的调色盘提供主题、主色、阅读字号、正文宽度、代码背景、动画和专注阅读设置。选择保存在原站浏览器的 joint-lab.v1 数据中，单独使用 appearanceV1 字段。个人中心可继续上次的课、重做错题、查看笔记或导出 Markdown。导出用于阅读和归档。
 
 [继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
@@ -50,7 +56,7 @@
 2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
 3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
 
-网站本地预览需同时保留 index.html、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
+网站本地预览需同时保留 index.html、academy.js、academy.css、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
 
 ## 先用浏览器跑一次闭环
 
@@ -61,7 +67,7 @@
 3. 选择通信中断，在 900 ms 暂停观察。比较指令和实际速度，解释为什么指令已经归零，车还在动。点「记录本次实验」，把预测和证据存进笔记。
 4. 做闭环小测，按结果页的前置知识补课，再用同一组输入复测。学习记录保存在当前浏览器，不会发往 GitHub。
 
-首页可按起点切换首周路线。零基础从误差和单位开始，用 AI 跑通过项目的人从 ROS 2 订阅关系开始，独立开发者从抢占和最坏响应时间开始。技术栈目录支持按入门必修、项目选修和科研进阶筛选。旧课程的编号继续有效，第一课作为新增内容保留编号 1-5。
+学习路线页可按起点切换首周路线。零基础从误差和单位开始，用 AI 跑通过项目的人从 ROS 2 订阅关系开始，独立开发者从抢占和最坏响应时间开始。技术栈目录支持按入门必修、项目选修和科研进阶筛选。旧课程的编号继续有效，第一课作为新增内容保留编号 1-5。
 
 ## 已经用 AI 跑过 ROS 2 或 YOLO，从这里开始
 

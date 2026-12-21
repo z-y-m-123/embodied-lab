@@ -423,7 +423,7 @@ function smStatus(){
 }
 function smIndex(){
  let data=smData();
- return `<section class="kit"><div class="kitTop"><a href="#home">← 学习路线</a><a href="#electronics">嘉立创与 ESP32-S3 实验</a></div>
+ return `<section class="kit"><div class="kitTop"><a href="#road">← 学习路线</a><a href="#electronics">嘉立创与 ESP32-S3 实验</a></div>
  <section class="kitStart"><div><div class="eyebrow">立创地阔星　/　STM32F103C8T6</div><h1>从引脚到控制板</h1><p>先在电脑上看图、配脚、画时钟树。再把 PB0 变成调光输出，用另一个引脚测回来，最后设计一块灯键扩展板。</p><div class="actions"><a class="btn primary" href="#stm32/uses">第一课 · 用在哪里</a><a class="btn" href="#stm32/cube">CubeIDE 上手</a></div></div>${smCircuit}</section>
  <div class="kitLinks"><a href="#start">从零学 C 与电路</a><a href="#start/pin">从圆点认芯片引脚</a><a href="#start/final">先做灯键项目</a></div><p>原理视频可配合江协科技，板级连接以立创地阔星为例。示例采用 STM32CubeF1 HAL。标准库视频里的函数名不能直接粘进 HAL 工程。</p>
  <div class="kitLinks"><a href="#stm32/pins">48 脚配图</a><a href="#stm32/clock">时钟树</a><a href="#stm32/route">PCB 连线</a><a href="#stm32/uno">Arduino 对照</a><a href="#notes">技术笔记</a></div>
