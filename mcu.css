@@ -1,0 +1,18 @@
+.smEntry{background:#e1eff9}
+.smChip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(14,minmax(0,1fr));gap:2px;aspect-ratio:1;margin-bottom:16px}
+.smChip button{min-width:0;display:grid;place-content:center;background:#dce7ef;color:#264460;font:600 clamp(12px,1.1vw,15px) system-ui;border:0;border-radius:4px;padding:0;cursor:pointer}
+.smChip .pinUsed{color:#075853;background:#ace3d7}
+.smChip .pinBad{color:#862911;background:#ffcfbc}
+.smChip button:hover,.smChip .pinOn{color:white;background:#14476b;outline:2px solid #e3a43c}
+.smMiddle{grid-area:2/2/14/14;background:linear-gradient(140deg,#183a50,#0b2532);color:#c8e7f2;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;position:relative;gap:3%;font-size:.94rem}
+.smMiddle span:first-child{position:absolute;top:3%;left:5%;font-size:.88rem}
+.smMiddle strong{color:white;font:600 clamp(20px,2.7vw,32px)/1.25 monospace;text-align:center;letter-spacing:1px}
+.smMiddle b{color:#8aefd8}.smWarn{padding:12px 16px;border-radius:10px;color:#8d2b14;background:#ffede5}
+.smSafe{padding:10px 14px;border-left:3px solid #bb893e;background:#fff6e4;margin-bottom:16px}
+.smBtns{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.smBtns button{font:inherit;line-height:1.45;border:1px solid #bcd4da;padding:10px 12px;border-radius:10px;background:#f8fbfc;color:#164853;cursor:pointer}
+.smBtns button[aria-pressed=true]{background:#006d65;color:white}.smBtns small{display:block;color:inherit;font-size:.83rem}
+.smSvg{width:100%;max-width:510px;display:block;margin:15px auto}
+.smSvg [role=button]{cursor:pointer}.smSvg [role=button]:focus circle,.smSvg [role=button]:hover circle{stroke:white}
+.smFields,.smFlow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.smFields input,.smFields select{display:block;width:100%!important}
+.smFlow span{background:#e5f4f1;padding:10px;text-align:center;font-weight:650;border-radius:10px}
+@media(max-width:630px){.smFields,.smFlow{grid-template-columns:repeat(2,minmax(0,1fr))}.smChip{gap:1px}.smChip button{font-size:12px}.smBtns button{flex-grow:1}.smMiddle{font-size:14px}.kitDesk:has(.smChip)>section{padding:11px}}

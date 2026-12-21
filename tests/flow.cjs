@@ -21,6 +21,7 @@ const context=vm.createContext({document:{querySelector:element,querySelectorAll
    URL:class extends URL{static createObjectURL(blob){exported=blob;return 'blob:test'}}, Blob});
 const run=code=>vm.runInContext(code,context);
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'electronics.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'mcu.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -151,3 +152,45 @@ assert.equal(JSON.parse(saved).notes[0].body.includes('模拟 125 µs'),true);
 assert.deepEqual(JSON.parse(saved).draft,fixture.draft);
 exported.text().then(md=>assert.ok(md.includes('嘉立创电子实操')&&md.includes('模拟 125 µs')));
 console.log('OK:',kits.length,'labs, lesson coverage, prediction, meters, notes and export');
+
+// STM32: pin numbering, conflicts, period, net connectivity and assessment isolation.
+const units=JSON.parse(run('JSON.stringify(smRows)'));
+assert.equal(new Set(units.map(r=>r[0])).size,units.length);
+assert.equal(run('smSections.at(-1)[1]'),units.length);
+assert.equal(run('pinRows.length'),48);
+assert.equal(run('pinRows[17][0]'),'PB0');
+for (let i=0;i<48;i++)run('smPick('+i+')');
+assert.equal(run('muxConflicts(["i2c","enc"]).bad.length'),2);
+assert.equal(run('muxConflicts(["usb","canr"]).bad.length'),1);
+assert.equal(run('muxConflicts(["spi","adc"]).bad.length'),1);
+assert.ok(run('missions.every(m=>!muxConflicts(m[1].split(" ")).bad.length)'));
+for(let i=0;i<3;i++){
+ run('smChoose('+i+');for (const k of missions[smMission][1].split(" ").slice(1))smToggle(k)');
+ assert.match(element('#smMux').innerHTML,/引脚匹配/);
+}
+assert.equal(run('timerValues(1,7,999,250).rate'),1000);
+assert.equal(run('timerValues(2,7,999,250).us'),250);
+assert.equal(run('timerValues(4,7,999,750).rate'),500);
+run('stm32("route");smPad(0);smPad(1)');
+assert.match(element('#pcbLab').innerHTML,/跨网误连/);
+run('for(const i of [0,4,1,8,2,9,9,10,3,11,11,7,5,6])smPad(i)');
+assert.equal(run('remaining(smData().edges)'),0);
+run('smPad(-1)');assert.equal(run('remaining(smData().edges)'),1);
+for (const r of units){
+ assert.equal(r.length,11);
+ assert.ok(ids.includes(r[2]));
+ for(const key of r[10].split(' '))assert.ok(run('mcuSources['+JSON.stringify(key)+'].startsWith("https://")'));
+ run('location.hash="#stm32/'+r[0]+'";render()');
+ assert.ok(element('#app').innerHTML.includes(r[1]),r[0]);
+ assert.ok(!element('#app').innerHTML.includes('undefined'),r[0]);
+ element('#smNum').value='-1';run('smGrade()');
+ assert.equal(JSON.parse(saved).mcuLab[r[0]].correct,false);
+ element('#smNum').value=r[8];run('smGrade()');
+ assert.equal(JSON.parse(saved).mcuLab[r[0]].correct,true);
+}
+element('#smMode').value='图纸检查';element('#smEvidence').value='PB0 对照封装 18';
+run('smRecord();download()');
+assert.equal(run('JSON.stringify(learning.scores)'),original);
+assert.deepEqual(JSON.parse(saved).draft,fixture.draft);
+exported.text().then(md=>assert.ok(md.includes('PB0 对照封装 18')&&md.includes('旧笔记')));
+console.log('OK:',units.length,'MCU lessons, pin map, conflicts, clock, PCB and evidence');

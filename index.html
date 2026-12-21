@@ -53,6 +53,7 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 @media(max-width:920px){.learn{grid-template-columns:215px minmax(0,1fr);gap:14px}.rail{padding-right:7px}.dir a{font-size:.92rem;gap:6px;padding:8px}.repo{font-size:0;gap:0}.reader{padding:20px}.wrap{width:95%}.commands output{margin:0}}
 @media(max-width:760px){.learn{display:block;margin:12px 0}.mobile-menu{display:flex;justify-content:space-between;width:100%;padding:12px;align-items:center;color:var(--sea);font-weight:650}.rail{display:none;max-height:none;position:static;padding:10px 14px}.rail.open{display:block}.reader{padding:19px 16px}.lessonhead{gap:7px}.reader p{font-size:1rem}.reader h1{font-size:1.6rem;margin:14px 0}.quizgrid{grid-template-columns:1fr}.tabs{gap:5px;margin:13px 0 18px}.tabs a{padding:5px 8px;font-size:.84rem}.reader .story{margin:16px -7px}.story .commands{padding:10px}.story>svg{min-width:0}.reader .eyebrow{font-size:.82rem}.wrap{width:94%}nav{gap:12px;overflow-x:auto}nav a{white-space:nowrap;line-height:46px;font-size:.9rem}header .wrap{flex-wrap:wrap;gap:6px;padding-top:10px}nav{order:3;width:100%}.focusbox{padding:14px}.miniwork{padding:16px}.footnav{gap:10px}.logo{font-size:1.1rem}.logo i{width:32px;height:32px}}
 </style><link rel="stylesheet" href="electronics.css">
+<link rel="stylesheet" href="mcu.css">
 </head><body>
 <header><div class="wrap"><a href="#home" class="logo"><i id="mark"></i>关节实验室</a><nav aria-label="学习导航"><a href="#home">学习路线</a><a href="#unit">技术栈</a><a href="#tests">测验与复习</a><a href="#labs">交互实验</a><a href="#map">应用场景</a><a href="#notes">技术笔记</a></nav><a class="repo flex" href="https://github.com/z-y-m-123/embodied-lab" target="_blank" rel="noopener" id="repo">私有仓库</a></div></header>
 <main class="wrap" id="app"></main>
@@ -130,6 +131,7 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <path d="M346 93l38 27h83M161 116 97 91H43M378 133h14m-7-7v14" fill="none" stroke="#327a70"/>
 <g font-family="monospace" font-size="14" fill="#32665e"><text x="43" y="82">LiDAR</text><text x="400" y="111">CAMERA</text></g>
 </svg></template>
+<script src="mcu.js"></script>
 <script src="electronics.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
@@ -259,6 +261,7 @@ function editNote(i){if((state.draft.body||state.draft.title)&&!confirm('用这�
 function download(){
 let lines=['# 关节实验室 · 学习记录',new Date().toLocaleDateString(),profile,'## '+tracks[route].title+' · 最近一次完整测评'];
 lines.splice(3,0,'## 技术栈学习进度',...list.map(t=>t.id+' '+t.row[0]+' ｜ '+(learning.read[t.id]?'已读':'未标记已读')+' ｜ '+(learning.scores[t.id]===0?'答对':learning.scores[t.id]>0?'复习':'未答')+' ｜ '+(learning.done[t.id]?'已实操':'待实操')),'## 待复习知识点',...misses().map(t=>t.row[4]+'\n\n'+t.row[5]+'。'+t.row[8]));if(active.result)quiz.forEach((q,i)=>lines.push('### '+q[0]+' · '+(q[3]===active.result[i]?'答对':'待复习'),q[1],'作答　'+(q[2][active.result[i]]||'不确定'),'参考　'+q[2][q[3]],q[4]));else lines.push('尚未完成测评。');
+lines.push('## STM32 与 Arduino',...smRows.map(r=>{let e=smData()[r[0]];return '- '+r[1]+' ｜ '+(e?.correct?'答对':e?.correct===false?'复练':'未答')+' ｜ '+(e?.record||'没有记录')}));
 lines.push('## 嘉立创电子实操',...kitRows.map(r=>{let p=kitProgress()[r[0]];return '- '+r[1]+' ｜ '+(p?.passed?'预测通过':'待预测')+' ｜ '+(p?.measured?'有实测记录':'未记录实测')}));
 lines.push('## 首周实训',...fieldTasks.map(t=>{let e=learning.evidence[t[1]];return '- '+t[0]+' · '+(e?.passed?'已通过':e?.first?'待复算':'待练习')+' · 尝试 '+(e?.attempts||0)+' 次'+(e?.last!=null?' · 最近作答 '+e.last+' '+t[5]:'')}));
 lines.push('## '+tracks[route].title+' · 项目验收',stages.map((s,i)=>'- ['+(active.done[i]?'x':' ')+'] '+s[1]+' '+(active.done[i]||'')).join('\n'),'## 个人笔记');
@@ -2452,7 +2455,7 @@ app.innerHTML=`<div class="learn">${rail()}<article class="reader"><div class="l
 <h1>${t.id==="1-5"?"让小车停在目标前":r[0]}</h1>
 <div class="minor">${t.id==="1-5"?"第一课　·　":""}${levels[levelOf(t)]}　·　目录位置 ${j+1} / ${arr.length}　·　${goal}</div>
 <div class="tabs">${arr.map(a=>'<a href="#unit/'+a.id+'" class="'+(a===t?'sel':'')+'">'+(a.j+1)+' '+a.row[0].split(/[、，]/)[0]+(learning.scores[a.id]===0?' ✓':'')+'</a>').join('')}</div>
-<div class="minor" style="margin-bottom:12px">建议先读　${r[10]==="-"?"无需基础":getLesson(r[10])?jump(r[10]):pre}</div>${kitLinkFor(t.id)}<p class="copytext">${safe(r[1])}</p>
+<div class="minor" style="margin-bottom:12px">建议先读　${r[10]==="-"?"无需基础":getLesson(r[10])?jump(r[10]):pre}</div>${smRelated(t.id)}${kitLinkFor(t.id)}<p class="copytext">${safe(r[1])}</p>
 ${j===0?demo(i):''}
 <div class="focusbox"><h3>${i===7&&j===0?'试试取消录制，再发布一帧':'举个例子'}</h3><p>${safe(r[2])}</p></div>
 <h2>动手验证</h2><p>${safe(r[3])}</p>${r[12]?`<p class="checks"><b>排错提醒　</b>${safe(r[12])}</p><p><b>验收标准　</b>${safe(r[13])}</p>`:""}${follow(t)}
@@ -2467,7 +2470,7 @@ question(t,'inline');
 function confirmLab(id){learning.done[id]=!learning.done[id];save();$('#checkLab').textContent=learning.done[id]?'已完成实操 · 撤销':'标记实操完成'}
 function markRead(id){learning.read[id]=!learning.read[id];save();$('#readBtn').textContent=learning.read[id]?'已读 · 撤销':'标记已读'}
 async function copySample(b,i){try{await navigator.clipboard.writeText(chapters[i][7][2]);b.textContent='已复制'}catch{let range=document.createRange();range.selectNodeContents(b.closest('details').querySelector('code'));let s=window.getSelection();s.removeAllRanges();s.addRange(range);b.textContent='已选中，请手动复制'}}
-function tests(){let m=misses();app.innerHTML=`<section class="train"><div class="eyebrow">学习记录</div><h1>测验与复习</h1><p>${list.length} 节课 · 已读 ${list.filter(t=>learning.read[t.id]).length} 节 · 答对 ${correct(list)} 题 · 待复习 ${m.length} 题 · 自评完成 ${list.filter(t=>learning.done[t.id]).length} 次实操</p>
+function tests(){let m=misses();app.innerHTML=`<section class="train"><div class="eyebrow">学习记录</div><h1>测验与复习</h1>${smStatus()}<p>${list.length} 节课 · 已读 ${list.filter(t=>learning.read[t.id]).length} 节 · 答对 ${correct(list)} 题 · 待复习 ${m.length} 题 · 自评完成 ${list.filter(t=>learning.done[t.id]).length} 次实操</p>
 <div class="actions"><a class="btn primary" href="#test/mix">跨章测评 · ${chapters.length} 题</a><a class="btn" href="#test/loop">闭环小测</a>${m.length?'<a class="btn" href="#test/retry">重练错题 · '+m.length+' 题</a>':''}<a class="btn" href="#unit/${prevLesson().id}">返回学习</a></div>
 <div class="actions"><a href="#practice">首周实训 · 已通过 ${evidencePassed()}/${fieldTasks.length}</a><a href="#test/trace">联调测验 · ${newIds.length} 题</a></div>${suggestions(list)}<h2>按技术栈练习</h2><div class="quizgrid">${chapters.map((c,i)=>{let arr=chapter(i),n=correct(arr);return '<a href="#test/'+(i+1)+'"><strong>'+chapterHeading(i)+'</strong><small>'+c[3]+' · 答对 '+n+'/'+arr.length+'</small><div class="progress"><i style="width:'+100*n/arr.length+'%"></i></div></a>'}).join('')}</div><h2>错题记录</h2>${m.map(t=>'<a class="review" href="#unit/'+t.id+'">'+t.row[0]+'<small>回看讲解</small></a>').join('')||'<p>暂无待复习题。选“不确定”也会加入这里。</p>'}<p class="small" style="margin-top:22px">统计每道题最近一次作答。已读、答对与独立完成实验分开记录。切换设备前可在页底导出笔记。</p></section>`}
 let round, order=[];
@@ -2511,7 +2514,7 @@ app.innerHTML=`<section class="train"><div class="lessonhead"><span class="eyebr
 function advance(){round.idx++;persistRound();if(round.idx<round.ids.length)return showRound();
 let count=round.results.filter(Boolean).length;
 app.innerHTML=`<section class="train"><div class="eyebrow">本次结果</div><h1>答对 ${count} / ${round.ids.length} 题</h1>${suggestions(round.ids.map(getLesson))}<div class="actions"><a class="btn primary" href="#tests">测验目录</a>${misses().length?'<button class="btn" onclick="location.hash=\'test/retry\';if(round.mode===\'retry\')test(\'retry\',true)">重练错题</button>':''}<button class="btn" onclick="download()">导出学习记录</button></div>${round.ids.map((id,k)=>'<a class="review" href="#unit/'+id+'">'+getLesson(id).row[0]+'<span class="tag '+(round.results[k]?'teal':'warn')+'">'+(round.results[k]?'答对':'待复习')+'</span></a>').join('')}</section>`;scrollTo(0,0)}
-function labs(){app.innerHTML=`<section class="train"><div class="eyebrow">交互实验</div><h1>改变一个参数，观察结果</h1>${kitBanner()}<div class="quizgrid"><a href="#trace"><strong>单线程逐帧实验</strong>定位排队、延迟和超龄拒绝</a><a href="#practice"><strong>首周实训</strong>排队、时效、标定与选板</a><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
+function labs(){app.innerHTML=`<section class="train"><div class="eyebrow">交互实验</div><h1>改变一个参数，观察结果</h1>${smBanner()}${kitBanner()}<div class="quizgrid"><a href="#trace"><strong>单线程逐帧实验</strong>定位排队、延迟和超龄拒绝</a><a href="#practice"><strong>首周实训</strong>排队、时效、标定与选板</a><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
 const levels=['入门必修','项目选修','科研进阶'];
 const levelOf=t=>t.row[9]??(['9-5','12-3','12-4'].includes(t.id)?2:t.j>=2?1:0);
 const jump=(id,label)=>'<a href="#unit/'+id+'">'+(label||getLesson(id).row[0])+'</a>';
@@ -2534,7 +2537,7 @@ let selectedStep=0;
 function home(){
 const routeIndex=routes[learning.path]?learning.path:1;
 app.innerHTML=`<section class="portal"><div class="start"><div class="eyebrow">具身智能与嵌入式系统</div><h1>小车怎么知道<br>自己该停了？</h1><p>给它一个 1 米外的目标。看传感器如何测量、处理器怎样判断、电机如何动作，再用下一次测量纠正偏差。</p><div class="actions"><a class="btn primary" href="#unit/1-5">开始第一课</a><a class="btn" href="#bench">试跑仿真</a></div><div class="resume">${jump(prevLesson().id,'继续学习 · '+prevLesson().row[0])}</div></div><div class="schematic"><div class="flex split"><strong>机器人控制闭环</strong><small>点选环节查看信号</small></div><div class="circuit"><svg class="wires" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M66 37H534V263H66Z" stroke="#64b8ac" fill="none" stroke-width="2"/><path d="M140 32l8 5-8 5M296 32l8 5-8 5M452 32l8 5-8 5M529 88l5 8 5-8M529 201l5 8 5-8M460 258l-8 5 8 5M304 258l-8 5 8 5M148 258l-8 5 8 5M61 213l5-8 5 8M61 99l5-8 5 8" stroke="#95e1cf" stroke-width="2.5" fill="none"/></svg>${stagesOfLoop.map(([name,id],i)=>`<button data-step="${i}" style="grid-area:${['1/1','1/3','1/5','1/7','3/7','5/7','5/5','5/3','5/1'][i]}" onclick="stepView(${i})"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]}"/></svg>${name}</button>`).join('')}<div class="rover">${$('#fleet').innerHTML}</div><span class="returnLine">反馈</span></div></div></section><div id="stepInfo" aria-live="polite"></div>
-${kitBanner()}<section class="fieldBanner"><div><h2>一帧图像，多久才变成动作？</h2><p>从排队到电机响应，逐帧对比两种处理策略。首周实训已通过 ${evidencePassed()} / ${fieldTasks.length} 项。</p></div><div class="actions"><a class="btn" href="#trace">逐帧实验</a><a class="btn" href="#practice">首周实训</a></div></section>
+${smBanner()}${kitBanner()}<section class="fieldBanner"><div><h2>一帧图像，多久才变成动作？</h2><p>从排队到电机响应，逐帧对比两种处理策略。首周实训已通过 ${evidencePassed()} / ${fieldTasks.length} 项。</p></div><div class="actions"><a class="btn" href="#trace">逐帧实验</a><a class="btn" href="#practice">首周实训</a></div></section>
 <section class="plan"><div class="flex split"><h2>选择你的起点</h2><a href="#test/mix">先测基础</a></div><div class="options">${routes.map((r,i)=>`<button onclick="pathView(${i})">${r[0]}</button>`).join('')}</div><div id="planBody"></div></section>
 <section class="plan"><div class="flex split"><h2>技术栈目录</h2><small>${chapters.length} 章 · ${list.length} 节</small></div><div class="options">${['全部',...levels].map((n,i)=>`<button onclick="catalog(${i-1})">${n}</button>`).join('')}</div><div id="catalog"></div></section>
 <section class="plan"><h2>模型怎样从一次失败中进步？</h2><p>控制闭环每次纠正动作。开发团队还会用多次任务的记录，改进下一版程序或模型。</p><div class="sequence">${[['采集','6 次失败中，4 次来自旧帧，2 次发生了遮挡。保留失败前后的时间戳和动作。','12-6'],['训练与评测','整段留出未见场景。对比只改队列、只改模型和同时修改三种结果。','12-5'],['设备部署','核对输出单位和阈值翻转，在持续负载下检查慢帧。','13-7'],['现场回放','用旧版本复现，找出第一处差异。把这个失败写成自动检查，再采集新场景。','14-7']].map(([n,p,id])=>`<div><h3>${jump(id,n)}</h3><p>${p}</p></div>`).join('')}</div></section>
@@ -2714,7 +2717,7 @@ function fieldLink(id){
  if(i<0)i=['13-3','14-5','10-5','13-5'].indexOf(id);
  return i<0?'':`<a href="#practice/${i}">实训 · ${fieldTasks[i][0]}</a>`}
 
-function render(){let [name,param]=location.hash.slice(1).split('/');let f={electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';let section=({electronics:'labs',trace:'labs',practice:'labs',bench:'labs',drive:'labs',lab:'labs',test:'tests',quiz:'map'})[name]||name;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+section));f[name](param);scrollTo(0,0)}
+function render(){let [name,param]=location.hash.slice(1).split('/');let f={stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';let section=({stm32:'labs',electronics:'labs',trace:'labs',practice:'labs',bench:'labs',drive:'labs',lab:'labs',test:'tests',quiz:'map'})[name]||name;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+section));f[name](param);scrollTo(0,0)}
 
 $('#export').onclick=download;window.onhashchange=render;render()
 </script></body></html>

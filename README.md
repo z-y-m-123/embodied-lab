@@ -2,6 +2,17 @@
 
 [继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
 
+## STM32、CubeIDE 与 PCB 实操
+
+[控制板目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32)以立创地阔星 STM32F103C8T6、LQFP48 和 STM32CubeF1 HAL 为例。专题独立编号，答题状态保存在原记录的 mcuLab 字段。原来的章节顺序、随堂测验与电子实验标识保持不变。
+
+1. 从[用途和故障对照](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/uses)开始，核对板卡原理图和数据手册，用[配脚图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/pins)找出一处硬件冲突。
+2. 按 [CubeMX 与 CubeIDE 教程](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/cube)生成工程，再算时钟和调试外设。下载的 C 片段需要放到生成工程指定的用户代码区。
+3. 跟着[原理图作业](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/schematic)在嘉立创 EDA 画一块灯键扩展板。网页覆盖端点连通性，封装、间距、回流和制造检查在 EDA 中完成。下载的 CSV 为教学物料与网络核对表。
+4. 用 [Arduino UNO R3](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/uno)对照旋钮调光，再回到 STM32 合并 ADC、按键和 PWM。
+
+执行 `node examples/export_mcu.cjs` 导出示例、48 脚速查表和实验检查表。执行 `python3 tests/mcu_host.py` 在电脑上验证 Arduino 示例逻辑与计数边界。此检查使用模拟接口，不含板端编译与电气测试。完整回归还需 `node tests/flow.cjs` 和 `python3 tests/verify_course.py`。
+
 ## 嘉立创电子实操
 
 [实验目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics)覆盖电路测量、MCU、实时任务、总线和系统验证。原知识点 ID 保持不变。每个电子实验用独立 ID 保存预测记录，实测由学习者另填，保留纸面推算与软件仿真的区别。
@@ -10,7 +21,7 @@
 2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
 3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
 
-网站本地预览需同时保留 index.html、electronics.js、electronics.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
+网站本地预览需同时保留 index.html、electronics.js、electronics.css、mcu.js、mcu.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
 
 ## 先用浏览器跑一次闭环
 

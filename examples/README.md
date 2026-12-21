@@ -51,3 +51,11 @@ idf.py build
 最后两条需 ESP-IDF 5.4.x 环境。先在[立创开发板资料中心](https://wiki.lckfb.com/zh-hans/esp32s3r8n8/download-center.html)核对板次。将所有外接模块断开，按网页中的实验说明单独烧录和接线。设备端 C 示例未经过实际编译、烧录与仪表验证。可先运行生成的 Python 示例学习帧解析、标定、时序和统计。不要把模拟数据当成实测。
 
 [嘉立创 EDA 专业版](https://lceda.cn/page/download)用于绘图和电路仿真，[乐鑫国内下载](https://dl.espressif.cn/dl/esp-idf/)提供 Windows 开发工具。课程不会自动上传或创建外部工程。
+
+## STM32 和 Arduino 教学文件
+
+在仓库根目录运行 `node examples/export_mcu.cjs joint-mcu`，脚本只创建新目录。打开 pins.csv 对照封装图，checklist.csv 可用来填个人实验记录。
+
+- hal-fragments 中的 .c 是互相独立的插入片段。在 CubeMX 中按课程说明启用对应外设，保持默认集中初始化。打开生成的 Core/Src/main.c，将片段放在注释指定区域，不能直接把整个目录加入工程。
+- arduino 中每个目录是一份 UNO R3 独立草图。使用 Arduino IDE 选择 Arduino AVR Boards 下的 Arduino Uno。两种板子的供电和逻辑电平需要分别核对。
+- 电脑版测试使用模拟接口与宿主机编译器，不能验证 HAL 工程配置、固件时序、PCB 规则或硬件接线。实物证据需记录测点、单位、仪器设置和失败对照。
