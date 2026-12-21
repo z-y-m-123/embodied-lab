@@ -65,9 +65,25 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 每组含 A、B 两台单故障模拟设备。读数是教学回放，PB0 电流采用理想模型。工程项目的作品由学习者自行核验。各节的六步练习可以单独记草稿。新记录保存在原浏览器数据的 workshopV1 下，使用固定的案例和故障名作为键。不要重排 A、B 或复用旧故障名。重练保留曾经通过的标记，详细过程请先保存到笔记。已有题目、错题和实操记录独立统计。
 
+## 按 STM32 讲义找课
+
+打开[STM32 专题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32)，展开「按《STM32笔记》页码找课」。页码按 123 页版 PDF 排序。课程使用自己的图示与代码，不附原文件。新手先读 C 和电路预备课，熟悉开发板的读者可直接查引脚或实验。
+
+| 对照章节 | 上机练习 | 验收证据 |
+|---|---|---|
+| GPIO 与输入 | [低有效与高有效](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/regbits) | 两条电流路径、ODR 和 IDR |
+| 定时器 | [双通道回测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/loopback) | 周期与高电平时间，按 TI2 配对 |
+| ADC 与 DMA | [缓冲区交接](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/halfdma) | 通道顺序、覆盖期限和漏块 |
+| USART 与 SPI | [错误帧重同步](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/packet) · [读取芯片身份](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/nor) | 正常与截断输入的差异、片选范围 |
+| I²C 与显示 | [MPU6050](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/imu) · [OLED](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/oled) | 翻面读数和点阵字节 |
+
+工程拓展继续到 RTOS、PCB、升级回退和整机延迟。原课用数值预测，新实验做两道理解题，答错后在测验与复习页回到原课。实验记录标明网页练习、图纸检查、电脑运行或硬件实测。网页记录不能代替硬件验收。
+
+运行 `python3 examples/f103_replay.py` 查看串口和传感器案例。运行 `node tests/flow.cjs` 从实际课程数据核对目录、题库、重试、笔记、历史记录、交互模型和课内 Python 片段。该命令还需要 Python 3 和本机 C 编译器。
+
 ## STM32、CubeIDE 与 PCB 实操
 
-[控制板目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32)以立创地阔星 STM32F103C8T6、LQFP48 和 STM32CubeF1 HAL 为例。专题独立编号，答题状态保存在原记录的 mcuLab 字段。原来的章节顺序、随堂测验与电子实验标识保持不变。
+[控制板目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32)以立创地阔星 STM32F103C8T6、LQFP48 和 STM32CubeF1 HAL 为例。原课沿用 mcuLab，新增实验以 f103V1 下独立的课程 ID 和题目标识保存，展示顺序与存储无关。原来的章节顺序、随堂测验与电子实验标识保持不变。
 
 1. 从[用途和故障对照](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/uses)开始，核对板卡原理图和数据手册，用[配脚图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/pins)找出一处硬件冲突。
 2. 按 [CubeMX 与 CubeIDE 教程](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/cube)生成工程，再算时钟和调试外设。下载的 C 片段需要放到生成工程指定的用户代码区。

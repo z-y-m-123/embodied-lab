@@ -133,7 +133,7 @@ function home(){
  <section class="edBlock"><div class="edTitle"><h2>动手试一试</h2><a href="#labs">进入实验室</a></div><div class="edGrid edFeatures">${features.map(([u,n,p,img])=>'<a href="#'+u+'"><div class="edScene" aria-hidden="true">'+img+'</div><h3>'+n+'</h3><p>'+p+'</p></a>').join('')}</div></section></div>`
 }
 function edItems(){
- return [...Object.entries(guides).map(([id,g])=>['guide/'+id,g.title,g.label,g.intro]),...zLessons.map(t=>['start/'+t.id,t.title,'零基础预备课',t.goal]),...list.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0],t.id+' '+t.row[1]]),...kitRows.map(t=>['electronics/'+t[0],t[1],'电子实操',t[5]]),...smRows.map(t=>['stm32/'+t[0],t[1],'STM32 与 Arduino',t[3]]),...swIds.map(id=>['studio/'+id,swCases[id].title,'工程排错',swCases[id].goal])]
+ return [...Object.entries(guides).map(([id,g])=>['guide/'+id,g.title,g.label,g.intro]),...zLessons.map(t=>['start/'+t.id,t.title,'零基础预备课',t.goal]),...list.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0],t.id+' '+t.row[1]]),...kitRows.map(t=>['electronics/'+t[0],t[1],'电子实操',t[5]]),...fLessons.map(t=>['stm32/'+t.id,t.title,'STM32 实验',t.goal]),...smRows.map(t=>['stm32/'+t[0],t[1],'STM32 与 Arduino',t[3]]),...swIds.map(id=>['studio/'+id,swCases[id].title,'工程排错',swCases[id].goal])]
 }
 function edResults(query){
  const q=query.trim().toLowerCase(),pool=[...edAreas.map(t=>['courses/'+t[0],t[1],'学习方向',t[2]]),...edItems(),['pinout','STM32 引脚速查图','工具','STM32F103C8T6 48 脚 配脚 pinout GPIO PWM '+pinRows.map(r=>r.slice(0,2).join(' ')).join(' ')],...edLinks.map(t=>[...t,'栏目','']),['path','零基础实践主线','学习路线','STM32 实时系统 RTOS PCB'],['inside','拆解 PB0','芯片内部',''],['bench','闭环仿真','实验室','小车'],['tests','测验与复习','个人中心','错题'],['map','应用场景','项目工坊','机械臂 飞行器 云台 四足机器人 移动机器人'],['notes','技术笔记','个人中心','导出'],['trace','逐帧实验','实验室','延迟 积压']];
@@ -155,7 +155,7 @@ function courses(id){
  const [,title,,desc,first,links,chs,lab,sub,labName]=edAreas[i],items=edItems();
  const entries=[...new Set([first,...links.split(' ')])].map(k=>k==='stm32'?['stm32','STM32 与 Arduino 专题','配脚、时钟、驱动与 PCB']:items.find(t=>t[0]===k));
  const more=chs?chs.split(' ').map(j=>chapter(Number(j)-1)).flat().filter(t=>!entries.some(e=>e[0]==='unit/'+t.id)):[];
- edPanel(title,desc,`<div class="edActions"><a href="#${first}" class="edBtn filled">从第一课开始</a><a href="#${lab}" class="edBtn">${labName}</a>${id==='mcu'?'<a href="#pinout" class="edBtn">引脚速查图</a>':''}<a href="#courses">所有方向</a></div><h2>分层知识树</h2>${pathTree(id)}<details><summary>原有目录 · ${sub}</summary><div class="edBox">${edList(entries)}</div>${more.length?'<h2>更多相关课程</h2><div class="edBox">'+edList(more.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0]]))+'</div>':''}</details>`)
+ edPanel(title,desc,`<div class="edActions"><a href="#${first}" class="edBtn filled">从第一课开始</a><a href="#${lab}" class="edBtn">${labName}</a>${id==='mcu'?'<a href="#stm32" class="edBtn">STM32 全部课程</a><a href="#pinout" class="edBtn">引脚速查图</a>':''}<a href="#courses">所有方向</a></div><h2>分层知识树</h2>${pathTree(id)}<details><summary>原有目录 · ${sub}</summary><div class="edBox">${edList(entries)}</div>${more.length?'<h2>更多相关课程</h2><div class="edBox">'+edList(more.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0]]))+'</div>':''}</details>`)
 }
 function me(){
  const read=list.filter(t=>learning.read[t.id]).length;

@@ -418,14 +418,7 @@ function smStatus(){
  let data=smData(),wrong=smRows.filter(r=>data[r[0]]?.correct===false);
  return '<div class="kitLinks"><a href="#stm32">控制板预测 · '+smRows.filter(r=>data[r[0]]?.correct).length+' / '+smRows.length+'</a>'+wrong.map(r=>'<a href="#stm32/'+r[0]+'">复练 · '+r[1]+'</a>').join('')+'</div>'
 }
-function smIndex(){
- let data=smData();
- return `<section class="kit"><div class="kitTop"><a href="#road">← 学习路线</a><a href="#electronics">嘉立创与 ESP32-S3 实验</a></div>
- <section class="kitStart"><div><div class="eyebrow">立创地阔星　/　STM32F103C8T6</div><h1>从引脚到控制板</h1><p>先在电脑上看图、配脚、画时钟树。再把 PB0 变成调光输出，用另一个引脚测回来，最后设计一块灯键扩展板。</p><div class="actions"><a class="btn primary" href="#stm32/uses">第一课 · 用在哪里</a><a class="btn" href="#stm32/cube">CubeIDE 上手</a></div></div>${smCircuit}</section>
- <div class="kitLinks"><a href="#start">从零学 C 与电路</a><a href="#start/pin">从圆点认芯片引脚</a><a href="#start/final">先做灯键项目</a></div><p>原理视频可配合江协科技，板级连接以立创地阔星为例。示例采用 STM32CubeF1 HAL。标准库视频里的函数名不能直接粘进 HAL 工程。</p>
- <div class="kitLinks"><a href="#pinout">引脚速查图</a><a href="#stm32/pins">48 脚配图</a><a href="#stm32/clock">时钟树</a><a href="#stm32/route">PCB 连线</a><a href="#stm32/uno">Arduino 对照</a><a href="#notes">技术笔记</a></div>
- ${smStatus()}<div class="kitGrid">${smSections.map(([a,b,title],i)=>'<section><h3>0'+(i+1)+'　'+title+'</h3>'+smRows.slice(a,b).map((r,k)=>'<a href="#stm32/'+r[0]+'"><small>'+two(a+k+1)+'</small><span>'+r[1]+'</span><em>'+(data[r[0]]?.correct?'✓':data[r[0]]?.correct===false?'↻':'→')+'</em></a>').join('')+'</section>').join('')}</div></section>`
-}
+function smIndex(){return fIndex()}
 function smGrade(){
  let r=smRows.find(x=>x[0]===smId),v=$('#smNum').value.trim();
  if(!v||!Number.isFinite(Number(v)))return;
@@ -450,10 +443,11 @@ function smCases(i){
  return '<div class="smBtns">'+smProjects.map((x,k)=>'<button aria-pressed="'+(k===i)+'" onclick="document.getElementById(\'smCase\').innerHTML=smCases('+k+')">'+x[0]+'</button>').join('')+'</div><div class="kitAccept"><h3>'+label+' · '+title+'</h3><p>'+job+'</p><p><b>用到的外设　</b>'+tools+'</p><p><b>怎样试错　</b>'+fail+'</p><a href="#stm32/'+url+'">进入对应实验 →</a></div>'
 }
 function stm32(id){
+ if(Object.hasOwn(fBook,id))return fPage(id);
  const i=smRows.findIndex(x=>x[0]===id);
  if(i<0){app.innerHTML=smIndex();return}
  smId=id;smFirst=-1;
- const r=smRows[i],prev=smRows[i-1],next=smRows[i+1],p=smData()[id]||{},arduino=i>=24;
+ const r=smRows[i],prev=i===24?null:smRows[i-1],next=smRows[i+1],p=smData()[id]||{},arduino=i>=24;
  let widget='';
  if(id==='uses')widget='<div class="kitPiece" id="smCase">'+smCases(0)+'</div>';
  if(['pins','read','cube'].includes(id))widget='<div class="kitDesk"><section id="smPackage">'+smPackage()+'</section><section id="smMux">'+smMux()+'</section></div>';
@@ -462,7 +456,7 @@ function stm32(id){
  if(id==='blink')widget+='<div class="kitLinks"><a href="#guide/output">实验 · 写 1 后为什么还读到低电平？</a></div>';
  if(id==='capture'||id==='pwm')widget+='<div class="kitLinks"><a href="#guide/loopback">实验 · 同时测回 PWM 周期和脉宽</a></div>';
  if(['route','layout','review','schematic','joint'].includes(id))widget='<div class="kitDesk"><section><h3>原理图 · 灯键扩展板</h3>'+smCircuit+'<p>PB0 输出高电平，电流从 R1 流向 D1。按钮闭合时 PB1 接地，外部上拉 R2 限制电流。D1 的 A、K 要与实际封装编号对应。</p><details><summary>先自己回答三个问题</summary><p>拔掉 R2 后，PB1 在松开时还能保证高电平吗？把 D1 反装后 PB0 还有波形吗？J1 上下翻转后哪条电源网最危险？</p><p>若无其他上拉，输入可能悬空。反装时一般仍有输出波形，灯却不亮。反插导致引脚错接，先断电核对四根线。</p></details></section><section id="pcbLab">'+smBoard()+'</section></div>';
- app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#stm32">← STM32 与 Arduino 目录</a><span>${smSections.find(g=>i>=g[0]&&i<g[1])[2]}　${two(i+1)} / ${smRows.length}</span></div><h1>${r[1]}</h1><p>${r[3]}</p>${pinWidget(pinLessonScenes[id])}${swSheet('stm32',id)}${['blink','cube','pins'].includes(id)?swNav('inside'):''}
+ app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#stm32">← STM32 与 Arduino 目录</a><span>${arduino?'Arduino 对照 · '+(i-23)+' / '+(smRows.length-24):fTitle(id)}</span></div><h1>${r[1]}</h1><p>${r[3]}</p>${arduino?"":fContext(id)}${pinWidget(pinLessonScenes[id])}${swSheet('stm32',id)}${['blink','cube','pins'].includes(id)?swNav('inside'):''}
  <div class="kitLinks">${r[10].split(' ').map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+mcuSources[k]+'">'+(mcuLabels[k]||'STM32'+k.toUpperCase())+' ↗</a>').join('')}</div>
  ${i>=6&&i<24?'<div class="smSafe">先断电改线，使用同一参考地。STM32 实验仅接 3.3 V 逻辑，外设分开搭建。不要把电机、电池或 5 V 信号直接接到 IO。</div>':''}
  <section class="kitPiece"><h3>01　${i>=20&&i<24?'图纸与约束':'准备与接线'}</h3><p>${r[4]}</p><h3>02　${arduino?'在 Arduino IDE 中操作':i>=20?'在嘉立创 EDA 中操作':'动手配置'}</h3><p>${r[5]}</p>
@@ -472,6 +466,6 @@ function stm32(id){
  <section class="kitPiece"><div class="eyebrow">独立预测　/　${p.correct?'已答对':p.correct===false?'待复练':'待作答'}</div><h2>${r[7]}</h2>
  <form class="actions" onsubmit="event.preventDefault();smGrade()"><input id="smNum" required type="number" step="any" aria-label="数值答案"><button class="btn primary">检查答案</button></form><p id="smResult" role="status"></p>
  <details><summary>记下你的配置、测点和证据</summary><select aria-label="证据来源" id="smMode"><option>预习记录</option><option>图纸检查</option><option>软件验证</option><option>硬件实测</option></select><textarea id="smEvidence" aria-label="实验证据" rows="4" placeholder="引脚与方向、配置值、读数和单位、故障对照结果"></textarea><div class="actions"><button class="btn" onclick="smRecord()">保存证据</button><a href="#notes">技术笔记</a></div><p id="smSaved" role="status"></p></details></section>
- <div class="kitLinks">${jump(r[2],'回看原理 · '+getLesson(r[2]).row[0])}<a href="#stm32/pins">查引脚</a><a href="#stm32/cube">画配置图</a><a href="#electronics/setup">安装嘉立创 EDA</a></div><div class="kitTop">${prev?'<a href="#stm32/'+prev[0]+'">← 上一课</a>':'<a href="#stm32">目录</a>'}${next?'<a class="btn primary" href="#stm32/'+next[0]+'">下一步 · '+next[1]+'</a>':'<a class="btn primary" href="#stm32">复习与进度</a>'}</div></section>`;
+ <div class="kitLinks">${jump(r[2],'回看原理 · '+getLesson(r[2]).row[0])}<a href="#stm32/pins">查引脚</a><a href="#stm32/cube">画配置图</a><a href="#electronics/setup">安装嘉立创 EDA</a></div>${arduino?`<div class="kitTop">${prev?'<a href="#stm32/'+prev[0]+'">← 上一课</a>':'<a href="#stm32">目录</a>'}${next?'<a class="btn primary" href="#stm32/'+next[0]+'">下一步 · '+next[1]+'</a>':'<a class="btn primary" href="#stm32">复习与进度</a>'}</div>`:fNav(id)}</section>`;
  if(['cube','pwm','clock'].includes(id))smClock()
 }

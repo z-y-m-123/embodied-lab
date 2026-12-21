@@ -30,26 +30,26 @@ const pathTopics={
  ['PCB 制作与检查','按板框摆件，沿飞线布线，输出实际尺寸纸样。','epcb slayout sroute sreview wlayout','打样前检查 Gerber 与 BOM']
  ],
  mcu:[
- ['单片机与启动','沿复位入口追到 main，分清存储器和外设。','suses sselect 4-1 4-5','启动文件、链接脚本与栈顶'],
- ['工具链与下载','在 CubeMX 画配置，在 CubeIDE 构建和单步。','scube zconfig sblink','调试器连接失败与复位策略'],
- ['数据手册与引脚','从封装圆点找到 PB0，再判断复用冲突。','sread zpin spins','对照原理图标出全部电源脚与启动脚'],
- ['GPIO 输入输出','把一行代码、电平和灯的极性对应起来。','4-2 sblink goutput zswitch zfinal wlamp'],
- ['显示与状态输出','先用串口检查显示所需的数据。','suart','OLED 显存寻址、字模与局部刷新'],
- ['外部中断与 NVIC','用按键复现抖动，区分边沿和一次有效操作。','zbounce sirq 4-6 wkey','EXTI 线映射、挂起标志与嵌套优先级'],
- ['RCC 与时钟树','沿总线定位定时器真正使用的时钟。','sclock gtick','外部晶振、PLL 与时钟输出验证'],
- ['TIM 定时器','先数脉冲，再输出、捕获和测量速度。','gtick gpulse spwm wpulse scapture gloopback 4-8 sencoder 4-3','定时中断与外部计数｜舵机脉宽限位｜双通道正交解码'],
- ['ADC 采样','计算电压，留独立点检查标定。','sadc ecal 3-3 wvolt','采样时间和信号源阻抗'],
- ['DMA 与缓冲区','标出采样正在写哪一半，CPU 何时可读。','4-4 sdma 4-7 wbuffer','半满中断与过载计数'],
- ['USART 与协议解析','从回环到帧解析，故意截断消息并重新同步。','suart 6-1 6-8 eframe ers485','空闲中断与变长 DMA 接收'],
- ['I²C 两线总线','看懂地址、应答和读寄存器的过程。','6-2 si2c ei2c','读写时序与总线卡死恢复'],
- ['SPI 同步通信','确认时钟采样边沿，先回环后接器件。','sspi espi','用逻辑分析仪识别四种模式'],
- ['CAN 与节点互联','先验证控制器，再验证收发器和仲裁。','scan 6-3 ecan 6-4','过滤器、错误计数与总线恢复'],
- ['Flash 与掉电数据','先读懂启动地址，再设计参数的保存方式。','4-5','页擦除与写入寿命｜断电时的双份参数恢复'],
- ['RTC、看门狗与故障','区分日历时钟、任务期限和看门狗复位。','srtc sguard 14-5','待机唤醒与复位原因记录'],
- ['FreeRTOS 实时系统','比较协作与抢占，检测控制超期和过时指令。','grtos 5-1 5-2 eperiod 5-5 gmail 5-3 equeue 5-7 5-4 elock 5-6 etiming 5-8','STM32 移植与栈水位｜中断向任务交接｜RT-Thread 与 Zephyr 对照'],
- ['PCB 与板级调试','从灯键扩展板检查封装、布线和测试点。','sschematic slayout sroute sreview wlayout','最小系统上电分区检测'],
- ['升级与异常恢复','先掌握分包、校验、重连和恢复条件。','6-8 6-7 14-3','Bootloader 分区与应用跳转｜掉电回退验证'],
- ['整机联调','串起传感器、控制周期、通信和日志。','sjoint 14-1 espeed wwheel 14-9','在实板上记录端到端延迟'],
+ ['单片机与启动','沿复位入口追到 main，分清存储器和外设。','suses sselect 4-1 4-5 sbootstack'],
+ ['工具链与下载','在 CubeMX 画配置，在 CubeIDE 构建和单步。','scube zconfig sblink sswdebug'],
+ ['数据手册与引脚','从封装圆点找到 PB0，再判断复用冲突。','sread zpin spins srails'],
+ ['GPIO 输入输出','把一行代码、电平和灯的极性对应起来。','4-2 sblink goutput zswitch zfinal wlamp sregbits ssensor'],
+ ['显示与状态输出','先用串口检查显示所需的数据。','suart soled'],
+ ['外部中断与 NVIC','用按键复现抖动，区分边沿和一次有效操作。','zbounce sirq 4-6 wkey sexti'],
+ ['RCC 与时钟树','沿总线定位定时器真正使用的时钟。','sclock gtick spll'],
+ ['TIM 定时器','先数脉冲，再输出、捕获和测量速度。','gtick gpulse spwm wpulse scapture gloopback 4-8 sencoder 4-3 scounting sservolimit sbridge squad'],
+ ['ADC 采样','计算电压，留独立点检查标定。','sadc ecal 3-3 wvolt simpedance'],
+ ['DMA 与缓冲区','标出采样正在写哪一半，CPU 何时可读。','4-4 sdma 4-7 wbuffer shalfdma'],
+ ['USART 与协议解析','从回环到帧解析，故意截断消息并重新同步。','suart 6-1 6-8 eframe ers485 sidle spacket'],
+ ['I²C 两线总线','看懂地址、应答和读寄存器的过程。','6-2 si2c ei2c sunblock simu'],
+ ['SPI 同步通信','确认时钟采样边沿，先回环后接器件。','sspi espi sspimode snor'],
+ ['CAN 与节点互联','先验证控制器，再验证收发器和仲裁。','scan 6-3 ecan 6-4 scanfilter'],
+ ['Flash 与掉电数据','先读懂启动地址，再设计参数的保存方式。','4-5 swear sdualcopy'],
+ ['RTC、看门狗与故障','区分日历时钟、任务期限和看门狗复位。','srtc sguard 14-5 sstandby'],
+ ['FreeRTOS 实时系统','比较协作与抢占，检测控制超期和过时指令。','grtos 5-1 5-2 eperiod 5-5 gmail 5-3 equeue 5-7 5-4 elock 5-6 etiming 5-8 srtosport snotify sotheros'],
+ ['PCB 与板级调试','从灯键扩展板检查封装、布线和测试点。','sschematic slayout sroute sreview wlayout sbringup'],
+ ['升级与异常恢复','先掌握分包、校验、重连和恢复条件。','6-8 6-7 14-3 shandoff srollback'],
+ ['整机联调','串起传感器、控制周期、通信和日志。','sjoint 14-1 espeed wwheel 14-9 slatency'],
  ['Arduino 对照','带着同一个调光任务迁移到另一套工具链。','suno sfade sknob'],
  ['ESP32 对照','分清芯片、开发板与工具链差异。','eboot eonboard eblink ekey eirq epwm eadc edma euart estale']
  ],
@@ -98,6 +98,7 @@ function pathState(url){
  if(kind==='guide')return labStatus(id);
  if(kind==='studio')return swDone(id)===2?'已通过':swDone(id)?'已过一项':'';
  if(kind==='electronics')return state.electronics?.[id]?.passed?'已通过':'';
+ if(kind==='stm32'&&Object.hasOwn(fBook,id))return fStatus(id);
  if(kind==='stm32')return state.mcuLab?.[id]?.correct?'已答对':state.mcuLab?.[id]?.correct===false?'待复习':'';
  return ''
 }

@@ -29,6 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
+for(const src of ['f103-lessons.js','f103.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -325,7 +326,7 @@ console.log('OK:',zrows.length,'primer lessons, all traces, independent quizzes,
 // The new subject routes are views of existing lessons, never a second progress index.
 const areas=JSON.parse(run('JSON.stringify(edAreas)'));
 const indexed=run('edItems().map(t=>t[0])');
-assert.equal(new Set(indexed).size,ids.length+units.length+zrows.length+kits.length+incidentIds.length+run('Object.keys(guides).length'));
+assert.equal(new Set(indexed).size,ids.length+units.length+zrows.length+kits.length+incidentIds.length+run('Object.keys(guides).length+fLessons.length'));
 assert.equal(new Set(areas.map(a=>a[0])).size,9);
 const showRoute=path=>{
  run("location.hash="+JSON.stringify('#'+path)+";render()");
@@ -421,7 +422,7 @@ const legacyBeforeLabs=JSON.parse(saved);
 assert.match(showRoute('path'),/七个环节/);
 const treeLinks=run("edAreas.flatMap(([k])=>pathTopics[k].flatMap(g=>g[2].split(' ').map(pathURL)))");
 assert.deepEqual([...new Set(treeLinks)].sort(),[...indexed].sort());
-assert.match(showRoute('courses/mcu'),/建设中/);
+assert.doesNotMatch(showRoute('courses/mcu'),/建设中/);
 assert.match(run("edResults('FreeRTOS')"),/#guide\/rtos/);
 const answersByLab={output:[1,1,2],loopback:[750,0,1000],tick:[15,499,16],pulse:[750,1000],rtos:[8,2,2],mail:[19,6,1]};
 for(const [id,inputs] of Object.entries(answersByLab)){
@@ -547,3 +548,63 @@ assert.match(run('smPackage()'),/poPad bottom collision/);
 assert.deepEqual(JSON.parse(saved).guideV1,pinSnapshot.guideV1);
 assert.deepEqual(JSON.parse(saved).notes,pinSnapshot.notes);
 console.log('OK: 48 pin positions, port and peripheral lookup, diagrams, shared pins and existing lab progress');
+// F103 additions must never take ownership of a legacy storage key.
+const beforeF=JSON.parse(saved), newRows=JSON.parse(run('JSON.stringify(fLessons)'));
+const orderF=Array.from(run('fOrder')), startF=showRoute('stm32');
+assert.equal(orderF.length,new Set(orderF).size);
+assert.deepEqual([...orderF].sort(),[...units.slice(0,-3).map(r=>r[0]),...newRows.map(t=>t.id)].sort());
+assert.ok(run('fReading.every(r=>r.ids.every(k=>fOrder.includes(k)))'));
+assert.ok(orderF.every(id=>startF.includes('#stm32/'+id)));
+for (const [i,id] of orderF.entries()){
+ const result=showRoute('stm32/'+id);
+ if(i>0)assert.ok(result.includes('#stm32/'+orderF[i-1]),id);
+ if(i<orderF.length-1)assert.ok(result.includes('#stm32/'+orderF[i+1]),id);
+}
+const examplesF={};
+for(const t of newRows){
+ const id=t.id, detail=showRoute('stm32/'+id);
+ assert.ok(t.steps.length>=3 && t.check && t.fault && t.cases.length>=2);
+ assert.ok(detail.includes(t.title) && detail.includes('理解测试'));
+ assert.equal(t.quiz.length,2);
+ assert.ok(t.refs.every(([label,url])=>label&&url.startsWith('https:')),id);
+ for(const [caption,src] of t.code){
+  if(caption.includes('Python'))examplesF[id]=execFileSync('python3',['-c',src],{encoding:'utf8'}).trim()
+ }
+ for(const [j,c] of t.cases.entries())assert.ok(run(`fCase('${id}',${j})`).includes(c[1]));
+ for(const [j,[k,q,choices,a,why]] of t.quiz.entries()){
+  assert.ok(a>=0&&a<choices.length&&q&&why&&choices.length===3);
+  run(`fAnswer('${id}',${j},${(a+1)%3})`);
+  assert.ok(showRoute('tests').includes('复练 · '+t.title));
+  run(`fAnswer('${id}',${j},${a})`);
+  assert.equal(element('#fQuiz').innerHTML.includes(why),true);
+  assert.deepEqual(JSON.parse(saved).f103V1[id].answers[k].history,[(a+1)%3,a]);
+ }
+ assert.equal(run(`fDone('${id}')`),true)
+}
+assert.equal(examplesF.packet,'5');
+assert.equal(examplesF.dualcopy,'42\n42\n55');
+assert.equal(examplesF.latency,'25400 1 1');
+assert.equal(examplesF.handoff,'True');
+assert.match(run('fReadout("imu",49152)'),/-1.0000/);
+assert.match(run('fReadout("packet",50)'),/98/);
+assert.match(run('fReadout("servolimit",2000)'),/1600 µs/);
+assert.match(run('fReadout("idle",3)'),/7 字节/);
+assert.match(run('fReadout("halfdma",17)'),/已过期/);
+assert.equal((run('fGlyph()').match(/<button/g)||[]).length,64);
+for(const id of run('Object.keys(fKnobs)')){
+ assert.ok(run(`fOrder.includes('${id}')`));
+ for(const x of run(`fKnobs['${id}'].slice(1,3)`))assert.doesNotMatch(run(`fReadout('${id}',${x})`),/undefined|NaN/);
+}
+showRoute('stm32/packet');
+element('#fEvidence').value='AA 05 AF · 坏包重同步';
+element('#fSource').value='网页练习';
+run('fNote("packet");download()');
+exported.text().then(md=>assert.ok(md.includes('坏包重同步')&&md.includes('历次选择')));
+assert.equal(JSON.parse(saved).notes[0].body.includes('坏包重同步'),true);
+const afterF=JSON.parse(saved);
+assert.deepEqual(afterF.draft,{...beforeF.draft,edit:beforeF.draft.edit+1});
+assert.deepEqual(afterF.notes[afterF.draft.edit],beforeF.notes[beforeF.draft.edit]);
+assert.deepEqual(afterF.notes.slice(1),beforeF.notes);
+for(const key of ['course','routeMapV1','mcuLab','guideV1','electronics','workshopV1'])
+ assert.deepEqual(JSON.parse(saved)[key],beforeF[key],key);
+console.log('OK:',orderF.length,'STM32 lessons,',newRows.length,'added,',newRows.flatMap(t=>t.quiz).length,'questions,',Object.keys(examplesF).length,'Python snippets, review, notes, export and stable storage');
