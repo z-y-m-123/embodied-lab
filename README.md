@@ -14,10 +14,14 @@
 
 | 动手课 | 你要证明什么 |
 | --- | --- |
+| [GPIO 推挽和开漏](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/output) | 比较写入、读回和电表，解释开漏写 1 时的三种结果 |
 | [分频与计数](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/tick) | 两套计数参数可以得到同一个周期 |
 | [PWM 与示波器](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/pulse) | 保持周期，改变高电平的宽度 |
+| [双通道 PWM 回测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/loopback) | 用 TI2 的两个捕获通道测周期和脉宽，识别共用时钟带来的误判 |
 | [任务调度](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/rtos) | 区分主动分段、优先级抢占和计算过载 |
 | [消息与过期](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/mail) | 解释为什么最后收到的目标也可能已经失效 |
+
+GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部对照。实物步骤以 F103C8T6、CubeMX 和 HAL 为主，未在实板测试。用 [C11 参考程序](examples/capture.c) 复核波形，实验记录在当前浏览器保存。
 
 实验使用浏览器模型。FreeRTOS 片段需要目标工程，桌面比对使用[独立 C 模型](examples/rtos_trace.c)。本地测试需要 C11 编译器 cc。验收记录与每题历次作答按课程和题目名称标识独立存入 joint-lab.v1 的 guideV1 字段。通过测验与复习页可重练，实验页可将当前记录保存到技术笔记。
 

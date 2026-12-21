@@ -27,6 +27,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'academy.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'road.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
+run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -421,7 +422,7 @@ const treeLinks=run("edAreas.flatMap(([k])=>pathTopics[k].flatMap(g=>g[2].split(
 assert.deepEqual([...new Set(treeLinks)].sort(),[...indexed].sort());
 assert.match(showRoute('courses/mcu'),/建设中/);
 assert.match(run("edResults('FreeRTOS')"),/#guide\/rtos/);
-const answersByLab={tick:[15,499,16],pulse:[750,1000],rtos:[8,2,2],mail:[19,6,1]};
+const answersByLab={output:[1,1,2],loopback:[750,0,1000],tick:[15,499,16],pulse:[750,1000],rtos:[8,2,2],mail:[19,6,1]};
 for(const [id,inputs] of Object.entries(answersByLab)){
  const page=showRoute('guide/'+id);
  assert.ok(page.includes('对照代码')&&page.includes('查原始资料'));
@@ -469,3 +470,40 @@ try{
  }
 }finally{fs.rmSync(traceTemp,{force:true,recursive:true})}
 console.log('OK: full knowledge tree, interactive lessons, retry history, notes, export and 126 C vs JS schedules');
+
+const benchTemp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'pair-'));
+try {
+ const exe=path.join(benchTemp,'capture');
+ execFileSync('cc',['-std=c11','-Wall','-Wextra','-Werror',path.join(root,'examples/capture.c'),'-o',exe]);
+ const captures=execFileSync(exe,[],{encoding:'utf8'}).trim().split('\n').slice(1);
+ assert.equal(captures.length,164);
+ for(const row of captures){
+   const [compare,mode,period,width]=row.split(',').map(Number);
+   const seen=run('pairRead('+compare+','+mode+',1000)');
+   assert.equal(seen.cycle??-1,period,row);
+   assert.equal(seen.width??-1,width,row);
+ }
+} finally { fs.rmSync(benchTemp,{recursive:true,force:true}) }
+assert.equal(run('pairRead(250,0,249).width'),null);
+assert.equal(run('pairRead(250,0,250).width'),250);
+assert.equal(run('pairRead(250,0,999).cycle'),null);
+assert.equal(run('pairRead(250,3,500).period'),500);
+for(const mode of [0,1])for(const bit of [0,1])for(const bias of [0,1,2]){
+ const pin=run('pinLevel('+[mode,bit,bias].join(',')+')');
+ assert.equal(pin.level,mode&&bit?[null,1,0][bias]:bit);
+ assert.equal(pin.current,bias===1&&!bit||bias===2&&bit&&!mode?0.33:0);
+}
+for(const id of ['output','loopback']){
+ const page=showRoute('guide/'+id);
+ assert.match(page,/标准外设库/);
+ for(let k=0;k<3;k++){
+   run("benchTab('"+id+"',"+k+")");
+   assert.match(element('#benchCompare').innerHTML,/<code>.+/);
+ }
+ run("benchWrite('"+id+"','对照记录</textarea><em>')");
+ assert.ok(showRoute('guide/'+id).includes('对照记录&lt;/textarea&gt;&lt;em&gt;'));
+ assert.equal(run("labStatus('"+id+"')"),'已通过');
+}
+run('download()');
+exported.text().then(md=>assert.ok(md.includes('对照记录')&&md.includes('CCR3 750')));
+console.log('OK: GPIO truth table, capture timing, 164 C vs JS waveforms, code views, journal and export');

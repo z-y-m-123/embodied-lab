@@ -4,7 +4,7 @@ const pathTopics={
  ['C 语言','让程序记住一次读数，解释整数除法的截断。','zprint zvariable zdivide zbranch zrepeat zsamples zfunction zbits zaddress'],
  ['电路基础','画出电流如何返回电源，算出限流电阻上的压降。','zunits zpath zohm zled znetwork zholes zdivider zswitch zrc'],
  ['仪器与测量','放对表笔，能从一张波形图读出高电平时间。','zmeter edivide esupply escope 3-6'],
- ['STM32','认出 PB0 的复用功能，让芯片自动输出波形并测回来。','sread zpin scube spins sblink sirq sclock gtick gpulse spwm scapture sencoder'],
+ ['STM32','认出 PB0 的复用功能，让芯片自动输出波形并测回来。','sread zpin scube spins sblink goutput sirq sclock gtick gpulse spwm scapture gloopback sencoder'],
  ['嘉立创 PCB','从网标追到焊盘，核对尺寸、极性、地线和测试点。','esetup znets edraw sschematic slayout sroute sreview wlayout'],
  ['RTOS 实时系统','将轮速控制和日志拆成任务，测出最晚完成时刻。','grtos 5-1 5-2 5-5 eperiod gmail 5-3 5-7 5-4 elock 5-6 etiming sguard'],
  ['机器人控制','根据轮速修正输出，用旧命令和错误轮径验证故障响应。','1-5 2-5 espeed 9-6 wwheel 9-3 9-4 14-5 11-6 wage 14-8']
@@ -33,11 +33,11 @@ const pathTopics={
  ['单片机与启动','沿复位入口追到 main，分清存储器和外设。','suses sselect 4-1 4-5','启动文件、链接脚本与栈顶'],
  ['工具链与下载','在 CubeMX 画配置，在 CubeIDE 构建和单步。','scube zconfig sblink','调试器连接失败与复位策略'],
  ['数据手册与引脚','从封装圆点找到 PB0，再判断复用冲突。','sread zpin spins','对照原理图标出全部电源脚与启动脚'],
- ['GPIO 输入输出','把一行代码、电平和灯的极性对应起来。','4-2 sblink zswitch zfinal wlamp','推挽、开漏与外部上拉的实测对照'],
+ ['GPIO 输入输出','把一行代码、电平和灯的极性对应起来。','4-2 sblink goutput zswitch zfinal wlamp'],
  ['显示与状态输出','先用串口检查显示所需的数据。','suart','OLED 显存寻址、字模与局部刷新'],
  ['外部中断与 NVIC','用按键复现抖动，区分边沿和一次有效操作。','zbounce sirq 4-6 wkey','EXTI 线映射、挂起标志与嵌套优先级'],
  ['RCC 与时钟树','沿总线定位定时器真正使用的时钟。','sclock gtick','外部晶振、PLL 与时钟输出验证'],
- ['TIM 定时器','先数脉冲，再输出、捕获和测量速度。','gtick gpulse spwm wpulse scapture 4-8 sencoder 4-3','定时中断与外部计数｜舵机脉宽限位｜双通道正交解码'],
+ ['TIM 定时器','先数脉冲，再输出、捕获和测量速度。','gtick gpulse spwm wpulse scapture gloopback 4-8 sencoder 4-3','定时中断与外部计数｜舵机脉宽限位｜双通道正交解码'],
  ['ADC 采样','计算电压，留独立点检查标定。','sadc ecal 3-3 wvolt','采样时间和信号源阻抗'],
  ['DMA 与缓冲区','标出采样正在写哪一半，CPU 何时可读。','4-4 sdma 4-7 wbuffer','半满中断与过载计数'],
  ['USART 与协议解析','从回环到帧解析，故意截断消息并重新同步。','suart 6-1 6-8 eframe ers485','空闲中断与变长 DMA 接收'],
@@ -66,7 +66,7 @@ const pathTopics={
  ['测量和校正','区分回差、轮径错误与摩擦。','sencoder 9-8 9-9 10-8','公差链与反向间隙补偿']
  ],
  control:[
- ['测量与反馈','从脉冲换算轮速，检查反馈符号和单位。','espeed scapture sencoder 9-6 wwheel'],
+ ['测量与反馈','从脉冲换算轮速，检查反馈符号和单位。','espeed scapture gloopback sencoder 9-6 wwheel'],
  ['驱动与电流','解释 PWM 与电流的差别，检查饱和和限幅。','gpulse spwm edrive 3-8 9-7','电机驱动器使能与故障引脚｜三相电流与 FOC'],
  ['调节与建模','比较控制器跟踪误差、过冲和稳定时间。','9-3 9-4 9-8 9-5','PID 抗积分饱和对照实验'],
  ['实时执行','验证反馈是否及时，避免持续使用过期指令。','grtos gmail 5-6 14-5 11-6']
@@ -231,6 +231,8 @@ function labMail(now,ttl,overwrite){
 }
 const labRound=x=>Number(x.toFixed(3));
 function labVisual(id,v){
+ if(id==='output')return outputVisual(v);
+ if(id==='loopback')return pairVisual(v);
  const [a,b,c]=v;
  if(id==='tick'){
   const {us,period}=labTimer(a,b,0);
@@ -265,7 +267,7 @@ function labPanel(id){
  return '<div class="ptPanel"><div class="ptRow"><h2>动手实验</h2><button class="link" onclick="labReset(\''+id+'\')">还原参数</button></div><div class="ptFields">'+labFields[id].map(([title,...options],j)=>{
   const fn="labSet('"+id+"',"+j+",this.value)";
   return typeof options[0]==='string'?'<label>'+title+'<select onchange="'+fn+'">'+options.map((x,k)=>'<option value="'+k+'" '+(labValues[j]===k?'selected':'')+'>'+x+'</option>').join('')+'</select></label>':
-   '<label>'+title+' <b id="ptV'+j+'">'+labValues[j]+'</b><input type="range" min="'+options[0]+'" max="'+options[1]+'" step="'+options[2]+'" value="'+labValues[j]+'" oninput="'+fn+'"></label>'
+   '<label>'+title+' <b id="ptV'+j+'">'+labValues[j]+'</b><input type="range" aria-label="'+title+'" min="'+options[0]+'" max="'+options[1]+'" step="'+options[2]+'" value="'+labValues[j]+'" oninput="'+fn+'"></label>'
  }).join('')+'</div><div id="ptResult"></div></div>'
 }
 function labReset(id){labValues=[...labDefaults[id]];$('#ptLab').innerHTML=labPanel(id);labPaint(id)}
@@ -296,7 +298,7 @@ function labQuiz(id){
 }
 function labRecord(id){
  const s=state.guideV1?.[id],g=guides[id];
- return [g.title+' · '+(labStatus(id)||'学习中'),s?.proof||'实验尚未验收',...g.questions.flatMap(([k,q,opts,ans,why])=>s?.results[k]?[q+'　历次作答 '+s.results[k].history.map(i=>opts[i]).join(' / ')+'。'+why]:[])].join('\n')
+ return [g.title+' · '+(labStatus(id)||'学习中'),s?.proof||'实验尚未验收',...(s?.journal?['我的实验记录　'+s.journal]:[]),...g.questions.flatMap(([k,q,opts,ans,why])=>s?.results[k]?[q+'　历次作答 '+s.results[k].history.map(i=>opts[i]).join(' / ')+'。'+why]:[])].join('\n')
 }
 function labSave(id,btn){
  const body=labRecord(id);
@@ -315,11 +317,11 @@ function guide(id){
  labValues=[...labDefaults[id]];
  app.innerHTML=`<article class="ptGuide"><div class="ptRow"><a href="#path">零基础实践主线</a><a href="#${g.before[0]}">前置 · ${g.before[1]}</a></div>
  <h1>${g.title}</h1><p class="ptGoal">${g.goal}</p><p>${g.intro}</p>
- ${g.steps.map(([t,p],j)=>'<h2>'+t+'</h2><p>'+p+'</p>'+(id==='pulse'&&j===1?labWire()+'<a href="#stm32/blink">查看接线和单步调试</a>':'')+(j===2?'<section id="ptLab">'+labPanel(id)+'</section>':'')).join('')}
- <h2>对照代码</h2><pre><code>${safe(g.code)}</code></pre><p>${g.explain}</p>
+ ${g.steps.map(([t,p],j)=>'<h2>'+t+'</h2><p>'+p+'</p>'+(id==='pulse'&&j===1?labWire()+'<a href="#stm32/blink">查看接线和单步调试</a>':'')+(benchCode[id]&&j===3?benchWiring(id):'')+(j===2?'<section id="ptLab">'+labPanel(id)+'</section>':'')).join('')}
+ ${benchExtra(id)||`<h2>对照代码</h2><pre><code>${safe(g.code)}</code></pre><p>${g.explain}</p>`}
  <div class="ptGoal"><b>结果对不上，先查哪里？</b><p>${g.fault}</p></div>
- <section id="ptQuiz"></section><div class="ptRow"><button class="edBtn" onclick="labSave('${id}',this)">保存实验与答题笔记</button><a href="#notes">我的笔记</a></div>
+ ${benchJournal(id)}<section id="ptQuiz"></section><div class="ptRow"><button class="edBtn" onclick="labSave('${id}',this)">保存实验与答题笔记</button><a href="#notes">我的笔记</a></div>
  <h2>查原始资料</h2>${edList(source.map(([title,url])=>[url,title,new URL(url).hostname]))}
  <div class="ptRow"><a href="#courses/mcu">嵌入式知识树</a><a class="edBtn filled" href="#${g.next[0]}">下一节 · ${g.next[1]}</a></div></article>`;
- labPaint(id);labQuiz(id)
+ labPaint(id);labQuiz(id);if(benchCode[id])benchTab(id,0)
 }

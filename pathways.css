@@ -58,3 +58,12 @@
 .ptGuide .ptPanel .edBtn.filled{font-size:.95rem}
 .ptGuide .ptTimeline small{font-size:.78rem}
 .ptGuide .ptGoal .ptRow{margin:8px 0 0}
+.benchSwitch{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.benchSwitch button{background:var(--paper);color:var(--type);border:1px solid var(--rim);border-radius:9px;padding:9px 11px;min-height:42px;flex:1 1 auto;font-weight:600;font-size:.92rem}
+.benchSwitch button:hover,.benchSwitch [aria-pressed=true]{background:var(--soft);border-color:var(--link);color:var(--link)}
+.benchSwitch button:disabled{opacity:.54}
+.benchCard{background:var(--surface);border:1px solid var(--rim);padding:18px 22px;border-radius:16px;margin:19px 0}
+.benchCard h2{margin:0 0 10px}.benchCard table{margin:12px 0}.benchCard summary{cursor:pointer;font-weight:600;color:var(--link)}
+.benchCard textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:12px;line-height:1.65;color:var(--type);background:var(--paper);border:1px solid var(--rim);border-radius:9px;margin-top:8px;resize:vertical}
+.ptPanel .ptScope{max-width:570px}.ptPanel .ptScope[viewBox="0 0 360 244"]{max-width:420px}
+@media(max-width:660px){.benchCard{padding:14px}.benchSwitch button{font-size:.83rem;padding:8px 5px}.benchCard pre{padding:12px;font-size:13px}.benchCard .ptWire{max-width:100%}}

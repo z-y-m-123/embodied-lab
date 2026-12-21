@@ -462,6 +462,8 @@ function stm32(id){
  if(['pins','read','cube'].includes(id))widget='<div class="kitDesk"><section id="smPackage">'+smPackage()+'</section><section id="smMux">'+smMux()+'</section></div>';
  if(['cube','pwm','clock'].includes(id))widget+=smClockPanel;
  if(id==='cube')widget=smRecipe+widget;
+ if(id==='blink')widget+='<div class="kitLinks"><a href="#guide/output">实验 · 写 1 后为什么还读到低电平？</a></div>';
+ if(id==='capture'||id==='pwm')widget+='<div class="kitLinks"><a href="#guide/loopback">实验 · 同时测回 PWM 周期和脉宽</a></div>';
  if(['route','layout','review','schematic','joint'].includes(id))widget='<div class="kitDesk"><section><h3>原理图 · 灯键扩展板</h3>'+smCircuit+'<p>PB0 输出高电平，电流从 R1 流向 D1。按钮闭合时 PB1 接地，外部上拉 R2 限制电流。D1 的 A、K 要与实际封装编号对应。</p><details><summary>先自己回答三个问题</summary><p>拔掉 R2 后，PB1 在松开时还能保证高电平吗？把 D1 反装后 PB0 还有波形吗？J1 上下翻转后哪条电源网最危险？</p><p>若无其他上拉，输入可能悬空。反装时一般仍有输出波形，灯却不亮。反插导致引脚错接，先断电核对四根线。</p></details></section><section id="pcbLab">'+smBoard()+'</section></div>';
  app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#stm32">← STM32 与 Arduino 目录</a><span>${smSections.find(g=>i>=g[0]&&i<g[1])[2]}　${two(i+1)} / ${smRows.length}</span></div><h1>${r[1]}</h1><p>${r[3]}</p>${swSheet('stm32',id)}${['blink','cube','pins'].includes(id)?swNav('inside'):''}
  <div class="kitLinks">${r[10].split(' ').map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+mcuSources[k]+'">'+(mcuLabels[k]||'STM32'+k.toUpperCase())+' ↗</a>').join('')}</div>
