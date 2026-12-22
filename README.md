@@ -1,6 +1,6 @@
 # 电子学社 · 从第一行代码到第一台机器人
 
-[在线网站](https://z-y-m-123.github.io/embodied-lab/) · [GitHub 仓库](https://github.com/z-y-m-123/embodied-lab) · [开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
+[在线网站](https://z-y-m-123.github.io/embodied-lab/) · [GitHub 仓库](https://github.com/z-y-m-123/embodied-lab) · [Apache-2.0 许可](LICENSE) · [开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
 
 以下为 GitHub Pages 在线访问链接（原站继续保留，仅本人可见）。
 [首页](https://z-y-m-123.github.io/embodied-lab/) · [课程中心](https://z-y-m-123.github.io/embodied-lab/#courses) · [学习路线](https://z-y-m-123.github.io/embodied-lab/#road) · [项目工坊](https://z-y-m-123.github.io/embodied-lab/#studio) · [资源中心](https://z-y-m-123.github.io/embodied-lab/#resources) · [个人中心](https://z-y-m-123.github.io/embodied-lab/#me)
@@ -556,3 +556,9 @@ flowchart TD
 **复盘示例（假设数据）**　20 次中首次成功 15 次，首次成功率为 75%。其余 5 次中，定位偏差 3 次、规划失败 1 次、抓空 1 次。下一轮先在桌面边缘增加独立检查点，保持控制参数不变。这样能判断偏差是否随位置增大。
 
 **投递前自检**　让另一个人只看项目说明就能重现实验。准备一段 90 秒演示、一张系统分工图、一份带单位和时间定义的接口表、一组对照结果和一次失败回放。申请研究方向时，补上相关论文、可检验假设、数据划分和实验局限。应聘工程岗位时，重点解释取舍、定位故障的证据以及修复后的回归测试。
+
+## 许可
+
+除文内另有说明或所引用的第三方内容外，本仓库的原创代码、课程内容与文档采用 [Apache License 2.0](LICENSE) 许可。
+
+通过链接引用的第三方手册、视频、图片和商标仍归各自权利人所有，不在本仓库的许可范围内；再利用前请自行确认相应授权。
