@@ -1,0 +1,39 @@
+name: 学习提问 / 路线建议
+description: 对课程顺序、实验方法、项目验收或学习路线的提问。
+title: "[提问] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本站是静态学习站，没有实时答疑系统。提问时请写清你已经看到哪里、试过什么；不要粘贴密码、令牌或本机隐私数据。
+  - type: input
+    id: where
+    attributes:
+      label: 相关页面 / 课程 / 实验
+      description: 路由、课名或项目名（例如 `#plan/robot`、`#bench`、`#capstones/light-board`）。
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你想完成什么
+      description: 目标或卡住的地方。
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已尝试的方法与结果
+      description: 写清输入、预期、实际现象；网页模拟/本机运行/外站仿真/实物实测请分开说明。
+  - type: dropdown
+    id: route
+    attributes:
+      label: 你正在走的路线（可选）
+      options:
+        - 还没有选路线
+        - 零基础 → 机器人全栈
+        - 嵌入式软件 / 固件
+        - 机器人系统集成 / 具身智能
+        - 硬件设计与装配
+        - 其他 / 只是在浏览

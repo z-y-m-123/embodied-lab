@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -711,3 +711,35 @@ run("mkNote('fit'); download()");
 exported.text().then(md=>assert.ok(md.includes('网页模拟 · 插拔余量 <1.4> mm')&&md.includes('旧笔记')));
 assert.equal(run('JSON.stringify([state.course,state.f103V1,state.mcuLab,state.electronics])'),beforeMake);
 console.log('OK:',makes.length,'making labs,',run('Object.keys(mkTopics).length'),'resource mappings, fit checks, DXF, quiz, notes and old records');
+
+// Architecture layer: new entry pages only aggregate old records and keep old routes intact.
+const beforeArch=saved;
+assert.equal(run('archGoals.length'),4);
+assert.equal(run('archStates.length'),4);
+assert.equal(run('archCapstones.length'),3);
+assert.equal(run('archEvidenceLevels.length'),4);
+const archBadRefs=run(`(()=>{const bad=[];const check=(where,raw)=>{const r=archRef(raw);if(!r.href||!r.label||r.label===raw.id||r.label===raw.kind)bad.push(where+':'+raw.kind+':'+raw.id)};archGoals.forEach(g=>g.stages.forEach((s,i)=>s.items.forEach(x=>check('goal:'+g.id+':'+i,x))));archCapstones.forEach(c=>(c.steps||[]).forEach((s,i)=>s.items.forEach(x=>check('cap:'+c.id+':'+i,x))));archCapstones.forEach(c=>(c.resources||[]).forEach((a,i)=>a.forEach(x=>check('capres:'+c.id+':'+i,x))));return bad})()`);
+assert.deepEqual([...archBadRefs],[],'every architecture reference resolves to an existing content label');
+const archHome=showRoute('home');
+for(const text of ['从这里开始','选择你的目标','全栈作品中心','学习档案','实践中心','探索学习方向'])assert.ok(archHome.includes(text),text);
+for(const href of ['#plan','#capstones','#labs','#portfolio','#feedback'])assert.ok(archHome.includes('href="'+href+'"'),href);
+assert.equal(run('edLinks.map(x=>x[0]).join()'),'courses,road,labs,portfolio,resources');
+for(const [path,marker] of [['plan','选一个目标'],['plan/robot','零基础 → 机器人全栈'],['plan/firmware','嵌入式软件 / 固件'],['plan/embodied','机器人系统集成 / 具身智能'],['plan/hardware','硬件设计与装配'],['plan/no-such-goal','选一个目标'],['capstones','全栈作品中心'],['capstones/light-board','灯键板全栈交付'],['capstones/rover-parking','移动机器人 · 视觉停车'],['capstones/arm-grasp','机械臂 · 视觉抓取'],['capstones/no-such-capstone','全栈作品中心'],['portfolio','学习档案 · 作品集'],['feedback','反馈与内容治理']]){
+ const page=showRoute(path); assert.ok(page.includes(marker),path+':'+marker); assert.ok(page.length>500,path);
+}
+assert.ok(showRoute('road').includes('#plan'));
+assert.ok(showRoute('resources').includes('#feedback'));
+assert.ok(showRoute('me').includes('#portfolio'));
+const labsArch=showRoute('labs');
+for(const text of ['实践中心','实验索引','验收契约','外部仿真','Wokwi','单线程逐帧实验','各章随堂实验'])assert.ok(labsArch.includes(text),text);
+for(const [q,marker] of [['目标路线','#plan'],['作品中心','#capstones'],['学习档案','#portfolio'],['反馈与内容治理','#feedback'],['实践中心','#labs']])assert.ok(run("edResults('"+q+"')").includes(marker),q);
+const archExport=run('archPortfolioExport()');
+assert.ok(Array.isArray(archExport)&&archExport.join('\n').includes('学习档案'),'portfolio export lines');
+assert.equal(saved,beforeArch,'architecture pages must stay read-only and not save state');
+console.log('OK: architecture shell, plan, capstones, practice, portfolio, feedback, search and read-only invariants');
+run('download()');
+exported.text().then(md=>{
+ assert.ok(md.includes('## 技术栈学习进度'),'legacy export section preserved');
+ assert.ok(md.includes('## 学习档案 · 作品集（本机汇总）'),'portfolio export section appended');
+ console.log('OK: markdown export keeps old sections and appends the portfolio summary');
+});

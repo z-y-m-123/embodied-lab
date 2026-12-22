@@ -1,0 +1,264 @@
+/* 实践中心扩展（#labs 顶部）：实验索引 / 验收契约 / 外部仿真 / 证据图例。
+   仅使用既有主题变量，随 academy.css 的浅色/深色与主题色切换；所有类名以 archPractice- 前缀。 */
+
+.archPractice-root{
+ --ap-ink:var(--type,#10203e);
+ --ap-mut:var(--quiet,#5a6b85);
+ --ap-panel:var(--surface,#fff);
+ --ap-soft:var(--soft,#f3f6fc);
+ --ap-line:var(--rim,#dfe6f0);
+ --ap-link:var(--link,var(--accent,#2563eb));
+ --ap-accent:var(--accent,#2563eb);
+ --ap-e0-fg:#42566b;--ap-e0-bg:#edf2f7;--ap-e0-bd:#d6e0eb;
+ --ap-e1-fg:#0a6b52;--ap-e1-bg:#e2f5ee;--ap-e1-bd:#b8e2d4;
+ --ap-e2-fg:#1a54a8;--ap-e2-bg:#e9f0ff;--ap-e2-bd:#c5d7fa;
+ --ap-e3-fg:#87490b;--ap-e3-bg:#fff1df;--ap-e3-bd:#f2d3a7;
+ --ap-good-fg:#0a6b52;--ap-good-bg:#e2f5ee;
+ --ap-info-fg:#1a54a8;--ap-info-bg:#e9f0ff;
+ --ap-warn-fg:#87490b;--ap-warn-bg:#fff1df;
+ --ap-todo-fg:#55657a;--ap-todo-bg:#edf2f7;
+ --ap-shadow:0 9px 26px rgba(16,32,63,.07);
+ color:var(--ap-ink);
+ min-width:0;
+ max-width:100%;
+ overflow-wrap:anywhere;
+}
+html[data-dark=yes] .archPractice-root{
+ --ap-e0-fg:#d3ddec;--ap-e0-bg:#223148;--ap-e0-bd:#34455f;
+ --ap-e1-fg:#93ecd6;--ap-e1-bg:#153a36;--ap-e1-bd:#23574f;
+ --ap-e2-fg:#a9c8ff;--ap-e2-bg:#182f57;--ap-e2-bd:#2a4b7d;
+ --ap-e3-fg:#ffd39a;--ap-e3-bg:#3e2c14;--ap-e3-bd:#5f4624;
+ --ap-good-fg:#93ecd6;--ap-good-bg:#153a36;
+ --ap-info-fg:#a9c8ff;--ap-info-bg:#182f57;
+ --ap-warn-fg:#ffd39a;--ap-warn-bg:#3e2c14;
+ --ap-todo-fg:#c3cfe0;--ap-todo-bg:#223148;
+ --ap-shadow:0 10px 28px rgba(0,0,0,.3);
+}
+.archPractice-root *,.archPractice-root *:before,.archPractice-root *:after{box-sizing:border-box}
+.archPractice-root a{color:var(--ap-link);text-underline-offset:3px}
+.archPractice-root p{margin:0}
+.archPractice-root ul{margin:0}
+.archPractice-root h1,.archPractice-root h2,.archPractice-root h3{margin:0;color:var(--ap-ink)}
+.archPractice-root button{font:inherit}
+
+/* 顶部 */
+.archPractice-hero{
+ display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.9fr);gap:20px;align-items:stretch;
+ margin:0 0 28px;padding:clamp(19px,2.8vw,32px);min-width:0;
+ background:linear-gradient(135deg,var(--ap-soft),var(--ap-panel));
+ border:1px solid var(--ap-line);border-radius:22px;
+}
+.archPractice-heroMain{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.archPractice-eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .77rem/1.55 ui-monospace,Consolas,"Microsoft Yahei",monospace;letter-spacing:.11em;color:var(--ap-link);max-width:100%}
+.archPractice-eyebrow:before{content:"";width:21px;height:2px;border-radius:2px;background:currentColor;flex:none}
+.archPractice-hero h1{font-size:clamp(1.72rem,3.05vw,2.55rem);line-height:1.25;letter-spacing:-.035em;font-weight:800;margin:10px 0 12px;color:var(--ap-ink);text-wrap:balance}
+.archPractice-lead{font-size:1.01rem;line-height:1.85;color:var(--ap-mut);max-width:48em;text-wrap:pretty}
+.archPractice-lead b{color:var(--ap-ink);font-weight:650}
+.archPractice-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.archPractice-root a.archPractice-btn{text-decoration:none}
+.archPractice-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 15px;
+ border-radius:11px;border:1px solid var(--ap-line);background:var(--ap-panel);color:var(--ap-ink);
+ font-size:.92rem;font-weight:650;line-height:1.4;text-align:center;cursor:pointer;text-decoration:none;
+ transition:border-color .15s,transform .15s,background .15s;
+}
+.archPractice-btn:hover{border-color:var(--ap-link);transform:translateY(-1px);filter:none}
+.archPractice-btnPrimary{background:var(--ap-accent);border-color:var(--ap-accent);color:#fff!important}
+.archPractice-btnPrimary:hover{filter:brightness(1.06)}
+.archPractice-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;font-size:.78rem;color:var(--ap-mut);min-width:0}
+.archPractice-stats>span{display:inline-flex;align-items:baseline;gap:4px;padding:2px 9px;border-radius:999px;background:var(--ap-panel);border:1px solid var(--ap-line);line-height:1.65;white-space:nowrap}
+.archPractice-stats b{color:var(--ap-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.archPractice-heroAside{min-width:0;background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:16px;padding:15px 16px;box-shadow:var(--ap-shadow);align-self:center}
+.archPractice-heroAside>b{display:block;font-size:.93rem;font-weight:700;margin:0 0 8px;color:var(--ap-ink)}
+.archPractice-envList{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.archPractice-envItem{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.archPractice-envItem b{display:block;font-size:.86rem;font-weight:650;line-height:1.5;color:var(--ap-ink)}
+.archPractice-envItem small{display:block;font-size:.79rem;line-height:1.6;color:var(--ap-mut);overflow-wrap:anywhere}
+.archPractice-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px;background:#2f7de1}
+.archPractice-dotSim{background:#2f7de1}
+.archPractice-dotLocal{background:#0d9488}
+.archPractice-dotExt{background:#d97706}
+.archPractice-dotHw{background:#059669}
+html[data-dark=yes] .archPractice-dotSim{background:#74aaff}
+html[data-dark=yes] .archPractice-dotLocal{background:#5eead4}
+html[data-dark=yes] .archPractice-dotExt{background:#fbbf24}
+html[data-dark=yes] .archPractice-dotHw{background:#6ee7b7}
+.archPractice-asideNote{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--ap-line);font-size:.77rem;line-height:1.65;color:var(--ap-mut)}
+
+/* 区块标题 */
+.archPractice-sec{margin:0 0 34px;min-width:0;max-width:100%;scroll-margin-top:16px}
+.archPractice-secHead{display:flex;flex-direction:column;gap:5px;margin:0 0 13px;min-width:0}
+.archPractice-secHead h2{font-size:clamp(1.3rem,2.1vw,1.62rem);line-height:1.35;letter-spacing:-.025em;font-weight:750;color:var(--ap-ink);margin:4px 0 0;text-wrap:balance}
+.archPractice-secNote{margin:0;font-size:.89rem;line-height:1.75;color:var(--ap-mut);max-width:72em}
+.archPractice-callout{margin:0 0 13px;padding:10px 13px;border-radius:12px;border:1px solid var(--ap-line);background:var(--ap-soft);font-size:.86rem;line-height:1.75;color:var(--ap-mut);min-width:0}
+.archPractice-callout b{color:var(--ap-ink);font-weight:700}
+.archPractice-calloutWarn{border-color:var(--ap-e3-bd);background:var(--ap-e3-bg);color:var(--ap-ink)}
+.archPractice-calloutWarn b{color:var(--ap-e3-fg)}
+
+/* 索引：筛选条 */
+.archPractice-indexBody{min-width:0}
+.archPractice-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px;min-width:0}
+.archPractice-filterBtn{
+ display:inline-flex;align-items:center;gap:5px;min-height:38px;max-width:100%;padding:5px 11px;
+ border-radius:999px;border:1px solid var(--ap-line);background:var(--ap-panel);color:var(--ap-ink);
+ font-size:.85rem;font-weight:600;line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s,color .15s;
+}
+.archPractice-filterBtn small{font-size:.7rem;font-weight:700;line-height:1.55;padding:0 6px;border-radius:999px;background:var(--ap-soft);color:var(--ap-mut);font-variant-numeric:tabular-nums}
+.archPractice-filterBtn:hover{border-color:var(--ap-link);filter:none}
+.archPractice-filterBtn[aria-pressed="true"]{background:var(--ap-accent);border-color:var(--ap-accent);color:#fff}
+.archPractice-filterBtn[aria-pressed="true"] small{background:rgba(255,255,255,.22);color:#fff}
+.archPractice-filterBtn:focus-visible,.archPractice-btn:focus-visible,.archPractice-copy:focus-visible,.archPractice-open:focus-visible{outline:2px solid var(--ap-link);outline-offset:2px}
+.archPractice-result{margin:0 0 6px;font-size:.88rem;line-height:1.75;color:var(--ap-mut);min-width:0}
+.archPractice-result b{color:var(--ap-ink);font-weight:700}
+.archPractice-kindNote{margin:0 0 12px;padding:8px 11px;border-radius:10px;border:1px solid var(--ap-line);background:var(--ap-soft);font-size:.84rem;line-height:1.72;color:var(--ap-mut);min-width:0}
+.archPractice-hint{margin:11px 0 0;font-size:.82rem;line-height:1.75;color:var(--ap-mut);min-width:0}
+.archPractice-empty{margin:10px 0 0;padding:13px 15px;border-radius:12px;border:1px dashed var(--ap-line);background:var(--ap-soft);font-size:.87rem;line-height:1.75;color:var(--ap-mut);min-width:0}
+
+/* 索引：卡片与分组 */
+.archPractice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,282px),1fr));gap:12px;margin:10px 0 0;min-width:0;align-items:stretch}
+.archPractice-group{margin:10px 0 0;border:1px solid var(--ap-line);border-radius:15px;background:var(--ap-panel);overflow:hidden;min-width:0}
+.archPractice-groupSummary{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;margin:0;padding:11px 13px;background:var(--ap-soft);cursor:pointer;list-style:none;min-width:0;line-height:1.5;user-select:none}
+.archPractice-groupSummary::-webkit-details-marker{display:none}
+.archPractice-groupSummary::before{content:"▸";flex:none;font-size:.76rem;line-height:1;color:var(--ap-link);transition:transform .15s}
+.archPractice-group[open]>summary::before{transform:rotate(90deg)}
+.archPractice-groupSummary b{font-size:.92rem;font-weight:700;color:var(--ap-ink);min-width:0}
+.archPractice-groupSummary small{margin-left:auto;font-size:.75rem;line-height:1.6;color:var(--ap-mut);font-variant-numeric:tabular-nums}
+.archPractice-groupNum{flex:none;font:700 .7rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--ap-link)}
+.archPractice-group[open]>summary{border-bottom:1px solid var(--ap-line)}
+.archPractice-group>.archPractice-grid{margin:0;padding:11px 11px 12px}
+.archPractice-groupSummary:focus-visible{outline:2px solid var(--ap-link);outline-offset:-2px}
+
+.archPractice-card{
+ display:flex;flex-direction:column;gap:7px;min-width:0;max-width:100%;padding:13px 14px 11px;
+ background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:15px;
+ box-shadow:0 2px 8px rgba(16,32,63,.03);transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+.archPractice-card:hover{border-color:var(--ap-link);box-shadow:var(--ap-shadow);transform:translateY(-1px)}
+.archPractice-cardTop{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+.archPractice-tag{display:inline-flex;align-items:center;max-width:100%;padding:1px 8px;border-radius:7px;border:1px solid var(--ap-line);background:var(--ap-soft);color:var(--ap-ink);font-size:.72rem;font-weight:650;line-height:1.7;overflow-wrap:anywhere}
+.archPractice-tagSoft{background:transparent;border-color:transparent;color:var(--ap-mut);font-weight:550;padding-left:2px;padding-right:2px}
+.archPractice-ev{display:inline-flex;align-items:center;padding:1px 7px;border-radius:7px;border:1px solid transparent;font-size:.7rem;font-weight:700;line-height:1.7;white-space:nowrap;font-variant-numeric:tabular-nums}
+.archPractice-ev-E0{color:var(--ap-e0-fg);background:var(--ap-e0-bg);border-color:var(--ap-e0-bd)}
+.archPractice-ev-E1{color:var(--ap-e1-fg);background:var(--ap-e1-bg);border-color:var(--ap-e1-bd)}
+.archPractice-ev-E2{color:var(--ap-e2-fg);background:var(--ap-e2-bg);border-color:var(--ap-e2-bd)}
+.archPractice-ev-E3{color:var(--ap-e3-fg);background:var(--ap-e3-bg);border-color:var(--ap-e3-bd)}
+.archPractice-cardTop .archPractice-ev{margin-left:auto}
+.archPractice-cardTitle{margin:0;font-size:1.02rem;line-height:1.5;letter-spacing:-.01em;font-weight:700;color:var(--ap-ink);min-width:0}
+.archPractice-cardTitle a{color:var(--ap-ink);text-decoration:none}
+.archPractice-cardTitle a:hover{color:var(--ap-link);text-decoration:underline}
+.archPractice-obs{margin:0;font-size:.85rem;line-height:1.72;color:var(--ap-mut);min-width:0}
+.archPractice-obsLabel{display:inline-block;margin-right:5px;padding:0 5px;border-radius:5px;background:var(--ap-soft);color:var(--ap-link);font-size:.68rem;font-weight:700;letter-spacing:.03em;line-height:1.75;vertical-align:1px}
+.archPractice-cardMeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:auto;padding-top:3px;font-size:.75rem;line-height:1.65;color:var(--ap-mut);min-width:0}
+.archPractice-env{display:inline-flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+.archPractice-env:before{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:var(--ap-link);opacity:.65}
+.archPractice-state{display:inline-flex;align-items:center;max-width:100%;padding:1px 7px;border-radius:6px;font-size:.72rem;font-weight:600;line-height:1.65;overflow-wrap:anywhere}
+.archPractice-state.is-good{color:var(--ap-good-fg);background:var(--ap-good-bg)}
+.archPractice-state.is-info{color:var(--ap-info-fg);background:var(--ap-info-bg)}
+.archPractice-state.is-warn{color:var(--ap-warn-fg);background:var(--ap-warn-bg)}
+.archPractice-state.is-todo{color:var(--ap-todo-fg);background:var(--ap-todo-bg)}
+.archPractice-open{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 0;font-size:.82rem;font-weight:650;color:var(--ap-link);text-decoration:none}
+.archPractice-open:hover{text-decoration:underline;filter:none}
+
+/* 验收契约 */
+.archPractice-contracts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.archPractice-contract{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px 15px;background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:15px;box-shadow:0 2px 8px rgba(16,32,63,.03)}
+.archPractice-contractHead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0}
+.archPractice-contractHead .archPractice-cardTop{flex:1 1 auto}
+.archPractice-contractGo{flex:none;font-size:.79rem;font-weight:650;color:var(--ap-link);text-decoration:none;white-space:nowrap;padding:3px 0}
+.archPractice-contractGo:hover{text-decoration:underline}
+.archPractice-contract h3{margin:0;font-size:1.01rem;line-height:1.5;font-weight:700;color:var(--ap-ink)}
+.archPractice-contractFile{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;margin:0;font-size:.78rem;line-height:1.65;color:var(--ap-mut);min-width:0}
+.archPractice-contractFile span{flex:none;font-weight:700;color:var(--ap-ink)}
+.archPractice-contractFile code{font:500 .78rem/1.65 ui-monospace,Consolas,"Microsoft Yahei",monospace;color:var(--ap-mut);overflow-wrap:anywhere}
+.archPractice-cmdWrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:1px 0 0;min-width:0;max-width:100%}
+html body #app .archPractice-root .archPractice-cmdWrap pre.archPractice-cmd{
+ margin:0;width:100%;max-width:100%;padding:9px 11px;overflow-x:auto;overscroll-behavior-x:contain;
+ background:#0e2233;color:#ddf6f1;border:1px solid #1d3a4d;border-radius:10px;
+ font:500 .79rem/1.7 ui-monospace,Consolas,"Cascadia Mono","Microsoft Yahei",monospace;
+ white-space:pre;tab-size:2;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+html body #app .archPractice-root .archPractice-cmdWrap pre.archPractice-cmd code{font:inherit;color:inherit;background:transparent;border:0;padding:0;white-space:inherit;overflow-wrap:normal}
+html body #app .archPractice-root .archPractice-cmdWrap pre.archPractice-cmd:focus-visible{outline:2px solid var(--ap-link);outline-offset:2px}
+.archPractice-copy{align-self:flex-start;min-height:34px;padding:5px 12px;border-radius:9px;border:1px solid var(--ap-line);background:var(--ap-soft);color:var(--ap-ink);font-size:.79rem;font-weight:650;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.archPractice-copy:hover{border-color:var(--ap-link);filter:none}
+.archPractice-spec{display:grid;gap:4px;margin:0;min-width:0}
+.archPractice-spec>div{display:grid;grid-template-columns:5.9em minmax(0,1fr);gap:7px;align-items:start;min-width:0}
+.archPractice-spec dt{font-size:.77rem;font-weight:700;line-height:1.8;color:var(--ap-ink)}
+.archPractice-spec dd{margin:0;font-size:.83rem;line-height:1.8;color:var(--ap-mut);min-width:0;overflow-wrap:anywhere}
+.archPractice-contractReq{margin:0;padding:7px 10px;border-radius:9px;border:1px solid var(--ap-e1-bd);background:var(--ap-e1-bg);color:var(--ap-ink);font-size:.8rem;line-height:1.72;min-width:0}
+.archPractice-contractReq b{color:var(--ap-e1-fg);font-weight:700}
+
+/* 外部仿真工具 */
+.archPractice-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr));gap:12px;min-width:0;align-items:stretch}
+.archPractice-tool{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px 15px;background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:15px;box-shadow:0 2px 8px rgba(16,32,63,.03)}
+.archPractice-toolHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
+.archPractice-toolHead h3{margin:0;font-size:1.07rem;line-height:1.45;font-weight:700;min-width:0}
+.archPractice-toolHead h3 a{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;color:var(--ap-ink);text-decoration:none}
+.archPractice-toolHead h3 a:hover{color:var(--ap-link);text-decoration:underline}
+.archPractice-toolTag{margin:0;font-size:.77rem;line-height:1.65;color:var(--ap-mut);font-weight:600}
+.archPractice-toolUse{font-size:.83rem;line-height:1.75;color:var(--ap-mut);min-width:0}
+.archPractice-toolUse b{display:block;margin-bottom:1px;font-size:.77rem;font-weight:700;color:var(--ap-ink)}
+.archPractice-toolUse ul{margin:0;padding-left:1.15em;display:grid;gap:2px}
+.archPractice-toolUse li{min-width:0;overflow-wrap:anywhere}
+.archPractice-toolNote{margin:0;padding:8px 10px;border-radius:9px;border:1px solid var(--ap-line);background:var(--ap-soft);font-size:.83rem;line-height:1.75;color:var(--ap-mut);min-width:0}
+.archPractice-toolBoundary{margin:0;font-size:.79rem;line-height:1.75;color:var(--ap-mut);min-width:0}
+.archPractice-toolBoundary b{color:var(--ap-ink);font-weight:700}
+.archPractice-toolBoundary a{font-weight:600}
+
+/* 证据等级图例 */
+.archPractice-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px;min-width:0;align-items:stretch}
+.archPractice-legendItem{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 13px;border-radius:14px;border:1px solid var(--ap-line);background:var(--ap-panel)}
+.archPractice-legendHead{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.archPractice-legendHead b{font-size:.94rem;font-weight:700;color:var(--ap-ink)}
+.archPractice-legendShort{margin:0;font-size:.82rem;font-weight:600;line-height:1.6;color:var(--ap-ink);overflow-wrap:anywhere}
+.archPractice-legendDesc{margin:0;font-size:.81rem;line-height:1.75;color:var(--ap-mut);overflow-wrap:anywhere}
+.archPractice-legendNotes{margin:11px 0 0;padding:0 0 0 1.15em;display:grid;gap:4px;font-size:.83rem;line-height:1.78;color:var(--ap-mut);min-width:0}
+.archPractice-legendNotes li{min-width:0;overflow-wrap:anywhere}
+.archPractice-legendNotes b{color:var(--ap-ink);font-weight:700}
+
+/* 衔接到原有互动实验 */
+.archPractice-next{margin:34px 0 16px;padding-top:19px;border-top:1px solid var(--ap-line);min-width:0}
+.archPractice-next h2{font-size:clamp(1.3rem,2.1vw,1.62rem);line-height:1.35;letter-spacing:-.025em;font-weight:750;color:var(--ap-ink);margin:0 0 4px}
+.archPractice-next p{margin:0;font-size:.89rem;line-height:1.75;color:var(--ap-mut)}
+
+/* 响应式 */
+@media(max-width:930px){
+ .archPractice-hero{grid-template-columns:minmax(0,1fr);gap:15px}
+ .archPractice-heroAside{align-self:stretch}
+ .archPractice-contracts{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+ .archPractice-sec{margin-bottom:28px}
+ .archPractice-card{padding:12px 13px 10px}
+ .archPractice-group>.archPractice-grid{padding:9px}
+ .archPractice-hero{margin-bottom:22px}
+}
+@media(max-width:640px){
+ .archPractice-grid{grid-template-columns:minmax(0,1fr)}
+ .archPractice-hero{padding:17px 15px;border-radius:18px}
+ .archPractice-hero h1{font-size:clamp(1.58rem,7.2vw,2rem);letter-spacing:-.03em}
+ .archPractice-lead{font-size:.96rem;line-height:1.8}
+ .archPractice-actions{gap:7px}
+ .archPractice-btn{min-height:40px;padding:7px 12px;font-size:.88rem}
+ .archPractice-stats{gap:5px}
+ .archPractice-stats>span{font-size:.74rem;padding:1px 8px}
+ .archPractice-heroAside{padding:13px 13px}
+ .archPractice-filterBtn{min-height:36px;padding:4px 9px;font-size:.81rem}
+ .archPractice-filterBtn small{font-size:.67rem;padding:0 5px}
+ .archPractice-contract,.archPractice-tool{padding:12px 13px}
+ .archPractice-groupSummary{padding:10px 11px}
+ .archPractice-groupSummary small{font-size:.72rem}
+ .archPractice-toolHead h3{font-size:1.02rem}
+ .archPractice-next{margin-top:28px}
+}
+@media(max-width:430px){
+ .archPractice-spec>div{grid-template-columns:minmax(0,1fr);gap:0}
+ .archPractice-spec dt{line-height:1.65}
+ .archPractice-eyebrow{font-size:.72rem;letter-spacing:.07em}
+ .archPractice-cardTop .archPractice-ev{margin-left:0}
+ .archPractice-toolHead .archPractice-ev{margin-left:auto}
+}
+@media(max-width:360px){
+ .archPractice-btn{width:100%}
+ .archPractice-stats>span{white-space:normal}
+}

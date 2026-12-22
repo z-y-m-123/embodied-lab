@@ -1,0 +1,347 @@
+/* #plan 目标路线向导 — 全部选择器以 .archPlan- 开头，沿用站点 CSS 变量与深色模式。 */
+.archPlan-page{
+ --archPlan-ok:#0b8a6a;
+ --archPlan-okSoft:color-mix(in srgb,var(--archPlan-ok) 10%,var(--surface));
+ --archPlan-okLine:color-mix(in srgb,var(--archPlan-ok) 34%,var(--surface));
+ --archPlan-tone:#2563eb;
+ --archPlan-shadow:0 8px 28px #16305a0c;
+ width:min(100%,1080px);margin:28px auto 72px;color:var(--type);overflow-wrap:anywhere;
+}
+:root[data-dark=yes] .archPlan-page{
+ --archPlan-ok:#63e2bd;
+ --archPlan-okSoft:color-mix(in srgb,var(--archPlan-ok) 13%,var(--surface));
+ --archPlan-okLine:color-mix(in srgb,var(--archPlan-ok) 34%,var(--surface));
+ --archPlan-tone:#7fb8ff;
+ --archPlan-shadow:0 10px 30px #00000038;
+}
+.archPlan-tone--robot{--archPlan-tone:#2563eb}
+.archPlan-tone--firmware{--archPlan-tone:#0b8a6a}
+.archPlan-tone--embodied{--archPlan-tone:#7a5bd6}
+.archPlan-tone--hardware{--archPlan-tone:#d97706}
+:root[data-dark=yes] .archPlan-tone--robot{--archPlan-tone:#7fb8ff}
+:root[data-dark=yes] .archPlan-tone--firmware{--archPlan-tone:#63e2bd}
+:root[data-dark=yes] .archPlan-tone--embodied{--archPlan-tone:#b9a4ff}
+:root[data-dark=yes] .archPlan-tone--hardware{--archPlan-tone:#ffc266}
+
+.archPlan-page a{color:inherit;text-decoration:none}
+.archPlan-page a:hover{filter:none}
+.archPlan-page button{font:inherit;color:inherit;cursor:pointer}
+.archPlan-page a:focus-visible,.archPlan-page button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.archPlan-ico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.16em}
+.archPlan-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.archPlan-kicker{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 .73rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--link)}
+.archPlan-kicker:before{content:"";width:20px;height:2px;border-radius:2px;background:currentColor;flex:none}
+
+/* Buttons */
+.archPlan-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border:1px solid var(--rim);border-radius:11px;background:var(--surface);color:var(--type);font-size:.89rem;font-weight:620;line-height:1.4;text-align:center;cursor:pointer;transition:border-color .18s,background .18s,color .18s,transform .18s}
+.archPlan-btn:hover{filter:none;border-color:var(--link);color:var(--link);transform:translateY(-1px)}
+.archPlan-btn .archPlan-ico{width:14px;height:14px;flex:none}
+.archPlan-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.archPlan-btn--primary:hover{background:color-mix(in srgb,var(--accent) 86%,#000);border-color:color-mix(in srgb,var(--accent) 86%,#000);color:#fff}
+.archPlan-btn--ghost{background:transparent}
+.archPlan-btn--ghost:hover{background:var(--soft)}
+.archPlan-btn--wide{width:100%}
+
+/* Hero */
+.archPlan-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.72fr);gap:clamp(22px,4vw,46px);align-items:center;padding:clamp(26px,4vw,44px);border:1px solid var(--rim);border-radius:26px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--link) 6%,var(--surface)));box-shadow:var(--archPlan-shadow);overflow:hidden}
+.archPlan-hero:before{content:"";position:absolute;z-index:-1;right:-70px;top:-90px;width:360px;height:360px;border-radius:50%;background-image:radial-gradient(color-mix(in srgb,var(--link) 30%,transparent) 1.1px,transparent 1.25px);background-size:17px 17px;opacity:.55;mask-image:radial-gradient(closest-side,#000 20%,transparent);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);pointer-events:none}
+.archPlan-heroMain{min-width:0}
+.archPlan-hero h1{font-size:clamp(2.05rem,4.2vw,3.05rem);font-weight:820;line-height:1.24;letter-spacing:-.04em;color:var(--type);margin:0 0 14px}
+.archPlan-heroLead{max-width:35em;font-size:clamp(.95rem,1.2vw,1.02rem);line-height:1.9;color:var(--quiet);margin:0}
+.archPlan-heroActions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:22px}
+.archPlan-heroLinks{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:17px}
+.archPlan-textLink{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:550;line-height:1.7;color:var(--quiet);transition:color .15s}
+.archPlan-textLink:hover{color:var(--link)}
+.archPlan-textLink .archPlan-ico{width:15px;height:15px;color:var(--link)}
+.archPlan-textLink span{overflow-wrap:anywhere}
+
+/* “一条路线怎么走” side card */
+.archPlan-loop{position:relative;min-width:0;background:var(--surface);border:1px solid var(--rim);border-radius:20px;padding:19px 21px 15px;box-shadow:0 10px 30px #16305a0a}
+.archPlan-loopKicker{font-size:.76rem;font-weight:650;letter-spacing:.09em;color:var(--quiet);margin:0 0 8px}
+.archPlan-loopList{list-style:none;margin:0;padding:0}
+.archPlan-loopList li{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;align-items:start;padding:8px 0}
+.archPlan-loopList li:not(:last-child):after{content:"";position:absolute;left:12.5px;top:35px;bottom:-7px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--rim) 78%,var(--surface))}
+.archPlan-loopNum{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--link);border:1px solid color-mix(in srgb,var(--link) 22%,var(--surface));font:600 .67rem/1 ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.archPlan-loopList b{display:block;font-size:.93rem;font-weight:650;line-height:1.55;color:var(--type)}
+.archPlan-loopList p{font-size:.81rem;line-height:1.65;color:var(--quiet);margin:0}
+
+/* Detail hero */
+.archPlan-detailHero{grid-template-columns:minmax(0,1.5fr) minmax(248px,.68fr);align-items:start}
+.archPlan-detailHero h1{font-size:clamp(1.9rem,3.5vw,2.7rem)}
+.archPlan-back{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;font-weight:600;line-height:1.6;color:var(--quiet);margin-bottom:16px;transition:color .15s}
+.archPlan-back:hover{color:var(--link)}
+.archPlan-back .archPlan-ico{width:14px;height:14px}
+.archPlan-heroShort{font-size:1.04rem;line-height:1.75;color:var(--quiet);margin:0 0 13px;max-width:34em}
+.archPlan-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.archPlan-tag{display:inline-flex;align-items:center;min-height:24px;padding:1px 9px;border-radius:7px;background:var(--soft);color:var(--quiet);font-size:.75rem;font-weight:550;line-height:1.6;white-space:normal}
+.archPlan-goal .archPlan-tag:first-child{color:color-mix(in srgb,var(--archPlan-tone) 76%,var(--type));background:color-mix(in srgb,var(--archPlan-tone) 10%,var(--surface))}
+.archPlan-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.archPlan-fact{min-width:0;padding:11px 13px;border:1px solid var(--rim);border-radius:13px;background:color-mix(in srgb,var(--soft) 55%,var(--surface))}
+.archPlan-factLabel{display:flex;align-items:center;gap:5px;margin-bottom:4px;font-size:.73rem;font-weight:650;letter-spacing:.03em;color:var(--quiet)}
+.archPlan-factLabel .archPlan-ico{width:13px;height:13px;color:var(--link)}
+.archPlan-fact p{font-size:.9rem;line-height:1.75;color:var(--type);margin:0}
+.archPlan-hours{display:flex;align-items:flex-start;gap:7px;margin:14px 0 0;font-size:.84rem;line-height:1.7;color:var(--quiet)}
+.archPlan-hours .archPlan-ico{width:15px;height:15px;margin-top:3px;color:var(--link)}
+
+/* Summary card */
+.archPlan-summary{min-width:0;padding:19px 19px 17px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:var(--archPlan-shadow)}
+.archPlan-summaryHead{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:7px;font-size:.78rem;line-height:1.6;color:var(--quiet)}
+.archPlan-summaryHead span:first-child{font-weight:650;letter-spacing:.05em}
+.archPlan-summaryHead span:last-child{font-variant-numeric:tabular-nums}
+.archPlan-summaryPct{display:flex;align-items:baseline;gap:3px;line-height:1;color:var(--type)}
+.archPlan-summaryPct b{font-size:2.55rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.archPlan-summaryPct span{font-size:1rem;font-weight:700;color:var(--quiet)}
+.archPlan-summaryMeta{margin:8px 0 0;font-size:.81rem;line-height:1.65;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archPlan-summary .archPlan-bar{margin:10px 0 15px}
+.archPlan-summary .archPlan-btn{margin-bottom:10px}
+.archPlan-summaryCap{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:var(--soft);color:var(--type);font-size:.81rem;line-height:1.5;transition:background .15s}
+.archPlan-summaryCap:hover{background:color-mix(in srgb,var(--link) 12%,var(--surface))}
+.archPlan-summaryCap>span{flex:none;font-size:.72rem;font-weight:600;color:var(--quiet)}
+.archPlan-summaryCap b{flex:1;min-width:0;font-weight:650}
+.archPlan-summaryCap .archPlan-ico{width:13px;height:13px;color:var(--link)}
+
+/* Section head */
+.archPlan-section{margin-top:clamp(32px,5vw,54px)}
+.archPlan-sectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;margin:0 0 17px}
+.archPlan-sectionHead h2{font-size:clamp(1.35rem,2.3vw,1.72rem);font-weight:780;line-height:1.4;letter-spacing:-.025em;color:var(--type);margin:0}
+.archPlan-sectionHead .archPlan-kicker{margin-bottom:7px}
+.archPlan-sectionNote{margin:0;max-width:31em;font-size:.85rem;line-height:1.75;color:var(--quiet)}
+
+/* Goal cards */
+.archPlan-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.archPlan-goal{position:relative;display:flex;flex-direction:column;min-width:0;padding:21px 23px 21px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:0 6px 22px #16305a0a;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.archPlan-goal:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--archPlan-tone),color-mix(in srgb,var(--archPlan-tone) 32%,transparent) 55%,transparent);opacity:.92}
+.archPlan-goal:hover{border-color:color-mix(in srgb,var(--archPlan-tone) 42%,var(--rim));box-shadow:0 14px 34px #16305a14;transform:translateY(-2px)}
+.archPlan-goal.is-done:before{background:linear-gradient(90deg,var(--archPlan-ok),color-mix(in srgb,var(--archPlan-ok) 32%,transparent) 55%,transparent)}
+.archPlan-goalTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.archPlan-goalIndex{font:600 .72rem/1 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:var(--quiet)}
+.archPlan-goalIcon{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;background:color-mix(in srgb,var(--archPlan-tone) 13%,var(--surface));color:var(--archPlan-tone);border:1px solid color-mix(in srgb,var(--archPlan-tone) 22%,var(--surface))}
+.archPlan-goalIcon .archPlan-ico{width:25px;height:25px}
+.archPlan-goal h3{font-size:1.2rem;font-weight:750;line-height:1.45;letter-spacing:-.012em;color:var(--type);margin:0 0 4px}
+.archPlan-goal h3 a{color:var(--type);transition:color .15s}
+.archPlan-goal h3 a:hover{color:var(--link)}
+.archPlan-goalShort{margin:0 0 10px;font-size:.93rem;line-height:1.7;color:var(--quiet)}
+.archPlan-goal .archPlan-tags{margin-bottom:10px}
+.archPlan-goalFacts{display:grid;gap:7px;margin:0 0 14px}
+.archPlan-goalFacts>div{display:grid;grid-template-columns:33px minmax(0,1fr);gap:7px;align-items:start}
+.archPlan-goalFacts dt{font-size:.71rem;font-weight:650;letter-spacing:.04em;line-height:1.95;color:var(--quiet)}
+.archPlan-goalFacts dd{margin:0;font-size:.86rem;line-height:1.72;color:color-mix(in srgb,var(--type) 82%,var(--quiet))}
+.archPlan-goalProgress{margin-top:auto}
+.archPlan-goalProgressHead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:.78rem;line-height:1.55;color:var(--quiet)}
+.archPlan-goalProgressHead span:last-child{font-weight:600;color:var(--type);font-variant-numeric:tabular-nums}
+.archPlan-goalPips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:7px}
+.archPlan-pip{display:block;height:3px;border-radius:999px;background:color-mix(in srgb,var(--rim) 68%,var(--surface));overflow:hidden}
+.archPlan-pip i{display:block;height:100%;border-radius:inherit;background:color-mix(in srgb,var(--archPlan-tone) 68%,var(--surface))}
+.archPlan-goalMeta{display:flex;align-items:flex-start;gap:6px;margin:11px 0 13px;font-size:.8rem;line-height:1.65;color:var(--quiet)}
+.archPlan-goalMeta .archPlan-ico{width:14px;height:14px;margin-top:3px;color:var(--archPlan-tone)}
+.archPlan-goalActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.archPlan-goalActions .archPlan-btn{min-height:40px;padding:0 13px;font-size:.85rem}
+
+/* Bars */
+.archPlan-bar{position:relative;height:6px;border-radius:999px;background:color-mix(in srgb,var(--rim) 70%,var(--surface));overflow:hidden}
+.archPlan-bar i{display:block;height:100%;border-radius:inherit;background:var(--link);transition:width .4s ease}
+.archPlan-stage.is-done .archPlan-bar i,.archPlan-goal.is-done .archPlan-bar i,.archPlan-summary.is-done .archPlan-bar i{background:var(--archPlan-ok)}
+
+/* State cards */
+.archPlan-states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.archPlan-state{display:flex;flex-direction:column;min-width:0;padding:17px 17px 15px;border:1px solid var(--rim);border-radius:17px;background:var(--surface);box-shadow:0 4px 16px #16305a08;transition:border-color .2s,box-shadow .2s,transform .2s}
+.archPlan-state:hover{border-color:color-mix(in srgb,var(--archPlan-tone) 42%,var(--rim));box-shadow:0 10px 26px #16305a12;transform:translateY(-2px)}
+.archPlan-stateHead{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.archPlan-stateIcon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--archPlan-tone) 12%,var(--surface));color:var(--archPlan-tone)}
+.archPlan-stateIcon .archPlan-ico{width:21px;height:21px}
+.archPlan-stateTitle{min-width:0}
+.archPlan-state h3{margin:0 0 1px;font-size:.96rem;font-weight:700;line-height:1.45;color:var(--type)}
+.archPlan-stateShort{margin:0;font-size:.78rem;font-weight:600;line-height:1.5;color:color-mix(in srgb,var(--archPlan-tone) 74%,var(--type))}
+.archPlan-stateDesc{margin:0 0 13px;font-size:.84rem;line-height:1.75;color:var(--quiet)}
+.archPlan-stateActions{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto}
+.archPlan-stateStart{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 11px;border:1px solid transparent;border-radius:9px;background:var(--soft);color:var(--link);font-size:.84rem;font-weight:650;line-height:1.5;transition:background .15s,border-color .15s}
+.archPlan-stateStart:hover{background:color-mix(in srgb,var(--archPlan-tone) 12%,var(--surface));border-color:color-mix(in srgb,var(--archPlan-tone) 30%,var(--surface))}
+.archPlan-stateStart .archPlan-ico{width:13px;height:13px;transition:transform .15s}
+.archPlan-stateStart:hover .archPlan-ico{transform:translateX(2px)}
+.archPlan-stateRoute{display:inline-flex;align-items:center;gap:4px;font-size:.77rem;font-weight:550;line-height:1.6;color:var(--quiet);transition:color .15s}
+.archPlan-stateRoute:hover{color:var(--link)}
+.archPlan-stateRoute .archPlan-ico{width:11px;height:11px}
+
+/* Stages */
+.archPlan-stagesHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:clamp(30px,4vw,44px) 0 13px}
+.archPlan-stagesHead h2{font-size:clamp(1.33rem,2.2vw,1.7rem);font-weight:780;line-height:1.4;letter-spacing:-.025em;color:var(--type);margin:0}
+.archPlan-stagesHead .archPlan-kicker{margin-bottom:7px}
+.archPlan-filter{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--soft);border:1px solid var(--rim);flex:none}
+.archPlan-filter button{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:.81rem;font-weight:600;line-height:1.5;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.archPlan-filter button:hover{color:var(--link)}
+.archPlan-filter button[aria-pressed="true"],.archPlan-filter button.is-on{background:var(--surface);color:var(--link);box-shadow:0 1px 4px #10203e14}
+.archPlan-stages{border:1px solid var(--rim);border-radius:22px;background:var(--surface);box-shadow:var(--archPlan-shadow);padding:2px 26px 2px 24px}
+.archPlan-stage{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;min-width:0;padding:24px 0}
+.archPlan-stage+.archPlan-stage{border-top:1px solid var(--rim)}
+.archPlan-stage[hidden]{display:none}
+.archPlan-stageRail{position:relative;display:flex;justify-content:center}
+.archPlan-stageNum{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--rim);background:var(--surface);color:var(--quiet);font:600 .73rem/1 ui-monospace,Consolas,monospace;letter-spacing:.03em}
+.archPlan-stageNum .archPlan-ico{width:17px;height:17px;stroke-width:2.3}
+.archPlan-stage:not(:last-child) .archPlan-stageRail:after{content:"";position:absolute;z-index:0;left:50%;top:42px;bottom:-52px;width:2px;margin-left:-1px;border-radius:2px;background:color-mix(in srgb,var(--rim) 82%,var(--surface))}
+.archPlan-stage.is-done .archPlan-stageRail:after{background:var(--archPlan-okLine)}
+.archPlan-stage.is-done .archPlan-stageNum{background:var(--archPlan-ok);border-color:var(--archPlan-ok);color:var(--surface)}
+.archPlan-stage.is-current .archPlan-stageNum{border-color:var(--link);background:var(--soft);color:var(--link);box-shadow:0 0 0 4px color-mix(in srgb,var(--link) 11%,transparent)}
+.archPlan-stage.is-current.is-done .archPlan-stageNum{background:var(--archPlan-ok);border-color:var(--archPlan-ok);color:var(--surface);box-shadow:none}
+.archPlan-stageBody{min-width:0}
+.archPlan-stageHead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
+.archPlan-stageHeading{min-width:0}
+.archPlan-stageKicker{margin:0 0 3px;font:600 .69rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet)}
+.archPlan-stage h3{margin:0;font-size:1.2rem;font-weight:750;line-height:1.45;letter-spacing:-.012em;color:var(--type)}
+.archPlan-stageStatus{display:inline-flex;align-items:center;gap:5px;flex:none;margin-top:2px;padding:2px 9px;border:1px solid transparent;border-radius:999px;background:var(--soft);color:var(--quiet);font-size:.72rem;font-weight:650;line-height:1.7;white-space:nowrap}
+.archPlan-stageStatus:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
+.archPlan-stageStatus--done{border-color:var(--archPlan-okLine);background:var(--archPlan-okSoft);color:color-mix(in srgb,var(--archPlan-ok) 82%,var(--type))}
+.archPlan-stageStatus--doing,.archPlan-stageStatus--current{border-color:color-mix(in srgb,var(--link) 26%,var(--surface));background:color-mix(in srgb,var(--link) 9%,var(--surface));color:var(--link)}
+.archPlan-stageProgress{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.archPlan-stageProgress .archPlan-bar{flex:1;min-width:56px}
+.archPlan-stageCount{flex:none;font-size:.78rem;font-weight:600;line-height:1.5;color:var(--quiet);white-space:nowrap;font-variant-numeric:tabular-nums}
+.archPlan-stageBrief{margin:0 0 14px;font-size:.92rem;line-height:1.82;color:var(--quiet)}
+
+/* Items */
+.archPlan-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.archPlan-items li{min-width:0;display:flex}
+.archPlan-item{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:48px;padding:8px 10px;border:1px solid var(--rim);border-radius:12px;background:var(--paper);color:var(--type);transition:border-color .16s,background .16s,transform .16s}
+.archPlan-item:hover{border-color:var(--link);background:var(--surface);transform:translateY(-1px)}
+.archPlan-check{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--quiet) 42%,var(--rim));background:transparent;color:transparent}
+.archPlan-check .archPlan-ico{width:11px;height:11px;stroke-width:2.7}
+.archPlan-item.is-done{border-color:var(--archPlan-okLine);background:var(--archPlan-okSoft)}
+.archPlan-item.is-done:hover{border-color:var(--archPlan-ok);background:var(--archPlan-okSoft)}
+.archPlan-item.is-done .archPlan-check{border-color:var(--archPlan-ok);background:var(--archPlan-ok);color:var(--surface)}
+.archPlan-itemMain{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}
+.archPlan-itemLabel{font-size:.88rem;font-weight:600;line-height:1.48;color:var(--type);overflow-wrap:anywhere}
+.archPlan-item.is-done .archPlan-itemLabel{font-weight:550;color:color-mix(in srgb,var(--type) 80%,var(--archPlan-ok))}
+.archPlan-itemTag{font-size:.71rem;line-height:1.5;color:var(--quiet);letter-spacing:.02em}
+.archPlan-itemArrow{display:grid;place-items:center;flex:none;color:var(--quiet);opacity:.55;transition:transform .16s,color .16s,opacity .16s}
+.archPlan-itemArrow .archPlan-ico{width:13px;height:13px}
+.archPlan-item:hover .archPlan-itemArrow{color:var(--link);opacity:1;transform:translateX(2px)}
+
+/* Extras */
+.archPlan-extras{display:flex;align-items:flex-start;flex-wrap:wrap;gap:5px 8px;margin-top:12px}
+.archPlan-extrasLabel{flex:none;font-size:.71rem;font-weight:650;letter-spacing:.06em;line-height:2.25;color:var(--quiet)}
+.archPlan-extraLinks{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.archPlan-extra{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 9px;border-radius:9px;background:var(--soft);color:var(--type);font-size:.8rem;font-weight:550;line-height:1.5;transition:background .15s,color .15s}
+.archPlan-extraTag{font-size:.67rem;font-weight:650;letter-spacing:.03em;color:var(--quiet)}
+.archPlan-extra .archPlan-ico{width:11px;height:11px;color:var(--quiet);flex:none}
+.archPlan-extra:hover{background:color-mix(in srgb,var(--link) 11%,var(--surface));color:var(--link)}
+.archPlan-extra:hover .archPlan-ico,.archPlan-extra:hover .archPlan-extraTag{color:var(--link)}
+
+/* Deliverable */
+.archPlan-deliverable{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:11px 13px;border:1px dashed color-mix(in srgb,var(--link) 26%,var(--rim));border-radius:12px;background:color-mix(in srgb,var(--soft) 62%,var(--surface))}
+.archPlan-deliverableIcon{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--rim);background:var(--surface);color:var(--link)}
+.archPlan-deliverableIcon .archPlan-ico{width:14px;height:14px}
+.archPlan-deliverableLabel{display:block;margin-bottom:1px;font-size:.69rem;font-weight:650;letter-spacing:.08em;color:var(--link)}
+.archPlan-deliverable p{margin:0;font-size:.88rem;font-weight:550;line-height:1.7;color:var(--type)}
+
+/* Empty state under filter */
+.archPlan-empty{margin:0 0 8px;padding:18px 4px;font-size:.89rem;line-height:1.7;color:var(--quiet);text-align:center}
+.archPlan-empty[hidden]{display:none}
+
+/* Finish / Capstone CTA */
+.archPlan-finish{position:relative;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(224px,.68fr);gap:20px;align-items:center;margin-top:clamp(26px,4vw,38px);padding:clamp(20px,3.2vw,30px);border:1px solid var(--rim);border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--archPlan-tone) 9%,var(--surface)),var(--surface) 68%);overflow:hidden}
+.archPlan-finish:before{content:"";position:absolute;right:-40px;bottom:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--archPlan-tone) 22%,transparent) 1px,transparent 1.2px);background-size:15px 15px;opacity:.5;pointer-events:none}
+.archPlan-finishMain{position:relative;min-width:0}
+.archPlan-finish h2{margin:0 0 8px;font-size:clamp(1.3rem,2.2vw,1.66rem);font-weight:780;line-height:1.4;letter-spacing:-.025em;color:var(--type)}
+.archPlan-finishLead{max-width:36em;margin:0 0 16px;font-size:.92rem;line-height:1.82;color:var(--quiet)}
+.archPlan-finishActions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.archPlan-finishSide{position:relative;min-width:0;padding:15px 16px;border:1px solid var(--rim);border-radius:16px;background:var(--surface)}
+.archPlan-finishSideLabel{display:block;margin-bottom:5px;font-size:.73rem;font-weight:650;letter-spacing:.06em;color:var(--quiet)}
+.archPlan-finishSideRow{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-bottom:8px}
+.archPlan-finishSideRow b{font-size:1.5rem;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:var(--type);font-variant-numeric:tabular-nums}
+.archPlan-finishSideRow span{font-size:.79rem;line-height:1.5;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archPlan-finishSideNote{display:block;margin:8px 0 0;font-size:.76rem;line-height:1.65;color:var(--quiet)}
+.archPlan-bar--side{height:5px}
+
+/* Foot */
+.archPlan-foot{margin-top:clamp(30px,5vw,48px);padding-top:20px;border-top:1px solid var(--rim)}
+.archPlan-footNote{display:flex;align-items:flex-start;gap:9px;padding:13px 15px;border:1px solid var(--rim);border-radius:14px;background:color-mix(in srgb,var(--soft) 66%,var(--surface))}
+.archPlan-noteIcon{flex:none;display:grid;place-items:center;color:var(--link);margin-top:1px}
+.archPlan-noteIcon .archPlan-ico{width:17px;height:17px}
+.archPlan-footNote p{margin:0;font-size:.83rem;line-height:1.8;color:var(--quiet)}
+.archPlan-footNote b{font-weight:650;color:var(--type)}
+.archPlan-footNav{display:flex;flex-wrap:wrap;gap:7px 22px;margin-top:18px}
+.archPlan-footNav a{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;line-height:1.7;color:var(--link);transition:color .15s}
+.archPlan-footNav a:hover{text-decoration:underline;text-underline-offset:4px}
+.archPlan-footNav .archPlan-ico{width:14px;height:14px;color:var(--link)}
+
+/* Responsive */
+@media(max-width:980px){
+ .archPlan-goals{gap:13px}
+ .archPlan-states{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:880px){
+ .archPlan-hero,.archPlan-detailHero{grid-template-columns:1fr;align-items:start;gap:20px}
+ .archPlan-loop{width:100%}
+ .archPlan-loopList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+ .archPlan-loopList li:not(:last-child):after{display:none}
+ .archPlan-finish{grid-template-columns:1fr;gap:16px;align-items:start}
+ .archPlan-finishSide{max-width:100%}
+}
+@media(max-width:700px){
+ .archPlan-goals{grid-template-columns:1fr}
+ .archPlan-stages{padding:2px 16px;border-radius:18px}
+ .archPlan-stage{grid-template-columns:32px minmax(0,1fr);gap:11px;padding:20px 0}
+ .archPlan-stageNum{width:30px;height:30px;font-size:.67rem}
+ .archPlan-stageNum .archPlan-ico{width:15px;height:15px}
+ .archPlan-stage:not(:last-child) .archPlan-stageRail:after{top:35px;bottom:-48px}
+ .archPlan-stage h3{font-size:1.08rem}
+ .archPlan-items{grid-template-columns:1fr}
+ .archPlan-facts{grid-template-columns:1fr}
+ .archPlan-goal{padding:19px 18px}
+ .archPlan-sectionHead{align-items:flex-start}
+ .archPlan-stagesHead{align-items:flex-start}
+}
+@media(max-width:640px){
+ .archPlan-page{margin:16px auto 46px}
+ .archPlan-hero{padding:20px 17px;border-radius:20px;gap:16px}
+ .archPlan-hero h1{font-size:1.8rem;line-height:1.32;margin-bottom:10px}
+ .archPlan-detailHero h1{font-size:1.72rem}
+ .archPlan-heroLead{font-size:.92rem;line-height:1.82}
+ .archPlan-heroActions{gap:8px;margin-top:17px}
+ .archPlan-btn{min-height:40px;padding:0 13px;font-size:.85rem}
+ .archPlan-heroLinks{gap:6px 16px;margin-top:13px}
+ .archPlan-loop{padding:15px 15px 10px;border-radius:16px}
+ .archPlan-loopList{grid-template-columns:1fr}
+ .archPlan-loopList li{padding:6px 0}
+ .archPlan-detailHero .archPlan-heroMain{padding-top:2px}
+ .archPlan-facts{gap:8px}
+ .archPlan-fact{padding:10px 12px}
+ .archPlan-summary{padding:16px 15px 14px;border-radius:17px}
+ .archPlan-summaryPct b{font-size:2.25rem}
+ .archPlan-sectionNote{max-width:none;font-size:.83rem}
+ .archPlan-states{grid-template-columns:1fr;gap:9px}
+ .archPlan-state{padding:15px 15px 13px}
+ .archPlan-stagesHead{gap:10px;margin-top:28px}
+ .archPlan-stagesHead h2{font-size:1.28rem}
+ .archPlan-stages{padding:0 12px 0 11px}
+ .archPlan-stage{grid-template-columns:28px minmax(0,1fr);gap:9px;padding:18px 0}
+ .archPlan-stageNum{width:27px;height:27px;font-size:.62rem}
+ .archPlan-stageNum .archPlan-ico{width:13px;height:13px}
+ .archPlan-stage:not(:last-child) .archPlan-stageRail:after{top:31px;bottom:-44px;width:2px}
+ .archPlan-stageHead{gap:6px 8px}
+ .archPlan-stage h3{font-size:1.04rem}
+ .archPlan-stageStatus{font-size:.69rem;padding:1px 8px}
+ .archPlan-stageBrief{font-size:.89rem;line-height:1.78;margin-bottom:12px}
+ .archPlan-stageProgress{gap:9px}
+ .archPlan-stageCount{font-size:.73rem}
+ .archPlan-item{padding:7px 8px;gap:8px;min-height:46px}
+ .archPlan-itemLabel{font-size:.86rem}
+ .archPlan-extras{gap:4px 6px}
+ .archPlan-extra{font-size:.78rem;padding:2px 8px}
+ .archPlan-deliverable{padding:10px 11px;gap:8px}
+ .archPlan-deliverable p{font-size:.85rem}
+ .archPlan-finish{padding:19px 16px;border-radius:20px}
+ .archPlan-finish h2{font-size:1.25rem}
+ .archPlan-finishLead{font-size:.88rem}
+ .archPlan-finishSide{padding:13px 13px}
+ .archPlan-footNote{padding:11px 12px}
+ .archPlan-footNote p{font-size:.8rem}
+ .archPlan-footNav{gap:6px 16px}
+ .archPlan-footNav a{font-size:.82rem}
+}
+@media(max-width:380px){
+ .archPlan-hero{padding:18px 14px}
+ .archPlan-hero h1{font-size:1.66rem}
+ .archPlan-heroActions .archPlan-btn{width:100%}
+ .archPlan-stages{padding:0 10px}
+ .archPlan-stageCount{font-size:.69rem}
+}

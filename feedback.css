@@ -1,0 +1,168 @@
+/* 反馈与内容治理（#feedback）：静态页样式。沿用既有主题变量，自动适配深色模式。
+   所有类名以 archFeedback- 前缀；不依赖外部字体或库。 */
+
+.archFeedback-root{
+ --af-ink:var(--type,#10203e);
+ --af-mut:var(--quiet,#5a6b85);
+ --af-panel:var(--surface,#fff);
+ --af-soft:var(--soft,#f3f6fc);
+ --af-paper:var(--paper,#f8faff);
+ --af-line:var(--rim,#dfe6f0);
+ --af-link:var(--link,var(--accent,#2563eb));
+ --af-accent:var(--accent,#2563eb);
+ --af-warn-fg:#87490b;--af-warn-bg:#fff1df;--af-warn-bd:#f2d3a7;
+ --af-good-fg:#0a6b52;--af-good-bg:#e2f5ee;--af-good-bd:#b8e2d4;
+ --af-shadow:0 9px 26px rgba(16,32,63,.07);
+ width:min(100%,1000px);margin:34px auto 72px;min-width:0;max-width:100%;
+ color:var(--af-ink);overflow-wrap:anywhere;
+}
+html[data-dark=yes] .archFeedback-root{
+ --af-warn-fg:#ffd39a;--af-warn-bg:#3e2c14;--af-warn-bd:#5f4624;
+ --af-good-fg:#93ecd6;--af-good-bg:#153a36;--af-good-bd:#23574f;
+ --af-shadow:0 10px 28px rgba(0,0,0,.3);
+}
+.archFeedback-root *,.archFeedback-root *:before,.archFeedback-root *:after{box-sizing:border-box}
+.archFeedback-root a{color:var(--af-link);text-underline-offset:3px}
+.archFeedback-root p{margin:0;color:var(--af-mut)}
+.archFeedback-root h1,.archFeedback-root h2,.archFeedback-root h3{margin:0;color:var(--af-ink)}
+.archFeedback-root button{font:inherit;cursor:pointer}
+.archFeedback-root code{font:500 .84em/1.6 ui-monospace,Consolas,"Microsoft Yahei",monospace;padding:1px 5px;border-radius:5px;background:var(--af-soft);border:1px solid var(--af-line);color:var(--af-ink);overflow-wrap:anywhere;word-break:break-word}
+
+.archFeedback-crumb{display:inline-block;margin:0 0 12px;font-size:.86rem;font-weight:650;color:var(--af-link);text-decoration:none}
+.archFeedback-crumb:hover{text-decoration:underline}
+
+/* 顶部 */
+.archFeedback-hero{
+ margin:0 0 18px;padding:clamp(19px,2.8vw,32px);min-width:0;
+ background:linear-gradient(135deg,var(--af-soft),var(--af-panel));
+ border:1px solid var(--af-line);border-radius:22px;
+}
+.archFeedback-eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .77rem/1.55 ui-monospace,Consolas,"Microsoft Yahei",monospace;letter-spacing:.11em;color:var(--af-link);max-width:100%}
+.archFeedback-eyebrow:before{content:"";width:21px;height:2px;border-radius:2px;background:currentColor;flex:none}
+.archFeedback-hero h1{font-size:clamp(1.72rem,3.05vw,2.55rem);line-height:1.25;letter-spacing:-.035em;font-weight:800;margin:10px 0 12px;text-wrap:balance}
+.archFeedback-lead{font-size:1.01rem;line-height:1.85;color:var(--af-mut);max-width:52em;text-wrap:pretty}
+.archFeedback-lead b{color:var(--af-ink);font-weight:650}
+.archFeedback-chips{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 0;min-width:0}
+.archFeedback-chips span{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;border:1px solid var(--af-line);background:var(--af-panel);color:var(--af-mut);font-size:.76rem;font-weight:600;line-height:1.7;white-space:nowrap}
+.archFeedback-actions{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 9px}
+.archFeedback-root a.archFeedback-btn{text-decoration:none}
+.archFeedback-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;max-width:100%;padding:8px 15px;
+ border-radius:11px;border:1px solid var(--af-line);background:var(--af-panel);color:var(--af-ink);
+ font-size:.91rem;font-weight:650;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;
+ transition:border-color .15s,transform .15s,background .15s;
+}
+.archFeedback-btn:hover{border-color:var(--af-link);transform:translateY(-1px);filter:none}
+.archFeedback-btnPrimary{background:var(--af-accent);border-color:var(--af-accent);color:#fff!important}
+.archFeedback-btnPrimary:hover{filter:brightness(1.06)}
+.archFeedback-btn:focus-visible,.archFeedback-linkBtn:focus-visible,.archFeedback-crumb:focus-visible,.archFeedback-links a:focus-visible{outline:2px solid var(--af-link);outline-offset:2px}
+.archFeedback-small{margin:8px 0 0;font-size:.8rem;line-height:1.72;color:var(--af-mut);min-width:0}
+
+.archFeedback-callout{margin:0 0 16px;padding:10px 13px;border-radius:12px;border:1px solid var(--af-line);background:var(--af-soft);font-size:.86rem;line-height:1.78;color:var(--af-mut);min-width:0}
+.archFeedback-callout b{color:var(--af-ink);font-weight:700}
+.archFeedback-calloutWarn{border-color:var(--af-warn-bd);background:var(--af-warn-bg);color:var(--af-ink)}
+.archFeedback-calloutWarn b{color:var(--af-warn-fg)}
+
+/* 区块 */
+.archFeedback-sec{margin:0 0 32px;min-width:0;max-width:100%;scroll-margin-top:16px}
+.archFeedback-secHead{display:flex;flex-direction:column;gap:5px;margin:0 0 12px;min-width:0}
+.archFeedback-secHead h2{font-size:clamp(1.3rem,2.1vw,1.62rem);line-height:1.35;letter-spacing:-.025em;font-weight:750;margin:0;text-wrap:balance}
+.archFeedback-secHead p{font-size:.89rem;line-height:1.78;color:var(--af-mut);max-width:72em}
+.archFeedback-sec>h2{font-size:clamp(1.3rem,2.1vw,1.62rem);line-height:1.35;letter-spacing:-.025em;font-weight:750;margin:0 0 10px}
+
+/* 三类反馈入口 */
+.archFeedback-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:11px;min-width:0;align-items:stretch}
+.archFeedback-kind{display:flex;flex-direction:column;gap:6px;min-width:0;padding:13px 14px;background:var(--af-panel);border:1px solid var(--af-line);border-radius:15px;box-shadow:0 2px 8px rgba(16,32,63,.03)}
+.archFeedback-kindTop{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+.archFeedback-tag{display:inline-flex;align-items:center;max-width:100%;padding:1px 8px;border-radius:7px;border:1px solid var(--af-line);background:var(--af-soft);color:var(--af-ink);font-size:.72rem;font-weight:650;line-height:1.7;overflow-wrap:anywhere}
+.archFeedback-tagSoft{background:transparent;border-color:transparent;color:var(--af-mut);padding-left:2px;padding-right:2px}
+.archFeedback-kind h3{font-size:1.01rem;line-height:1.5;font-weight:700;margin:2px 0 0}
+.archFeedback-kind p{font-size:.85rem;line-height:1.75;color:var(--af-mut);min-width:0}
+.archFeedback-kindGo{margin-top:auto!important;padding-top:3px}
+.archFeedback-linkBtn{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:2px 0;background:none;border:0;color:var(--af-link);font-size:.83rem;font-weight:650;line-height:1.5;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.archFeedback-linkBtn:hover{filter:brightness(.9)}
+.archFeedback-skipNote{margin-top:11px!important;font-size:.78rem;line-height:1.7;color:var(--af-mut)}
+
+/* 模板块 */
+.archFeedback-template{min-width:0;padding:13px 14px;background:var(--af-panel);border:1px solid var(--af-line);border-radius:15px;box-shadow:0 2px 8px rgba(16,32,63,.03)}
+.archFeedback-templateHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 12px;min-width:0}
+.archFeedback-templateHead b{font-size:.9rem;font-weight:700;color:var(--af-ink)}
+.archFeedback-templateHead span{font-size:.77rem;line-height:1.65;color:var(--af-mut)}
+html body #app .archFeedback-root .archFeedback-text{
+ display:block;width:100%;max-width:100%;min-width:0;margin:9px 0 0;padding:10px 12px;
+ border-radius:11px;border:1px solid var(--af-line);background:var(--af-paper);color:var(--af-ink);
+ font:500 .83rem/1.78 ui-monospace,Consolas,"Cascadia Mono","Microsoft Yahei",monospace;
+ resize:vertical;outline:none;box-shadow:inset 0 1px 2px rgba(16,32,63,.04);tab-size:2;
+}
+html[data-dark=yes] #app .archFeedback-root .archFeedback-text{background:#0f1c30;color:#e6f0ff;border-color:#30415b;box-shadow:none}
+html body #app .archFeedback-root .archFeedback-text:focus{outline:2px solid var(--af-link);outline-offset:1px;border-color:var(--af-line)}
+.archFeedback-templateActions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;min-width:0}
+.archFeedback-msg{display:block;flex:1 1 100%;min-height:1.25em;font-size:.79rem;line-height:1.65;color:var(--af-mut);overflow-wrap:anywhere}
+.archFeedback-tips{margin:11px 0 0;padding:0 0 0 1.15em;display:grid;gap:4px;font-size:.84rem;line-height:1.78;color:var(--af-mut);min-width:0}
+.archFeedback-tips li{min-width:0;overflow-wrap:anywhere}
+.archFeedback-tips b{color:var(--af-ink);font-weight:700}
+.archFeedback-steps{margin:0;padding:13px 15px 13px 31px;display:grid;gap:6px;background:var(--af-panel);border:1px solid var(--af-line);border-radius:15px;font-size:.88rem;line-height:1.82;color:var(--af-mut);min-width:0}
+.archFeedback-steps li{min-width:0;overflow-wrap:anywhere}
+.archFeedback-steps b{color:var(--af-ink);font-weight:700}
+.archFeedback-details{margin-top:11px;padding:0 13px;background:var(--af-panel);border:1px solid var(--af-line);border-radius:15px;min-width:0}
+.archFeedback-details>summary{display:flex;align-items:center;gap:7px;padding:11px 0;cursor:pointer;list-style:none;font-size:.89rem;font-weight:650;line-height:1.6;color:var(--af-ink);min-width:0}
+.archFeedback-details>summary::-webkit-details-marker{display:none}
+.archFeedback-details>summary::before{content:"▸";flex:none;font-size:.76rem;line-height:1;color:var(--af-link);transition:transform .15s}
+.archFeedback-details[open]>summary::before{transform:rotate(90deg)}
+.archFeedback-details[open]>summary{border-bottom:1px solid var(--af-line)}
+.archFeedback-details>summary:focus-visible{outline:2px solid var(--af-link);outline-offset:-2px}
+.archFeedback-detailsBody{padding:10px 0 12px;min-width:0}
+.archFeedback-detailsBody>p{font-size:.85rem;line-height:1.78;color:var(--af-mut);min-width:0}
+
+/* 贡献 */
+.archFeedback-contrib{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:12px;align-items:start;min-width:0}
+.archFeedback-contribMain{min-width:0;padding:14px 16px;background:var(--af-panel);border:1px solid var(--af-line);border-radius:16px}
+.archFeedback-contribMain>h3,.archFeedback-contribAside>h3{font-size:1rem;line-height:1.5;font-weight:700;margin:0 0 6px}
+.archFeedback-contribMain>p{font-size:.86rem;line-height:1.8;color:var(--af-mut);min-width:0}
+.archFeedback-rules{margin:8px 0 0;padding:0 0 0 1.15em;display:grid;gap:5px;font-size:.85rem;line-height:1.8;color:var(--af-mut);min-width:0}
+.archFeedback-rules li{min-width:0;overflow-wrap:anywhere}
+.archFeedback-rules b{color:var(--af-ink);font-weight:700}
+.archFeedback-contribGo{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0!important;min-width:0}
+.archFeedback-contribAside{min-width:0;padding:14px 14px 13px;background:var(--af-soft);border:1px solid var(--af-line);border-radius:16px}
+.archFeedback-links{display:grid;gap:6px;margin:8px 0 9px;min-width:0}
+.archFeedback-root .archFeedback-links a{display:flex;align-items:center;gap:6px;min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--af-line);background:var(--af-panel);color:var(--af-ink);font-size:.84rem;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+.archFeedback-root .archFeedback-links a:hover{border-color:var(--af-link);color:var(--af-link);filter:none}
+.archFeedback-contribAside .archFeedback-small{margin-top:2px}
+
+/* Issue 模板建议 */
+.archFeedback-tplGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;min-width:0;align-items:stretch}
+.archFeedback-tpl{min-width:0;padding:12px 13px;background:var(--af-panel);border:1px solid var(--af-line);border-radius:14px;display:flex;flex-direction:column;gap:3px}
+.archFeedback-tpl b{font-size:.9rem;font-weight:700;color:var(--af-ink)}
+.archFeedback-tpl small{font-size:.74rem;line-height:1.6;color:var(--af-mut);overflow-wrap:anywhere}
+.archFeedback-tpl p{font-size:.83rem;line-height:1.78;color:var(--af-mut);margin-top:3px}
+
+/* 治理与页脚 */
+.archFeedback-governance .archFeedback-rules{margin-top:0}
+.archFeedback-foot{margin-top:11px;padding:11px 13px;border-radius:12px;border:1px solid var(--af-line);border-left:3px solid var(--af-link);background:var(--af-soft);font-size:.86rem;line-height:1.8;color:var(--af-mut);min-width:0}
+.archFeedback-foot b{color:var(--af-ink);font-weight:700}
+
+/* 响应式 */
+@media(max-width:880px){
+ .archFeedback-root{margin:26px auto 54px}
+ .archFeedback-contrib{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ .archFeedback-hero{padding:17px 15px;border-radius:18px}
+ .archFeedback-hero h1{font-size:clamp(1.58rem,7.2vw,2rem);letter-spacing:-.03em}
+ .archFeedback-lead{font-size:.96rem;line-height:1.82}
+ .archFeedback-actions{gap:7px}
+ .archFeedback-btn{min-height:40px;padding:7px 12px;font-size:.87rem}
+ .archFeedback-chips span{font-size:.72rem;padding:1px 8px}
+ .archFeedback-sec{margin-bottom:27px}
+ .archFeedback-template,.archFeedback-steps,.archFeedback-contribMain,.archFeedback-contribAside,.archFeedback-details{padding-left:11px;padding-right:11px}
+ .archFeedback-steps{padding-left:29px;padding-right:12px}
+ .archFeedback-details{padding-left:11px;padding-right:11px}
+ html body #app .archFeedback-root .archFeedback-text{font-size:.79rem;line-height:1.75;padding:9px 10px}
+ .archFeedback-tips,.archFeedback-rules,.archFeedback-steps{font-size:.83rem}
+ .archFeedback-msg{flex-basis:100%}
+}
+@media(max-width:380px){
+ .archFeedback-btn{flex:1 1 auto}
+ .archFeedback-chips span{white-space:normal}
+ .archFeedback-kind,.archFeedback-template{padding:11px 12px}
+}

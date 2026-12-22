@@ -63,11 +63,17 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <link rel="stylesheet" href="f103.css">
 <link rel="stylesheet" href="illustrations.css">
 <link rel="stylesheet" href="making.css">
+<link rel="stylesheet" href="architecture.css">
+<link rel="stylesheet" href="plan.css">
+<link rel="stylesheet" href="capstones.css">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="feedback.css">
 </head><body>
 <header id="edHead"></header>
 <dialog id="edDialog" aria-labelledby="edDialogTitle"></dialog>
 <main class="wrap" id="app"></main>
-<footer><div class="wrap flex split"><small id="storage">电子学社　·　进度保存在当前浏览器</small><button class="link" id="export">导出学习记录 .md</button></div></footer>
+<footer><div class="wrap flex split"><small id="storage">电子学社　·　进度保存在当前浏览器</small><span class="archFootLinks"><a href="#feedback">反馈与纠错</a><button class="link" id="export">导出学习记录 .md</button></span></div></footer>
 
 <template id="machine"><svg viewBox="0 0 540 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="机械臂伸向桌上的橙色积木，标注关节轴心与末端坐标">
 <defs>
@@ -155,6 +161,12 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <script src="study-cn.js"></script>
 <script src="making.js"></script>
 <script src="electronics.js"></script>
+<script src="architecture.js"></script>
+<script src="plan.js"></script>
+<script src="capstones.js"></script>
+<script src="portfolio.js"></script>
+<script src="practice.js"></script>
+<script src="feedback.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
 const drawings={
@@ -292,6 +304,7 @@ lines.push('## 嘉立创电子实操',...kitRows.map(r=>{let p=kitProgress()[r[0
 lines.push('## 基础实训',...fieldTasks.map(t=>{let e=learning.evidence[t[1]];return '- '+t[0]+' · '+(e?.passed?'已通过':e?.first?'待复算':'待练习')+' · 尝试 '+(e?.attempts||0)+' 次'+(e?.last!=null?' · 最近作答 '+e.last+' '+t[5]:'')}));
 lines.push('## '+tracks[route].title+' · 项目验收',stages.map((s,i)=>'- ['+(active.done[i]?'x':' ')+'] '+s[1]+' '+(active.done[i]||'')).join('\n'),'## 个人笔记');
 state.notes.forEach(n=>lines.push('### '+n.title+' · '+n.date,n.body));lines.push('## '+base,...article);
+if(typeof archPortfolioExport==='function'){let extra=archPortfolioExport();if(extra&&extra.length)lines.push(...extra)}
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/markdown;charset=utf-8'}));a.download='joint-lab-'+Date.now()+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 const sections=['编程与数理基础','硬件与实时系统','上位机与中间件','机器人算法','具身学习与系统工程'];
 const cats=[0,0,1,1,1,1,2,2,3,3,3,4,4,4];
@@ -2540,7 +2553,7 @@ app.innerHTML=`<section class="train"><div class="lessonhead"><span class="eyebr
 function advance(){round.idx++;persistRound();if(round.idx<round.ids.length)return showRound();
 let count=round.results.filter(Boolean).length;
 app.innerHTML=`<section class="train"><div class="eyebrow">本次结果</div><h1>答对 ${count} / ${round.ids.length} 题</h1>${suggestions(round.ids.map(getLesson))}<div class="actions"><a class="btn primary" href="#tests">测验目录</a>${misses().length?'<button class="btn" onclick="location.hash=\'test/retry\';if(round.mode===\'retry\')test(\'retry\',true)">重练错题</button>':''}<button class="btn" onclick="download()">导出学习记录</button></div>${round.ids.map((id,k)=>'<a class="review" href="#unit/'+id+'">'+getLesson(id).row[0]+'<span class="tag '+(round.results[k]?'teal':'warn')+'">'+(round.results[k]?'答对':'待复习')+'</span></a>').join('')}</section>`;scrollTo(0,0)}
-function labs(){app.innerHTML=`<section class="train"><div class="eyebrow">交互实验</div><h1>改变一个参数，观察结果</h1>${zWelcome()}${swBanner()}${smBanner()}${kitBanner()}<div class="quizgrid"><a href="#trace"><strong>单线程逐帧实验</strong>定位排队、延迟和超龄拒绝</a><a href="#practice"><strong>基础实训</strong>排队、时效、标定与选板</a><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
+function labs(){app.innerHTML=`<section class="train">${archPracticeExtra()}${zWelcome()}${swBanner()}${smBanner()}${kitBanner()}<div class="quizgrid"><a href="#trace"><strong>单线程逐帧实验</strong>定位排队、延迟和超龄拒绝</a><a href="#practice"><strong>基础实训</strong>排队、时效、标定与选板</a><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
 const levels=['入门必修','项目选修','科研进阶'];
 const levelOf=t=>t.row[9]??(['9-5','12-3','12-4'].includes(t.id)?2:t.j>=2?1:0);
 const jump=(id,label)=>'<a href="#unit/'+id+'">'+(label||getLesson(id).row[0])+'</a>';
@@ -2745,7 +2758,7 @@ function fieldLink(id){
  if(i<0)i=['13-3','14-5','10-5','13-5'].indexOf(id);
  return i<0?'':`<a href="#practice/${i}">实训 · ${fieldTasks[i][0]}</a>`}
 
-function render(){let [name,param]=location.hash.slice(1).split('/');let f={make,pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
+function render(){let [name,param]=location.hash.slice(1).split('/');let f={make,pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson,plan:archPlanPage,capstones:archCapstonePage,portfolio:archPortfolioPage,feedback:archFeedbackPage};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
 
 edMount();$('#export').onclick=download;window.onhashchange=render;render()
 </script></body></html>

@@ -1,0 +1,68 @@
+name: 内容纠错 / 报错
+description: 课程、实验、链接、代码示例或页面显示有误；请附上可复现信息。
+title: "[纠错] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请不要粘贴密码、令牌或本机隐私数据；提交前可以先用站内「导出学习记录」保存自己的进度。
+  - type: input
+    id: route
+    attributes:
+      label: 页面路由或课名
+      description: 例如 `#stm32/packet`、`#make/fit`、`#labs`，或课程标题。
+      placeholder: "#stm32/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 课程内容 / 题目 / 解析有误
+        - 交互实验 / 读数 / 图形不对
+        - 代码示例 / 下载文件有问题
+        - 页面显示 / 导航 / 搜索 / 链接失效
+        - 移动端 / 深色模式 / 可访问性问题
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望看到什么
+      description: 写出正确结果或参考依据（数据手册页码、公式、截图说明等）。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际看到什么
+      description: 写清步骤、输入、读数或错误信息；如果方便，附上截图（不要包含个人信息）。
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 浏览器/版本、手机或桌面、是否使用深色模式；涉及板卡或工具时写型号与版本。
+      placeholder: "Chrome 143 / Windows 11 / 桌面浅色；STM32F103C8T6"
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: 这条反馈属于哪类证据
+      options:
+        - 文档或链接问题
+        - 网页模拟 / 回放结果
+        - 本机命令 / 测试输出
+        - 外站仿真器结果
+        - 真实硬件实测 / 测量
+        - 尚不确定
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已检查内容，不包含密码、令牌、个人笔记或其他隐私数据。
+          required: true

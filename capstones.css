@@ -1,0 +1,375 @@
+/* #capstones 全栈作品中心 — 全部选择器以 .archCap- 开头，沿用站点 CSS 变量与深色模式。 */
+.archCap-page{
+ --archCap-ok:#0b8a6a;
+ --archCap-okSoft:color-mix(in srgb,var(--archCap-ok) 10%,var(--surface));
+ --archCap-okLine:color-mix(in srgb,var(--archCap-ok) 34%,var(--surface));
+ --archCap-tone:#1d6fd8;
+ --archCap-shadow:0 8px 28px #16305a0c;
+ width:min(100%,1080px);margin:28px auto 72px;color:var(--type);overflow-wrap:anywhere;
+}
+:root[data-dark=yes] .archCap-page{
+ --archCap-ok:#63e2bd;
+ --archCap-okSoft:color-mix(in srgb,var(--archCap-ok) 13%,var(--surface));
+ --archCap-okLine:color-mix(in srgb,var(--archCap-ok) 34%,var(--surface));
+ --archCap-tone:#7cc4ff;
+ --archCap-shadow:0 10px 30px #00000038;
+}
+.archCap-tone--hardware{--archCap-tone:#d97706}
+.archCap-tone--rover{--archCap-tone:#1d6fd8}
+.archCap-tone--arm{--archCap-tone:#7a5bd6}
+:root[data-dark=yes] .archCap-tone--hardware{--archCap-tone:#ffc266}
+:root[data-dark=yes] .archCap-tone--rover{--archCap-tone:#7cc4ff}
+:root[data-dark=yes] .archCap-tone--arm{--archCap-tone:#b9a4ff}
+
+.archCap-page a{color:inherit;text-decoration:none}
+.archCap-page a:hover{filter:none}
+.archCap-page button{font:inherit;color:inherit;cursor:pointer}
+.archCap-page a:focus-visible,.archCap-page button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.archCap-ico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.16em}
+.archCap-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.archCap-kicker{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 .73rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--link)}
+.archCap-kicker:before{content:"";width:20px;height:2px;border-radius:2px;background:currentColor;flex:none}
+
+/* Buttons */
+.archCap-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border:1px solid var(--rim);border-radius:11px;background:var(--surface);color:var(--type);font-size:.89rem;font-weight:620;line-height:1.4;text-align:center;cursor:pointer;transition:border-color .18s,background .18s,color .18s,transform .18s}
+.archCap-btn:hover{filter:none;border-color:var(--link);color:var(--link);transform:translateY(-1px)}
+.archCap-btn .archCap-ico{width:14px;height:14px;flex:none}
+.archCap-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.archCap-btn--primary:hover{background:color-mix(in srgb,var(--accent) 86%,#000);border-color:color-mix(in srgb,var(--accent) 86%,#000);color:#fff}
+.archCap-btn--wide{width:100%}
+
+/* Hero */
+.archCap-hero{position:relative;isolation:isolate;padding:clamp(24px,3.6vw,40px);border:1px solid var(--rim);border-radius:26px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--link) 6%,var(--surface)));box-shadow:var(--archCap-shadow);overflow:hidden}
+.archCap-hero:before{content:"";position:absolute;z-index:-1;right:-80px;top:-100px;width:380px;height:380px;border-radius:50%;background-image:radial-gradient(color-mix(in srgb,var(--link) 30%,transparent) 1.1px,transparent 1.25px);background-size:17px 17px;opacity:.55;mask-image:radial-gradient(closest-side,#000 20%,transparent);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);pointer-events:none}
+.archCap-heroTop{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin-bottom:16px}
+.archCap-heroTop .archCap-kicker{margin:0}
+.archCap-back{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;font-weight:600;line-height:1.6;color:var(--quiet);transition:color .15s}
+.archCap-back:hover{color:var(--link)}
+.archCap-back .archCap-ico{width:14px;height:14px}
+.archCap-quick{display:flex;flex-wrap:wrap;gap:5px 7px}
+.archCap-quick a{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--rim);border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);font-size:.76rem;font-weight:600;line-height:1.65;color:var(--quiet);transition:color .15s,border-color .15s,background .15s}
+.archCap-quick a:hover{color:var(--link);border-color:var(--link);background:var(--surface)}
+.archCap-quick .archCap-ico{width:12px;height:12px}
+.archCap-heroGrid{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,.62fr);gap:clamp(22px,4vw,46px);align-items:center}
+.archCap-detailHero .archCap-heroGrid{grid-template-columns:minmax(0,1.5fr) minmax(248px,.68fr);align-items:start}
+.archCap-heroMain{min-width:0}
+.archCap-hero h1{font-size:clamp(2.05rem,4.2vw,3.05rem);font-weight:820;line-height:1.24;letter-spacing:-.04em;color:var(--type);margin:0 0 13px}
+.archCap-detailHero h1{font-size:clamp(1.9rem,3.5vw,2.7rem)}
+.archCap-h1en{display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;padding:4px 11px;border:1px solid color-mix(in srgb,var(--link) 20%,var(--surface));border-radius:999px;background:var(--soft);color:var(--link);font-size:.4em;font-weight:750;letter-spacing:.03em;line-height:1.35}
+.archCap-heroLead{max-width:32em;margin:0 0 7px;font-size:clamp(1rem,1.35vw,1.1rem);font-weight:600;line-height:1.75;color:var(--type)}
+.archCap-heroSub{max-width:35em;margin:0;font-size:.9rem;line-height:1.85;color:var(--quiet)}
+.archCap-heroShort{max-width:34em;margin:0 0 13px;font-size:1.05rem;line-height:1.75;color:var(--quiet)}
+.archCap-heroActions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:20px}
+.archCap-heroAside{min-width:0;padding:10px 19px 15px;border:1px solid var(--rim);border-radius:19px;background:var(--surface);box-shadow:0 10px 30px #16305a0a}
+.archCap-heroStat{display:flex;align-items:baseline;gap:9px;padding:10px 0}
+.archCap-heroStat+.archCap-heroStat{border-top:1px solid var(--rim)}
+.archCap-heroStat b{min-width:1.5em;font-size:1.6rem;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:var(--type);font-variant-numeric:tabular-nums}
+.archCap-heroStat span{font-size:.85rem;color:var(--quiet)}
+.archCap-heroAsideNote{margin:7px 0 0;padding-top:10px;border-top:1px solid var(--rim);font-size:.78rem;line-height:1.7;color:var(--quiet)}
+
+/* Tags / facts / hours */
+.archCap-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.archCap-tag{display:inline-flex;align-items:center;min-height:24px;padding:1px 9px;border-radius:7px;background:var(--soft);color:var(--quiet);font-size:.75rem;font-weight:550;line-height:1.6}
+.archCap-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.archCap-fact{min-width:0;padding:11px 13px;border:1px solid var(--rim);border-radius:13px;background:color-mix(in srgb,var(--soft) 55%,var(--surface))}
+.archCap-factLabel{display:flex;align-items:center;gap:5px;margin-bottom:4px;font-size:.73rem;font-weight:650;letter-spacing:.03em;color:var(--quiet)}
+.archCap-factLabel .archCap-ico{width:13px;height:13px;color:var(--link)}
+.archCap-fact p{margin:0;font-size:.9rem;line-height:1.75;color:var(--type)}
+.archCap-hours{display:flex;align-items:flex-start;gap:7px;margin:14px 0 0;font-size:.84rem;line-height:1.7;color:var(--quiet)}
+.archCap-hours .archCap-ico{width:15px;height:15px;margin-top:3px;color:var(--link)}
+
+/* Summary */
+.archCap-summary{min-width:0;padding:19px 19px 17px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:var(--archCap-shadow)}
+.archCap-summaryHead{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:7px;font-size:.78rem;line-height:1.6;color:var(--quiet)}
+.archCap-summaryHead span:first-child{font-weight:650;letter-spacing:.05em}
+.archCap-summaryHead span:last-child{font-variant-numeric:tabular-nums}
+.archCap-summaryPct{display:flex;align-items:baseline;gap:3px;line-height:1;color:var(--type)}
+.archCap-summaryPct b{font-size:2.55rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.archCap-summaryPct span{font-size:1rem;font-weight:700;color:var(--quiet)}
+.archCap-summaryMeta{margin:8px 0 0;font-size:.81rem;line-height:1.65;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archCap-summary .archCap-bar{margin:10px 0 15px}
+.archCap-summary .archCap-btn{margin-bottom:10px}
+.archCap-summaryRoute{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:var(--soft);color:var(--type);font-size:.81rem;line-height:1.5;transition:background .15s}
+.archCap-summaryRoute:hover{background:color-mix(in srgb,var(--link) 12%,var(--surface))}
+.archCap-summaryRoute>span{flex:none;font-size:.72rem;font-weight:600;color:var(--quiet)}
+.archCap-summaryRoute b{flex:1;min-width:0;font-weight:650}
+.archCap-summaryRoute .archCap-ico{width:13px;height:13px;color:var(--link)}
+
+/* Section head */
+.archCap-section{margin-top:clamp(30px,4.5vw,46px)}
+.archCap-sectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;margin:0 0 17px}
+.archCap-sectionHead h2{font-size:clamp(1.35rem,2.3vw,1.72rem);font-weight:780;line-height:1.4;letter-spacing:-.025em;color:var(--type);margin:0}
+.archCap-sectionHead .archCap-kicker{margin-bottom:7px}
+.archCap-sectionNote{max-width:31em;margin:0;font-size:.85rem;line-height:1.75;color:var(--quiet)}
+
+/* Capstone gallery cards */
+.archCap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.archCap-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 20px 19px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:0 6px 22px #16305a0a;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.archCap-card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--archCap-tone),color-mix(in srgb,var(--archCap-tone) 32%,transparent) 55%,transparent);opacity:.92}
+.archCap-card:hover{border-color:color-mix(in srgb,var(--archCap-tone) 42%,var(--rim));box-shadow:0 14px 34px #16305a14;transform:translateY(-2px)}
+.archCap-card.is-done:before{background:linear-gradient(90deg,var(--archCap-ok),color-mix(in srgb,var(--archCap-ok) 32%,transparent) 55%,transparent)}
+.archCap-cardTop{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.archCap-cardIndex{flex:none;font:600 .72rem/1 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:var(--quiet)}
+.archCap-cardKind{min-width:0;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--archCap-tone) 10%,var(--surface));color:color-mix(in srgb,var(--archCap-tone) 76%,var(--type));font-size:.69rem;font-weight:650;line-height:1.7;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.archCap-cardIcon{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:auto;border-radius:13px;border:1px solid color-mix(in srgb,var(--archCap-tone) 22%,var(--surface));background:color-mix(in srgb,var(--archCap-tone) 13%,var(--surface));color:var(--archCap-tone)}
+.archCap-cardIcon .archCap-ico{width:24px;height:24px}
+.archCap-cardTitle{margin:0 0 4px;font-size:1.22rem;font-weight:750;line-height:1.45;letter-spacing:-.012em;color:var(--type)}
+.archCap-cardTitle a{color:var(--type);transition:color .15s}
+.archCap-cardTitle a:hover{color:var(--link)}
+.archCap-cardShort{margin:0 0 12px;font-size:.9rem;line-height:1.7;color:var(--quiet)}
+.archCap-cardFacts{display:grid;gap:7px;margin:0 0 12px}
+.archCap-cardFacts>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:7px;align-items:start}
+.archCap-cardFacts dt{font-size:.71rem;font-weight:650;letter-spacing:.04em;line-height:1.95;color:var(--quiet)}
+.archCap-cardFacts dd{margin:0;font-size:.86rem;line-height:1.72;color:color-mix(in srgb,var(--type) 82%,var(--quiet))}
+.archCap-card .archCap-tags{margin-bottom:11px}
+.archCap-cardProgress{margin-top:auto;padding-top:4px}
+.archCap-cardProgressHead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:.78rem;line-height:1.55;color:var(--quiet)}
+.archCap-cardProgressHead span:last-child{font-weight:600;color:var(--type);font-variant-numeric:tabular-nums}
+.archCap-cardMeta{display:flex;flex-wrap:wrap;gap:4px 11px;margin-top:8px;font-size:.75rem;line-height:1.6;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archCap-cardMeta span{display:inline-flex;align-items:center;gap:4px}
+.archCap-cardHours .archCap-ico{width:12px;height:12px}
+.archCap-cardActions{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:13px}
+.archCap-cardRoute{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:.79rem;font-weight:600;line-height:1.6;color:var(--link)}
+.archCap-cardRoute:hover{text-decoration:underline;text-underline-offset:4px}
+.archCap-cardRoute .archCap-ico{width:11px;height:11px}
+
+/* Bars */
+.archCap-bar{position:relative;height:6px;border-radius:999px;background:color-mix(in srgb,var(--rim) 70%,var(--surface));overflow:hidden}
+.archCap-bar i{display:block;height:100%;border-radius:inherit;background:var(--link);transition:width .4s ease}
+.archCap-stage.is-done .archCap-bar i,.archCap-card.is-done .archCap-bar i,.archCap-summary.is-done .archCap-bar i{background:var(--archCap-ok)}
+
+/* Stages */
+.archCap-stagesHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:clamp(30px,4vw,44px) 0 13px}
+.archCap-stagesHead h2{font-size:clamp(1.33rem,2.2vw,1.7rem);font-weight:780;line-height:1.4;letter-spacing:-.025em;color:var(--type);margin:0}
+.archCap-stagesHead .archCap-kicker{margin-bottom:7px}
+.archCap-filter{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--soft);border:1px solid var(--rim);flex:none}
+.archCap-filter button{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:.81rem;font-weight:600;line-height:1.5;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.archCap-filter button:hover{color:var(--link)}
+.archCap-filter button[aria-pressed="true"],.archCap-filter button.is-on{background:var(--surface);color:var(--link);box-shadow:0 1px 4px #10203e14}
+.archCap-stages{border:1px solid var(--rim);border-radius:22px;background:var(--surface);box-shadow:var(--archCap-shadow);padding:2px 26px 2px 24px}
+.archCap-stage{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;min-width:0;padding:24px 0}
+.archCap-stage+.archCap-stage{border-top:1px solid var(--rim)}
+.archCap-stage[hidden]{display:none}
+.archCap-stageRail{position:relative;display:flex;justify-content:center}
+.archCap-stageNum{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--rim);background:var(--surface);color:var(--quiet);font:600 .73rem/1 ui-monospace,Consolas,monospace;letter-spacing:.03em}
+.archCap-stageNum .archCap-ico{width:17px;height:17px;stroke-width:2.3}
+.archCap-stage:not(:last-child) .archCap-stageRail:after{content:"";position:absolute;z-index:0;left:50%;top:42px;bottom:-52px;width:2px;margin-left:-1px;border-radius:2px;background:color-mix(in srgb,var(--rim) 82%,var(--surface))}
+.archCap-stage.is-done .archCap-stageRail:after{background:var(--archCap-okLine)}
+.archCap-stage.is-done .archCap-stageNum{background:var(--archCap-ok);border-color:var(--archCap-ok);color:var(--surface)}
+.archCap-stage.is-current .archCap-stageNum{border-color:var(--link);background:var(--soft);color:var(--link);box-shadow:0 0 0 4px color-mix(in srgb,var(--link) 11%,transparent)}
+.archCap-stage.is-current.is-done .archCap-stageNum{background:var(--archCap-ok);border-color:var(--archCap-ok);color:var(--surface);box-shadow:none}
+.archCap-stageBody{min-width:0}
+.archCap-stageHead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
+.archCap-stageHeading{min-width:0}
+.archCap-stageKicker{margin:0 0 3px;font:600 .69rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet)}
+.archCap-stage h3{margin:0;font-size:1.2rem;font-weight:750;line-height:1.45;letter-spacing:-.012em;color:var(--type)}
+.archCap-stageStatus{display:inline-flex;align-items:center;gap:5px;flex:none;margin-top:2px;padding:2px 9px;border:1px solid transparent;border-radius:999px;background:var(--soft);color:var(--quiet);font-size:.72rem;font-weight:650;line-height:1.7;white-space:nowrap}
+.archCap-stageStatus:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
+.archCap-stageStatus--done{border-color:var(--archCap-okLine);background:var(--archCap-okSoft);color:color-mix(in srgb,var(--archCap-ok) 82%,var(--type))}
+.archCap-stageStatus--doing,.archCap-stageStatus--current{border-color:color-mix(in srgb,var(--link) 26%,var(--surface));background:color-mix(in srgb,var(--link) 9%,var(--surface));color:var(--link)}
+.archCap-stageProgress{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.archCap-stageProgress .archCap-bar{flex:1;min-width:56px}
+.archCap-stageCount{flex:none;font-size:.78rem;font-weight:600;line-height:1.5;color:var(--quiet);white-space:nowrap;font-variant-numeric:tabular-nums}
+.archCap-stageBrief{margin:0 0 14px;font-size:.92rem;line-height:1.82;color:var(--quiet)}
+.archCap-stageBlock{margin-top:2px}
+.archCap-blockLabel{display:block;margin-bottom:6px;font-size:.7rem;font-weight:650;letter-spacing:.07em;color:var(--quiet)}
+
+/* Items */
+.archCap-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.archCap-items li{min-width:0;display:flex}
+.archCap-item{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:48px;padding:8px 10px;border:1px solid var(--rim);border-radius:12px;background:var(--paper);color:var(--type);transition:border-color .16s,background .16s,transform .16s}
+.archCap-item:hover{border-color:var(--link);background:var(--surface);transform:translateY(-1px)}
+.archCap-check{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--quiet) 42%,var(--rim));background:transparent;color:transparent}
+.archCap-check .archCap-ico{width:11px;height:11px;stroke-width:2.7}
+.archCap-item.is-done{border-color:var(--archCap-okLine);background:var(--archCap-okSoft)}
+.archCap-item.is-done:hover{border-color:var(--archCap-ok);background:var(--archCap-okSoft)}
+.archCap-item.is-done .archCap-check{border-color:var(--archCap-ok);background:var(--archCap-ok);color:var(--surface)}
+.archCap-itemMain{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}
+.archCap-itemLabel{font-size:.88rem;font-weight:600;line-height:1.48;color:var(--type);overflow-wrap:anywhere}
+.archCap-item.is-done .archCap-itemLabel{font-weight:550;color:color-mix(in srgb,var(--type) 80%,var(--archCap-ok))}
+.archCap-itemTag{font-size:.71rem;line-height:1.5;color:var(--quiet);letter-spacing:.02em}
+.archCap-itemArrow{display:grid;place-items:center;flex:none;color:var(--quiet);opacity:.55;transition:transform .16s,color .16s,opacity .16s}
+.archCap-itemArrow .archCap-ico{width:13px;height:13px}
+.archCap-item:hover .archCap-itemArrow{color:var(--link);opacity:1;transform:translateX(2px)}
+
+/* Extras */
+.archCap-extras{display:flex;align-items:flex-start;flex-wrap:wrap;gap:5px 8px;margin-top:12px}
+.archCap-extrasLabel{flex:none;font-size:.71rem;font-weight:650;letter-spacing:.06em;line-height:2.25;color:var(--quiet)}
+.archCap-extraLinks{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.archCap-extra{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 9px;border-radius:9px;background:var(--soft);color:var(--type);font-size:.8rem;font-weight:550;line-height:1.5;transition:background .15s,color .15s}
+.archCap-extraTag{font-size:.67rem;font-weight:650;letter-spacing:.03em;color:var(--quiet)}
+.archCap-extra .archCap-ico{width:11px;height:11px;color:var(--quiet);flex:none}
+.archCap-extra:hover{background:color-mix(in srgb,var(--link) 11%,var(--surface));color:var(--link)}
+.archCap-extra:hover .archCap-ico,.archCap-extra:hover .archCap-extraTag{color:var(--link)}
+
+/* Scene acceptance CTA (track capstones) */
+.archCap-mapCta{display:flex;align-items:center;justify-content:space-between;gap:11px 16px;flex-wrap:wrap;margin-top:13px;padding:11px 13px;border:1px solid color-mix(in srgb,var(--link) 24%,var(--rim));border-radius:13px;background:color-mix(in srgb,var(--link) 7%,var(--surface))}
+.archCap-mapCtaMain{flex:1 1 210px;min-width:0}
+.archCap-mapCtaKicker{display:flex;align-items:center;gap:5px;margin-bottom:2px;font-size:.69rem;font-weight:650;letter-spacing:.08em;color:var(--link)}
+.archCap-mapCtaKicker .archCap-ico{width:13px;height:13px}
+.archCap-mapCtaMain p{margin:0;font-size:.86rem;line-height:1.65;color:var(--type)}
+.archCap-mapCta .archCap-btn{flex:none}
+
+/* Deliverable */
+.archCap-deliverable{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:11px 13px;border:1px dashed color-mix(in srgb,var(--link) 26%,var(--rim));border-radius:12px;background:color-mix(in srgb,var(--soft) 62%,var(--surface))}
+.archCap-deliverableIcon{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--rim);background:var(--surface);color:var(--link)}
+.archCap-deliverableIcon .archCap-ico{width:14px;height:14px}
+.archCap-deliverableLabel{display:block;margin-bottom:1px;font-size:.69rem;font-weight:650;letter-spacing:.08em;color:var(--link)}
+.archCap-deliverable p{margin:0;font-size:.88rem;font-weight:550;line-height:1.7;color:var(--type)}
+
+/* Empty state under filter */
+.archCap-empty{margin:0 0 8px;padding:18px 4px;font-size:.89rem;line-height:1.7;color:var(--quiet);text-align:center}
+.archCap-empty[hidden]{display:none}
+
+/* Deliverables + boundary end grid */
+.archCap-endGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:clamp(24px,4vw,36px)}
+.archCap-deliverables,.archCap-boundary{min-width:0;padding:clamp(19px,3vw,26px);border:1px solid var(--rim);border-radius:22px;background:var(--surface);box-shadow:var(--archCap-shadow)}
+.archCap-deliverables h2,.archCap-boundary h2{margin:0 0 7px;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:780;line-height:1.4;letter-spacing:-.022em;color:var(--type)}
+.archCap-deliverables .archCap-kicker,.archCap-boundary .archCap-kicker{margin-bottom:6px}
+.archCap-deliverablesNote{margin:0 0 13px;font-size:.84rem;line-height:1.75;color:var(--quiet)}
+.archCap-delivList{list-style:none;margin:0;padding:0}
+.archCap-delivList li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--rim);font-size:.9rem;line-height:1.7;color:var(--type)}
+.archCap-delivNum{display:grid;place-items:center;flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;background:var(--soft);color:var(--link);font:600 .64rem/1 ui-monospace,Consolas,monospace}
+.archCap-boundaryHead{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.archCap-boundaryIcon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;border:1px solid color-mix(in srgb,var(--link) 18%,var(--surface));background:var(--soft);color:var(--link)}
+.archCap-boundaryIcon .archCap-ico{width:19px;height:19px}
+.archCap-boundaryHead .archCap-kicker{margin-bottom:4px}
+.archCap-boundaryHead h2{margin:0}
+.archCap-rules{display:grid;gap:8px}
+.archCap-rule{padding:10px 12px;border:1px solid var(--rim);border-radius:11px;background:color-mix(in srgb,var(--soft) 62%,var(--surface))}
+.archCap-rule b{display:block;margin-bottom:1px;font-size:.79rem;font-weight:700;letter-spacing:.02em;color:var(--type)}
+.archCap-rule p{margin:0;font-size:.82rem;line-height:1.7;color:var(--quiet)}
+.archCap-boundary--list{margin-top:clamp(26px,4vw,38px)}
+.archCap-boundary--list .archCap-rules{grid-template-columns:repeat(3,minmax(0,1fr))}
+.archCap-boundaryList{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.archCap-boundaryList li{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px dashed color-mix(in srgb,var(--archCap-tone) 38%,var(--rim));border-radius:11px;background:color-mix(in srgb,var(--archCap-tone) 6%,var(--surface));font-size:.84rem;line-height:1.72;color:var(--type)}
+.archCap-boundaryList .archCap-ico{width:15px;height:15px;margin-top:3px;color:color-mix(in srgb,var(--archCap-tone) 74%,var(--type))}
+.archCap-legend{margin-top:12px;padding-top:10px;border-top:1px solid var(--rim)}
+.archCap-legend summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.8rem;font-weight:650;line-height:1.7;color:var(--link);list-style:none}
+.archCap-legend summary::-webkit-details-marker{display:none}
+.archCap-legend summary:before{content:"▸";display:inline-block;flex:none;color:var(--link);font-size:.9em;transition:transform .15s}
+.archCap-legend[open] summary:before{transform:rotate(90deg)}
+.archCap-legendList{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:8px}
+.archCap-legendList li{display:flex;align-items:flex-start;gap:9px;font-size:.8rem;line-height:1.65}
+.archCap-evId{display:inline-grid;place-items:center;flex:none;min-width:29px;height:22px;margin-top:1px;padding:0 5px;border-radius:6px;background:var(--soft);color:var(--link);font:600 .66rem/1 ui-monospace,Consolas,monospace}
+.archCap-legendList b{display:block;font-size:.82rem;font-weight:650;color:var(--type)}
+.archCap-legendList li>div>span{display:block;font-size:.78rem;color:var(--quiet)}
+.archCap-legendList p{margin:1px 0 0;font-size:.77rem;line-height:1.65;color:var(--quiet)}
+
+/* Related route */
+.archCap-related{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:clamp(20px,3vw,28px);padding:18px 20px;border:1px solid var(--rim);border-radius:18px;background:color-mix(in srgb,var(--soft) 58%,var(--surface))}
+.archCap-relatedMain{flex:1 1 320px;min-width:0}
+.archCap-relatedMain .archCap-kicker{margin-bottom:5px}
+.archCap-related h2{margin:0 0 5px;font-size:1.1rem;font-weight:750;line-height:1.45;letter-spacing:-.01em;color:var(--type)}
+.archCap-relatedMain p{margin:0;font-size:.86rem;line-height:1.7;color:var(--quiet)}
+.archCap-relatedMain b{font-weight:650;color:var(--type)}
+.archCap-relatedNote{margin-top:2px!important;font-size:.79rem!important}
+.archCap-relatedActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Foot */
+.archCap-foot{margin-top:clamp(24px,4vw,38px);padding-top:18px;border-top:1px solid var(--rim)}
+.archCap-footNav{display:flex;flex-wrap:wrap;gap:7px 22px}
+.archCap-footNav a{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;line-height:1.7;color:var(--link);transition:color .15s}
+.archCap-footNav a:hover{text-decoration:underline;text-underline-offset:4px}
+.archCap-footNav .archCap-ico{width:14px;height:14px;color:var(--link)}
+
+/* Responsive */
+@media(max-width:1040px){
+ .archCap-grid{grid-template-columns:1fr;gap:13px}
+ .archCap-card{padding:21px 23px 20px}
+ .archCap-cardFacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px}
+ .archCap-cardActions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:9px 16px}
+ .archCap-cardActions .archCap-btn{width:auto}
+ .archCap-cardRoute{justify-content:flex-start}
+}
+@media(max-width:1000px){
+ .archCap-boundary--list .archCap-rules{grid-template-columns:1fr}
+}
+@media(max-width:880px){
+ .archCap-heroGrid,.archCap-detailHero .archCap-heroGrid{grid-template-columns:1fr;align-items:start;gap:19px}
+ .archCap-heroAside{width:100%}
+ .archCap-endGrid{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+ .archCap-sectionHead{align-items:flex-start}
+ .archCap-stagesHead{align-items:flex-start}
+}
+@media(max-width:700px){
+ .archCap-stages{padding:2px 16px;border-radius:18px}
+ .archCap-stage{grid-template-columns:32px minmax(0,1fr);gap:11px;padding:20px 0}
+ .archCap-stageNum{width:30px;height:30px;font-size:.67rem}
+ .archCap-stageNum .archCap-ico{width:15px;height:15px}
+ .archCap-stage:not(:last-child) .archCap-stageRail:after{top:35px;bottom:-48px}
+ .archCap-stage h3{font-size:1.08rem}
+ .archCap-items{grid-template-columns:1fr}
+ .archCap-facts{grid-template-columns:1fr}
+ .archCap-cardFacts{grid-template-columns:1fr;gap:7px}
+ .archCap-related{padding:16px 17px}
+}
+@media(max-width:640px){
+ .archCap-page{margin:16px auto 46px}
+ .archCap-hero{padding:19px 16px;border-radius:20px}
+ .archCap-heroTop{gap:9px 12px;margin-bottom:13px}
+ .archCap-hero h1{font-size:1.8rem;line-height:1.32;margin-bottom:10px}
+ .archCap-detailHero h1{font-size:1.72rem}
+ .archCap-h1en{padding:3px 9px;margin-left:4px}
+ .archCap-heroLead{font-size:.93rem;line-height:1.75}
+ .archCap-heroSub{font-size:.86rem;line-height:1.8}
+ .archCap-heroShort{font-size:.96rem;line-height:1.72}
+ .archCap-heroActions{gap:8px;margin-top:16px}
+ .archCap-btn{min-height:40px;padding:0 13px;font-size:.85rem}
+ .archCap-quick{gap:4px 5px}
+ .archCap-quick a{padding:3px 8px;font-size:.72rem}
+ .archCap-heroAside{padding:7px 15px 12px;border-radius:16px}
+ .archCap-heroStat{padding:8px 0}
+ .archCap-heroStat b{font-size:1.4rem}
+ .archCap-facts{gap:8px}
+ .archCap-fact{padding:10px 12px}
+ .archCap-summary{padding:16px 15px 14px;border-radius:17px}
+ .archCap-summaryPct b{font-size:2.25rem}
+ .archCap-sectionNote{max-width:none;font-size:.83rem}
+ .archCap-card{padding:19px 17px 18px;border-radius:18px}
+ .archCap-cardTitle{font-size:1.14rem}
+ .archCap-cardActions{flex-direction:column;align-items:stretch;gap:8px}
+ .archCap-cardActions .archCap-btn{width:100%}
+ .archCap-cardRoute{justify-content:center}
+ .archCap-stagesHead{gap:10px;margin-top:28px}
+ .archCap-stagesHead h2{font-size:1.28rem}
+ .archCap-stages{padding:0 12px 0 11px}
+ .archCap-stage{grid-template-columns:28px minmax(0,1fr);gap:9px;padding:18px 0}
+ .archCap-stageNum{width:27px;height:27px;font-size:.62rem}
+ .archCap-stageNum .archCap-ico{width:13px;height:13px}
+ .archCap-stage:not(:last-child) .archCap-stageRail:after{top:31px;bottom:-44px;width:2px}
+ .archCap-stageHead{gap:6px 8px}
+ .archCap-stage h3{font-size:1.04rem}
+ .archCap-stageStatus{font-size:.69rem;padding:1px 8px}
+ .archCap-stageBrief{font-size:.89rem;line-height:1.78;margin-bottom:12px}
+ .archCap-stageProgress{gap:9px}
+ .archCap-stageCount{font-size:.73rem}
+ .archCap-item{padding:7px 8px;gap:8px;min-height:46px}
+ .archCap-itemLabel{font-size:.86rem}
+ .archCap-extras{gap:4px 6px}
+ .archCap-extra{font-size:.78rem;padding:2px 8px}
+ .archCap-mapCta{padding:10px 11px;gap:9px}
+ .archCap-mapCtaMain{flex-basis:100%}
+ .archCap-mapCta .archCap-btn{width:100%}
+ .archCap-deliverable{padding:10px 11px;gap:8px}
+ .archCap-deliverable p{font-size:.85rem}
+ .archCap-deliverables,.archCap-boundary{padding:17px 15px;border-radius:18px}
+ .archCap-deliverables h2,.archCap-boundary h2{font-size:1.17rem}
+ .archCap-delivList li{font-size:.87rem;padding:9px 0}
+ .archCap-rule{padding:9px 10px}
+ .archCap-related{padding:15px 14px;border-radius:16px}
+ .archCap-related h2{font-size:1.03rem}
+ .archCap-footNav{gap:6px 16px}
+ .archCap-footNav a{font-size:.82rem}
+}
+@media(max-width:380px){
+ .archCap-hero{padding:17px 13px}
+ .archCap-hero h1{font-size:1.66rem}
+ .archCap-heroActions .archCap-btn{width:100%}
+ .archCap-stages{padding:0 10px}
+ .archCap-stageCount{font-size:.69rem}
+ .archCap-card{padding:17px 14px 16px}
+}

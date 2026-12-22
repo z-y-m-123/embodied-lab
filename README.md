@@ -3,8 +3,18 @@
 [在线网站](https://z-y-m-123.github.io/embodied-lab/) · [GitHub 仓库](https://github.com/z-y-m-123/embodied-lab) · [Apache-2.0 许可](LICENSE) · [开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
 
 以下为 GitHub Pages 在线访问链接（原站继续保留，仅本人可见）。
-[首页](https://z-y-m-123.github.io/embodied-lab/) · [课程中心](https://z-y-m-123.github.io/embodied-lab/#courses) · [学习路线](https://z-y-m-123.github.io/embodied-lab/#road) · [项目工坊](https://z-y-m-123.github.io/embodied-lab/#studio) · [资源中心](https://z-y-m-123.github.io/embodied-lab/#resources) · [个人中心](https://z-y-m-123.github.io/embodied-lab/#me)
+[首页](https://z-y-m-123.github.io/embodied-lab/) · [课程中心](https://z-y-m-123.github.io/embodied-lab/#courses) · [学习路线](https://z-y-m-123.github.io/embodied-lab/#road) · [实践中心](https://z-y-m-123.github.io/embodied-lab/#labs) · [学习档案](https://z-y-m-123.github.io/embodied-lab/#portfolio) · [资源中心](https://z-y-m-123.github.io/embodied-lab/#resources) · [个人中心](https://z-y-m-123.github.io/embodied-lab/#me)
 [STM32 引脚速查图](https://z-y-m-123.github.io/embodied-lab/#pinout) 可按端口、封装脚号或外设查询。进入 [PWM 回测](https://z-y-m-123.github.io/embodied-lab/#guide/loopback)，点击本课引脚即可定位。图按 ST DS5319 图 8 绘制，适用于 STM32F103C8T6 的 LQFP48 封装。实物请按开发板丝印和原理图找同名网络，排针与封装编号不同。
+
+## 学习入口
+
+- [目标路线向导](https://z-y-m-123.github.io/embodied-lab/#plan)：按目标或当前条件选路线——零基础→机器人全栈、嵌入式软件/固件、机器人系统集成/具身智能、硬件设计与装配。
+- [全栈作品中心](https://z-y-m-123.github.io/embodied-lab/#capstones)：灯键板、移动机器人、机械臂三条 Capstone 主线，阶段只引用现有课程、实验和排错。
+- [实践中心](https://z-y-m-123.github.io/embodied-lab/#labs)：实验索引/案例墙、验收契约、证据等级和 Wokwi / CircuitJS / Tinkercad 外站仿真入口。
+- [学习档案 · 作品集](https://z-y-m-123.github.io/embodied-lab/#portfolio)：只读聚合本机进度、证据、笔记与下一步建议；导出仍沿用原格式并在末尾追加作品集摘要。
+- [反馈与内容治理](https://z-y-m-123.github.io/embodied-lab/#feedback)：报错、提问与贡献说明；只使用 GitHub Issues 等外部渠道，不收集本机数据。
+
+这套架构层只做导航、汇总与验收说明，不改既有课程正文、题库、图纸、题目 ID、旧路由或 `joint-lab.v1` 旧字段。旧入口 `#studio`、`#map`、`#path`、`#tests`、`#notes` 等仍可直接打开。
 
 
 零基础先用浏览器运行第一行 C 程序。已有经验可以按编程基础、数学与物理、电子技术、嵌入式系统、Linux 与上位机、机械设计、控制与电机、机器人学、人工智能与具身智能九个方向找课。一个知识点可被几个方向引用，始终共用原课程编号和记录。机械设计以 SolidWorks 和开源机构拆读为主，二维工程图与 DXF 为选修。

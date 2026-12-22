@@ -1,0 +1,48 @@
+/* Architecture shell: home entry points, footer links and route-page bridges. */
+.archHome{margin-top:28px}
+.archHome-panel{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.55fr);gap:16px;align-items:stretch}
+.archHome-continue{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--rim);border-radius:18px;background:linear-gradient(145deg,var(--soft),var(--surface));min-width:0}
+.archHome-kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;color:var(--link)}
+.archHome-continue>b{font-size:1.12rem;line-height:1.6;color:var(--type);overflow-wrap:anywhere}
+.archHome-continue p{color:var(--quiet);font-size:.92rem;line-height:1.8;margin:0;flex:1}
+.archHome-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.archHome-actions .edBtn{height:auto;min-height:38px;padding:8px 13px;font-size:.88rem;white-space:normal;line-height:1.4}
+.archHome-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.archHome-goal{display:flex;flex-direction:column;gap:5px;min-width:0;padding:15px 17px;border:1px solid var(--rim);border-radius:15px;background:var(--surface);color:var(--type);transition:border-color .18s,box-shadow .18s,transform .18s}
+.archHome-goal:hover,.archHome-goal:focus-visible{border-color:var(--link);box-shadow:0 8px 22px #1c3d8210;transform:translateY(-2px);filter:none}
+.archHome-goalTop{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--quiet);font-size:.79rem;font-weight:600}
+.archHome-num{color:var(--link);font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.archHome-goal b{font-size:1rem;line-height:1.5;color:var(--type)}
+.archHome-goal small{color:var(--quiet);font-size:.86rem;line-height:1.65}
+.archHome-bar{display:block;height:5px;margin-top:5px;border-radius:10px;background:var(--soft);overflow:hidden}
+.archHome-bar i{display:block;height:100%;border-radius:10px;background:var(--link)}
+.archHome-goal em{font-style:normal;color:var(--quiet);font-size:.77rem;margin-top:1px}
+.archHome-states{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;color:var(--quiet);font-size:.86rem}
+.archHome-states>b{color:var(--type);font-weight:650;margin-right:2px}
+.archHome-states a{display:inline-flex;align-items:baseline;gap:6px;padding:5px 11px;border:1px solid var(--rim);border-radius:9px;background:var(--surface);color:var(--type);font-size:.86rem;font-weight:600;text-decoration:none}
+.archHome-states a:hover{border-color:var(--link);color:var(--link);filter:none}
+.archHome-states small{color:var(--quiet);font-size:.77rem;font-weight:500}
+.archHome-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.archHome-quick a{display:flex;flex-direction:column;gap:2px;padding:12px 15px;border:1px dashed var(--rim);border-radius:13px;background:var(--surface);color:var(--type);min-width:0}
+.archHome-quick a:hover{border-color:var(--link);color:var(--link);filter:none}
+.archHome-quick b{font-size:.92rem;font-weight:650}
+.archHome-quick span{font-size:.8rem;color:var(--quiet);line-height:1.6}
+.archRmTopLinks{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-right:auto;margin-left:12px}
+.archRmTopLinks .ptMain{margin:0}
+.archFootLinks{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.archFootLinks a{color:var(--link);text-decoration:none;font-weight:550;font-size:.9rem}
+.archFootLinks a:hover{text-decoration:underline}
+@media(max-width:980px){
+ .archHome-panel{grid-template-columns:1fr}
+ .archHome-continue{padding:18px 20px}
+}
+@media(max-width:720px){
+ .archHome{margin-top:22px}
+ .archHome-goals{grid-template-columns:1fr}
+ .archHome-quick{grid-template-columns:1fr}
+ .archHome-states{align-items:flex-start}
+ .archHome-states>b{flex-basis:100%}
+ .archHome-goal{padding:13px 14px}
+ .archHome-continue{padding:16px}
+ .archRmTopLinks{margin-left:0;gap:10px}
+}
