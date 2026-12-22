@@ -20,6 +20,14 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 - making.js 与 making.css 对应 #make、嘉立创、SolidWorks、波特律动、装配演示与 DXF 下载。
 - examples 和 labs 是可运行的独立示例。各模块样式见同名 CSS 或 index.html。
 
+## GitHub Pages 发布
+
+- 在线地址：https://z-y-m-123.github.io/embodied-lab/
+- 工作流：`.github/workflows/pages.yml`。push 到 `main` 或手动运行 `workflow_dispatch` 时触发。
+- 构建命令：`python3 tools/build_site.py dist/embodied-lab`。工作流只上传该导出目录作为 Pages artifact，并用 `include-hidden-files` 保留 `.nojekyll`；`AGENTS.md`、`tests/`、`examples/`、`labs/`、`tools/` 等维护资料不会进入网页产物。
+- 仓库及提交历史现已公开。原 ChatGPT Sites 部署继续保留，仅用于原站私密访问，不参与 GitHub Pages 构建。
+- 不要提交根目录的 `dist/`（已在 `.gitignore` 中）。修改根目录网页源文件并 push 到 `main` 即可自动发布。
+
 ## 兼容与发布
 
 保留旧锚点、题目 ID、历史错题和 joint-lab.v1。新增课程使用独立稳定 ID，不要重排既有题目编号。存储受浏览器来源隔离，换域名不能自动读取原站进度。个人笔记、API 密钥和本地状态不进仓库。

@@ -164,7 +164,7 @@ function me(){
 }
 function resources(){
  edPanel('资源中心','从官方资料开始，按教程完成工具安装和第一次验证。',`<div class="edActions"><a class="edBtn filled" href="#make">嘉立创 EDA、SolidWorks 与波特律动实操</a></div><h2>安装与练习</h2><div class="edBox">${edList([['start/print','安装 GCC 并运行 C 程序','Windows · MSYS2'],['electronics/setup','安装嘉立创 EDA','从首张原理图开始'],['stm32/cube','配置 STM32 开发环境','CubeMX 与 CubeIDE'],['electronics/boot','配置 ESP-IDF','乐鑫开发环境'],['stm32/uno','Arduino IDE','上传第一份草图']])}</div>
- ${cnHub()}<h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],cnLanguage(mcuSources[k])]))}</div><h2>项目资料</h2>${edList([[repo,'课程源码与示例','GitHub · 私有仓库'],[page,'学习路线文档','ChatGPT Page']])}`)
+ ${cnHub()}<h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],cnLanguage(mcuSources[k])]))}</div><h2>项目资料</h2>${edList([[repo,'课程源码与示例','GitHub · 公开仓库'],['road','学习路线图','九大学科知识树与任务清单']])}`)
 }
 function edRoad(){
  const i=routes[learning.path]?Number(learning.path):0;

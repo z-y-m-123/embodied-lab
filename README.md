@@ -1,19 +1,19 @@
 # 电子学社 · 从第一行代码到第一台机器人
 
-[开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
+[在线网站](https://z-y-m-123.github.io/embodied-lab/) · [GitHub 仓库](https://github.com/z-y-m-123/embodied-lab) · [开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
 
-以下为原站访问链接。
-[首页](https://joint-lab-zym-123.knobbyox7.chatgpt.site/) · [课程中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#courses) · [学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#road) · [项目工坊](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio) · [资源中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#resources) · [个人中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#me)
-[STM32 引脚速查图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#pinout) 可按端口、封装脚号或外设查询。进入 [PWM 回测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/loopback)，点击本课引脚即可定位。图按 ST DS5319 图 8 绘制，适用于 STM32F103C8T6 的 LQFP48 封装。实物请按开发板丝印和原理图找同名网络，排针与封装编号不同。
+以下为 GitHub Pages 在线访问链接（原站继续保留，仅本人可见）。
+[首页](https://z-y-m-123.github.io/embodied-lab/) · [课程中心](https://z-y-m-123.github.io/embodied-lab/#courses) · [学习路线](https://z-y-m-123.github.io/embodied-lab/#road) · [项目工坊](https://z-y-m-123.github.io/embodied-lab/#studio) · [资源中心](https://z-y-m-123.github.io/embodied-lab/#resources) · [个人中心](https://z-y-m-123.github.io/embodied-lab/#me)
+[STM32 引脚速查图](https://z-y-m-123.github.io/embodied-lab/#pinout) 可按端口、封装脚号或外设查询。进入 [PWM 回测](https://z-y-m-123.github.io/embodied-lab/#guide/loopback)，点击本课引脚即可定位。图按 ST DS5319 图 8 绘制，适用于 STM32F103C8T6 的 LQFP48 封装。实物请按开发板丝印和原理图找同名网络，排针与封装编号不同。
 
 
 零基础先用浏览器运行第一行 C 程序。已有经验可以按编程基础、数学与物理、电子技术、嵌入式系统、Linux 与上位机、机械设计、控制与电机、机器人学、人工智能与具身智能九个方向找课。一个知识点可被几个方向引用，始终共用原课程编号和记录。机械设计以 SolidWorks 和开源机构拆读为主，二维工程图与 DXF 为选修。
 
-### [灯键板实操目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make)
+### [灯键板实操目录](https://z-y-m-123.github.io/embodied-lab/#make)
 
-* [嘉立创 EDA 专业版](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/nets) 从 J1 的五个网络出发，按 B 站 Expert电子实验室分集索引查操作，再制作 B 版安装孔、检查回流、导出 Gerber 和 STEP。分 P 编号采用播放器顺序。
-* [SolidWorks](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/model) 从 roboArm 和 Moveo 拆读接口，重建底板，练习配合。[装配试验台](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/fit) 支持修改孔距、盖高和接头完整性。导出 DXF 含当前底板及两个孔，按 mm 导入，复测 50 × 35 与所选孔距。仅供教学，未校验工艺和实物。
-* [波特律动对照实操](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/port) 从 PA7 迁移到 PB0，用 TIM3 比较脉宽，再验证串口半包、错行、满队列和恢复。编译主机示例并检查断言。
+* [嘉立创 EDA 专业版](https://z-y-m-123.github.io/embodied-lab/#make/nets) 从 J1 的五个网络出发，按 B 站 Expert电子实验室分集索引查操作，再制作 B 版安装孔、检查回流、导出 Gerber 和 STEP。分 P 编号采用播放器顺序。
+* [SolidWorks](https://z-y-m-123.github.io/embodied-lab/#make/model) 从 roboArm 和 Moveo 拆读接口，重建底板，练习配合。[装配试验台](https://z-y-m-123.github.io/embodied-lab/#make/fit) 支持修改孔距、盖高和接头完整性。导出 DXF 含当前底板及两个孔，按 mm 导入，复测 50 × 35 与所选孔距。仅供教学，未校验工艺和实物。
+* [波特律动对照实操](https://z-y-m-123.github.io/embodied-lab/#make/port) 从 PA7 迁移到 PB0，用 TIM3 比较脉宽，再验证串口半包、错行、满队列和恢复。编译主机示例并检查断言。
 
 ```sh
 cc -std=c11 -Wall -Wextra -Werror examples/led_queue.c -o /tmp/led_queue
@@ -26,20 +26,20 @@ node tests/flow.cjs
 
 用 Ctrl + K 或 ⌘ + K 搜索课程和实验。右上角的调色盘提供主题、主色、阅读字号、正文宽度、代码背景、动画和专注阅读设置。选择保存在原站浏览器的 joint-lab.v1 数据中，单独使用 appearanceV1 字段。个人中心可继续上次的课、重做错题、查看笔记或导出 Markdown。导出用于阅读和归档。
 
-[继续学习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit) · [跨章测评](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/mix) · [测验与复习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#tests) · [交互实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#labs) · [技术笔记](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#notes) · [应用场景](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#map) · [学习路线 Page](https://chatgpt.com/space/page_10bb9d61c3048191a12103e3dce98694)
+[继续学习](https://z-y-m-123.github.io/embodied-lab/#unit) · [跨章测评](https://z-y-m-123.github.io/embodied-lab/#test/mix) · [测验与复习](https://z-y-m-123.github.io/embodied-lab/#tests) · [交互实验](https://z-y-m-123.github.io/embodied-lab/#labs) · [技术笔记](https://z-y-m-123.github.io/embodied-lab/#notes) · [应用场景](https://z-y-m-123.github.io/embodied-lab/#map)
 
 ## 从一行程序到实时控制
 
-打开[零基础实践主线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#path)，可以按 C 语言、电路、仪器、STM32、嘉立创 PCB、实时系统、机器人控制的顺序做实验。点开学科全景的节点或从课程中心进入学科，可按专题展开。建设中的条目不计入已开课程。
+打开[零基础实践主线](https://z-y-m-123.github.io/embodied-lab/#path)，可以按 C 语言、电路、仪器、STM32、嘉立创 PCB、实时系统、机器人控制的顺序做实验。点开学科全景的节点或从课程中心进入学科，可按专题展开。建设中的条目不计入已开课程。
 
 | 动手课 | 你要证明什么 |
 | --- | --- |
-| [GPIO 推挽和开漏](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/output) | 比较写入、读回和电表，解释开漏写 1 时的三种结果 |
-| [分频与计数](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/tick) | 两套计数参数可以得到同一个周期 |
-| [PWM 与示波器](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/pulse) | 保持周期，改变高电平的宽度 |
-| [双通道 PWM 回测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/loopback) | 用 TI2 的两个捕获通道测周期和脉宽，识别共用时钟带来的误判 |
-| [任务调度](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/rtos) | 区分主动分段、优先级抢占和计算过载 |
-| [消息与过期](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/mail) | 解释为什么最后收到的目标也可能已经失效 |
+| [GPIO 推挽和开漏](https://z-y-m-123.github.io/embodied-lab/#guide/output) | 比较写入、读回和电表，解释开漏写 1 时的三种结果 |
+| [分频与计数](https://z-y-m-123.github.io/embodied-lab/#guide/tick) | 两套计数参数可以得到同一个周期 |
+| [PWM 与示波器](https://z-y-m-123.github.io/embodied-lab/#guide/pulse) | 保持周期，改变高电平的宽度 |
+| [双通道 PWM 回测](https://z-y-m-123.github.io/embodied-lab/#guide/loopback) | 用 TI2 的两个捕获通道测周期和脉宽，识别共用时钟带来的误判 |
+| [任务调度](https://z-y-m-123.github.io/embodied-lab/#guide/rtos) | 区分主动分段、优先级抢占和计算过载 |
+| [消息与过期](https://z-y-m-123.github.io/embodied-lab/#guide/mail) | 解释为什么最后收到的目标也可能已经失效 |
 
 GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部对照。实物步骤以 F103C8T6、CubeMX 和 HAL 为主，未在实板测试。用 [C11 参考程序](examples/capture.c) 复核波形，实验记录在当前浏览器保存。
 
@@ -47,7 +47,7 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 ## 用思维导图安排学习
 
-打开[学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#road)，根据经验选择起点，也能在「学科全景」里选方向。比如已用 AI 跑通过 YOLO，可点「用 AI 调通过项目」里的「帧积压与延迟」，先看动手任务，再进入课程。右上角可切换回任务清单。
+打开[学习路线](https://z-y-m-123.github.io/embodied-lab/#road)，根据经验选择起点，也能在「学科全景」里选方向。比如已用 AI 跑通过 YOLO，可点「用 AI 调通过项目」里的「帧积压与延迟」，先看动手任务，再进入课程。右上角可切换回任务清单。
 
 - 单独拖课程可调整位置，拖分支会连同子节点一起移动。点击分支可以折叠和展开。
 - 拖空白处平移，滚轮、双指或加减按钮缩放。「全览」把可见节点放回视野，准星定位首个未完成任务。「重置」只恢复当前图在当前屏宽下的默认布局。
@@ -56,52 +56,52 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 ## 零基础预备课 · 从一个数字到一盏灯
 
-第一次写代码，先读[第一课](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/print)。可以从浏览器直接开始，课内另附 Windows x64 的 MSYS2 与 GCC 安装步骤。已有经验的同学可以从[预备课目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start)跳到需要补的部分。
+第一次写代码，先读[第一课](https://z-y-m-123.github.io/embodied-lab/#start/print)。可以从浏览器直接开始，课内另附 Windows x64 的 MSYS2 与 GCC 安装步骤。已有经验的同学可以从[预备课目录](https://z-y-m-123.github.io/embodied-lab/#start)跳到需要补的部分。
 
 | 阶段 | 内容 | 独立验证 |
 | --- | --- | --- |
-| 01—06 | 打印、变量、单位、电流回路、欧姆定律、LED | [改变限流电阻](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/led)，预测支路电流 |
-| 07—12 | 万用表、串并联、面包板、嘉立创 EDA、分压、上拉 | 在[面包板](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/holes)找同一组孔，再把三排孔画成三张网 |
-| 13—18 | 整数除法、条件、循环、数组、函数、位掩码 | [逐步跟踪循环](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/repeat)，核对每次翻转和模拟时钟 |
-| 19—24 | 指针、RC、消抖、读引脚、工程配置、灯键控制 | 做完[结课练习](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/final)，说明命令正确时灯为什么仍然可能熄灭 |
+| 01—06 | 打印、变量、单位、电流回路、欧姆定律、LED | [改变限流电阻](https://z-y-m-123.github.io/embodied-lab/#start/led)，预测支路电流 |
+| 07—12 | 万用表、串并联、面包板、嘉立创 EDA、分压、上拉 | 在[面包板](https://z-y-m-123.github.io/embodied-lab/#start/holes)找同一组孔，再把三排孔画成三张网 |
+| 13—18 | 整数除法、条件、循环、数组、函数、位掩码 | [逐步跟踪循环](https://z-y-m-123.github.io/embodied-lab/#start/repeat)，核对每次翻转和模拟时钟 |
+| 19—24 | 指针、RC、消抖、读引脚、工程配置、灯键控制 | 做完[结课练习](https://z-y-m-123.github.io/embodied-lab/#start/final)，说明命令正确时灯为什么仍然可能熄灭 |
 
-24 课和 48 道自测独立于原 14 章。每课要达成网页操作目标，并通过预测计算与排错判断。到[复习清单](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#start/review)查看未过项。操作、历史错答和草稿存放在浏览器原记录的 zeroBasicsV1 字段，以固定英文课名作为键。保留已有键、题目和选项含义。导出 Markdown 包含已访问的预备课记录。
+24 课和 48 道自测独立于原 14 章。每课要达成网页操作目标，并通过预测计算与排错判断。到[复习清单](https://z-y-m-123.github.io/embodied-lab/#start/review)查看未过项。操作、历史错答和草稿存放在浏览器原记录的 zeroBasicsV1 字段，以固定英文课名作为键。保留已有键、题目和选项含义。导出 Markdown 包含已访问的预备课记录。
 
 网页对固定例程做逐行教学回放，支持切换参数、回退和选择代码行。下载的是可在电脑上重新编译的 C 程序。电路读数是理想模型，灯路的实际工作点需按器件、供电、板卡图纸与仪表确认。预备课目录末尾附有江协科技相关视频章节对照。
 
 ## 从一盏灯到视觉停车
 
-打开[工程实训](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio)。第一次学习可从 [PB0 芯片内部实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#inside)开始。用过 AI 跑通项目的同学可以先做[独立排错](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/lamp0)。在同一台设备上选测点、比较读数、只改一处、回到原位复测，再算一道换条件的题。完成后可以把前后读数和结论存成技术笔记。
+打开[工程实训](https://z-y-m-123.github.io/embodied-lab/#studio)。第一次学习可从 [PB0 芯片内部实验](https://z-y-m-123.github.io/embodied-lab/#inside)开始。用过 AI 跑通项目的同学可以先做[独立排错](https://z-y-m-123.github.io/embodied-lab/#studio/lamp0)。在同一台设备上选测点、比较读数、只改一处、回到原位复测，再算一道换条件的题。完成后可以把前后读数和结论存成技术笔记。
 
 | 项目 | 要证明的能力 | 两组练习 |
 | --- | --- | --- |
-| 灯键扩展板 | 分开检查程序、引脚、负载 | [输出](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/lamp0) · [按键](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/key0) |
-| 双路采样器 | 把表笔读数和内存内容对应起来 | [分压](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/volt0) · [DMA](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/buffer0) |
-| 轮速反馈台 | 用波形与实际计数检查比例和方向 | [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/pulse0) · [轮速](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/wheel0) |
-| 机器人接口板 | 追查封装、焊盘、设备树和实际总线 | [审图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/layout0) · [Linux](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/linux0) |
-| 视觉停车 | 区分消息没收到、收到太晚与动作未完成 | [ROS 2](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/topic0) · [帧龄](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/age0) |
+| 灯键扩展板 | 分开检查程序、引脚、负载 | [输出](https://z-y-m-123.github.io/embodied-lab/#studio/lamp0) · [按键](https://z-y-m-123.github.io/embodied-lab/#studio/key0) |
+| 双路采样器 | 把表笔读数和内存内容对应起来 | [分压](https://z-y-m-123.github.io/embodied-lab/#studio/volt0) · [DMA](https://z-y-m-123.github.io/embodied-lab/#studio/buffer0) |
+| 轮速反馈台 | 用波形与实际计数检查比例和方向 | [PWM](https://z-y-m-123.github.io/embodied-lab/#studio/pulse0) · [轮速](https://z-y-m-123.github.io/embodied-lab/#studio/wheel0) |
+| 机器人接口板 | 追查封装、焊盘、设备树和实际总线 | [审图](https://z-y-m-123.github.io/embodied-lab/#studio/layout0) · [Linux](https://z-y-m-123.github.io/embodied-lab/#studio/linux0) |
+| 视觉停车 | 区分消息没收到、收到太晚与动作未完成 | [ROS 2](https://z-y-m-123.github.io/embodied-lab/#studio/topic0) · [帧龄](https://z-y-m-123.github.io/embodied-lab/#studio/age0) |
 
 每组含 A、B 两台单故障模拟设备。读数是教学回放，PB0 电流采用理想模型。工程项目的作品由学习者自行核验。各节的六步练习可以单独记草稿。新记录保存在原浏览器数据的 workshopV1 下，使用固定的案例和故障名作为键。不要重排 A、B 或复用旧故障名。重练保留曾经通过的标记，详细过程请先保存到笔记。已有题目、错题和实操记录独立统计。
 
 ## 看图学 STM32
 
-[专题目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32) 可按现象找图，也可按讲义页码进入原课。先试 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/pwm)，把 25% 改成 75%，指出变化的边沿。再进 [输入捕获](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/capture)，检查为什么断线后的旧值不能用于控制。每张图下方有一个读图任务和可展开的核对说明。
+[专题目录](https://z-y-m-123.github.io/embodied-lab/#stm32) 可按现象找图，也可按讲义页码进入原课。先试 [PWM](https://z-y-m-123.github.io/embodied-lab/#stm32/pwm)，把 25% 改成 75%，指出变化的边沿。再进 [输入捕获](https://z-y-m-123.github.io/embodied-lab/#stm32/capture)，检查为什么断线后的旧值不能用于控制。每张图下方有一个读图任务和可展开的核对说明。
 
-- [中文资料中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#resources) 按工具、寄存器、信号、通信、存储与画板分类。课内先看「中文资料与接线差异」，再根据需要打开英文手册。中文产品入口不保证附件均有译本。
+- [中文资料中心](https://z-y-m-123.github.io/embodied-lab/#resources) 按工具、寄存器、信号、通信、存储与画板分类。课内先看「中文资料与接线差异」，再根据需要打开英文手册。中文产品入口不保证附件均有译本。
 - 图为本站绘制的教学示意，参数与波形有标注的假设，不作为实测记录。切换图形不会写入成绩或覆盖笔记。
 - 图定义、课内问题与解读在 illustrations.js，中文资料及适配说明在 study-cn.js。运行 node tests/flow.cjs 可核对所有课程与图形的对应关系、SVG 输出和资料索引。
 
 ## 按 STM32 讲义找课
 
-打开[STM32 专题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32)，展开「按《STM32笔记》页码找课」。页码按 123 页版 PDF 排序。课程使用自己的图示与代码，不附原文件。新手先读 C 和电路预备课，熟悉开发板的读者可直接查引脚或实验。
+打开[STM32 专题](https://z-y-m-123.github.io/embodied-lab/#stm32)，展开「按《STM32笔记》页码找课」。页码按 123 页版 PDF 排序。课程使用自己的图示与代码，不附原文件。新手先读 C 和电路预备课，熟悉开发板的读者可直接查引脚或实验。
 
 | 对照章节 | 上机练习 | 验收证据 |
 |---|---|---|
-| GPIO 与输入 | [低有效与高有效](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/regbits) | 两条电流路径、ODR 和 IDR |
-| 定时器 | [双通道回测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/loopback) | 周期与高电平时间，按 TI2 配对 |
-| ADC 与 DMA | [缓冲区交接](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/halfdma) | 通道顺序、覆盖期限和漏块 |
-| USART 与 SPI | [错误帧重同步](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/packet) · [读取芯片身份](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/nor) | 正常与截断输入的差异、片选范围 |
-| I²C 与显示 | [MPU6050](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/imu) · [OLED](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/oled) | 翻面读数和点阵字节 |
+| GPIO 与输入 | [低有效与高有效](https://z-y-m-123.github.io/embodied-lab/#stm32/regbits) | 两条电流路径、ODR 和 IDR |
+| 定时器 | [双通道回测](https://z-y-m-123.github.io/embodied-lab/#guide/loopback) | 周期与高电平时间，按 TI2 配对 |
+| ADC 与 DMA | [缓冲区交接](https://z-y-m-123.github.io/embodied-lab/#stm32/halfdma) | 通道顺序、覆盖期限和漏块 |
+| USART 与 SPI | [错误帧重同步](https://z-y-m-123.github.io/embodied-lab/#stm32/packet) · [读取芯片身份](https://z-y-m-123.github.io/embodied-lab/#stm32/nor) | 正常与截断输入的差异、片选范围 |
+| I²C 与显示 | [MPU6050](https://z-y-m-123.github.io/embodied-lab/#stm32/imu) · [OLED](https://z-y-m-123.github.io/embodied-lab/#stm32/oled) | 翻面读数和点阵字节 |
 
 工程拓展继续到 RTOS、PCB、升级回退和整机延迟。原课用数值预测，新实验做两道理解题，答错后在测验与复习页回到原课。实验记录标明网页练习、图纸检查、电脑运行或硬件实测。网页记录不能代替硬件验收。
 
@@ -109,28 +109,28 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 ## STM32、CubeIDE 与 PCB 实操
 
-[控制板目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32)以立创地阔星 STM32F103C8T6、LQFP48 和 STM32CubeF1 HAL 为例。原课沿用 mcuLab，新增实验以 f103V1 下独立的课程 ID 和题目标识保存，展示顺序与存储无关。原来的章节顺序、随堂测验与电子实验标识保持不变。
+[控制板目录](https://z-y-m-123.github.io/embodied-lab/#stm32)以立创地阔星 STM32F103C8T6、LQFP48 和 STM32CubeF1 HAL 为例。原课沿用 mcuLab，新增实验以 f103V1 下独立的课程 ID 和题目标识保存，展示顺序与存储无关。原来的章节顺序、随堂测验与电子实验标识保持不变。
 
-1. 从[用途和故障对照](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/uses)开始，核对板卡原理图和数据手册，用[配脚图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/pins)找出一处硬件冲突。
-2. 按 [CubeMX 与 CubeIDE 教程](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/cube)生成工程，再算时钟和调试外设。下载的 C 片段需要放到生成工程指定的用户代码区。
-3. 跟着[原理图作业](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/schematic)在嘉立创 EDA 画一块灯键扩展板。网页覆盖端点连通性，封装、间距、回流和制造检查在 EDA 中完成。下载的 CSV 为教学物料与网络核对表。
-4. 用 [Arduino UNO R3](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/uno)对照旋钮调光，再回到 STM32 合并 ADC、按键和 PWM。
+1. 从[用途和故障对照](https://z-y-m-123.github.io/embodied-lab/#stm32/uses)开始，核对板卡原理图和数据手册，用[配脚图](https://z-y-m-123.github.io/embodied-lab/#stm32/pins)找出一处硬件冲突。
+2. 按 [CubeMX 与 CubeIDE 教程](https://z-y-m-123.github.io/embodied-lab/#stm32/cube)生成工程，再算时钟和调试外设。下载的 C 片段需要放到生成工程指定的用户代码区。
+3. 跟着[原理图作业](https://z-y-m-123.github.io/embodied-lab/#stm32/schematic)在嘉立创 EDA 画一块灯键扩展板。网页覆盖端点连通性，封装、间距、回流和制造检查在 EDA 中完成。下载的 CSV 为教学物料与网络核对表。
+4. 用 [Arduino UNO R3](https://z-y-m-123.github.io/embodied-lab/#stm32/uno)对照旋钮调光，再回到 STM32 合并 ADC、按键和 PWM。
 
 执行 `node examples/export_mcu.cjs` 导出示例、48 脚速查表和实验检查表。执行 `python3 tests/mcu_host.py` 在电脑上验证 Arduino 示例逻辑与计数边界。此检查使用模拟接口，不含板端编译与电气测试。完整回归还需 `node tests/flow.cjs` 和 `python3 tests/verify_course.py`。
 
 ## 嘉立创电子实操
 
-[实验目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics)覆盖电路测量、MCU、实时任务、总线和系统验证。原知识点 ID 保持不变。每个电子实验用独立 ID 保存预测记录，实测由学习者另填，保留纸面推算与软件仿真的区别。
+[实验目录](https://z-y-m-123.github.io/embodied-lab/#electronics)覆盖电路测量、MCU、实时任务、总线和系统验证。原知识点 ID 保持不变。每个电子实验用独立 ID 保存预测记录，实测由学习者另填，保留纸面推算与软件仿真的区别。
 
-1. 先[安装嘉立创 EDA 专业版](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/setup)，画原理图、做[分压仿真](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/divide)，然后用脉冲源学习读波形。
-2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/boot)，看板载灯、面包板和 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
+1. 先[安装嘉立创 EDA 专业版](https://z-y-m-123.github.io/embodied-lab/#electronics/setup)，画原理图、做[分压仿真](https://z-y-m-123.github.io/embodied-lab/#electronics/divide)，然后用脉冲源学习读波形。
+2. 有立创 ESP32S3R8N8 后再[准备 ESP-IDF](https://z-y-m-123.github.io/embodied-lab/#electronics/boot)，看板载灯、面包板和 [PWM](https://z-y-m-123.github.io/embodied-lab/#electronics/pwm)。先核对官方资料中的板次和引脚，断电改线。驱动课只做空载信号验证。
 3. 每次只改一项，对比预期与实际，写下测点、单位、误差和反例。机器人学则从任务约束和动作结果入手，再回查感知与控制。
 
 网站本地预览需同时保留 index.html、academy.js、academy.css、road.js、road.css、pathways.js、pathways.css、electronics.js、electronics.css、mcu.js、mcu.css、studio.js、studio.css、primer.js、primer.css。通过 [示例手册](examples/README.md) 导出独立的 ESP-IDF 工程和 Python 脚本。C 例程未在真实开发板编译烧录验证，图示与模拟仪表只作教学用途。
 
 ## 先用浏览器跑一次闭环
 
-[学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#home) · [第一课](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-5) · [1 米停车实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#bench) · [闭环小测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/loop)
+[学习路线](https://z-y-m-123.github.io/embodied-lab/#home) · [第一课](https://z-y-m-123.github.io/embodied-lab/#unit/1-5) · [1 米停车实验](https://z-y-m-123.github.io/embodied-lab/#bench) · [闭环小测](https://z-y-m-123.github.io/embodied-lab/#test/loop)
 
 1. 用纸笔从 0 m 开始，每次前进剩余距离的一半。解释第 3 步为什么在 0.875 m。
 2. 进入实验，观察基线。把采样率改为 5 Hz，记下最大超调。恢复基线，再把延迟从 50 ms 调到 275 ms。网页模型包含惯性和延迟，不能直接套用第一步的数列。
@@ -141,9 +141,9 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 ## 已经用 AI 跑过 ROS 2 或 YOLO，从这里开始
 
-1. 先预测。相机每秒给出 30 帧，单线程推理每帧花 50 ms。第 4 个结果送到控制器时，画面有多旧？在[逐帧实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#trace)里切换队列策略，对比同一控制时刻采用的是哪一帧。
-2. 再验证。完成[基础实训](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#practice)的积压、指令时效、标定排错与选板练习。每项先算原题再换条件复算。实训通过、选择题和实操自评分别记录。
-3. 做[跨层联调测验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/trace)，先按错题指向的前置课补缺。将实验参数、反例与修正结果存进技术笔记，导出 Markdown 后可用于复盘。
+1. 先预测。相机每秒给出 30 帧，单线程推理每帧花 50 ms。第 4 个结果送到控制器时，画面有多旧？在[逐帧实验](https://z-y-m-123.github.io/embodied-lab/#trace)里切换队列策略，对比同一控制时刻采用的是哪一帧。
+2. 再验证。完成[基础实训](https://z-y-m-123.github.io/embodied-lab/#practice)的积压、指令时效、标定排错与选板练习。每项先算原题再换条件复算。实训通过、选择题和实操自评分别记录。
+3. 做[跨层联调测验](https://z-y-m-123.github.io/embodied-lab/#test/trace)，先按错题指向的前置课补缺。将实验参数、反例与修正结果存进技术笔记，导出 Markdown 后可用于复盘。
 
 运行 `python3 examples/frame_trace.py` 可对照网页逐帧检查。两种策略使用相同的单线程推理时间，替换只影响等待中的帧。演示只模拟一维运动与固定延迟，真实系统应重新测量链路、制动和时钟误差。
 
@@ -151,10 +151,10 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 相机每秒拍 30 帧，检测一次要 50 ms。画面里有识别框，机器人却总是慢半拍。先试着预测 10 秒后有多少帧没处理，再逐层查原因。下面四步不需要买板。
 
-1. **谁收到了图像？** 在[节点与话题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-1)里发布一帧，关闭录制订阅，再发一帧。画出发布者、话题和两个订阅者，解释一个订阅者退出后另一个为什么仍能工作。
-2. **识别结果有多旧？** 用[帧积压实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#lab)对比 25 ms 和 50 ms。先算每秒最多处理多少帧，再比较按序处理与只保留最新帧的代价。回看[队列与 QoS](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-3)。
-3. **检测到物体就能一直跟着它吗？** 在[跨帧跟踪](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-2)画两条交叉轨迹，标注遮挡前后的身份。给出一个检测准确、跟踪仍会失败的例子。
-4. **上位机卡住时谁负责？** 阅读[命令时效](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-4)和[系统分工](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-1)。在仿真里让新命令中断 100 ms，写出下位机的判断条件、降级动作和恢复条件。
+1. **谁收到了图像？** 在[节点与话题](https://z-y-m-123.github.io/embodied-lab/#unit/8-1)里发布一帧，关闭录制订阅，再发一帧。画出发布者、话题和两个订阅者，解释一个订阅者退出后另一个为什么仍能工作。
+2. **识别结果有多旧？** 用[帧积压实验](https://z-y-m-123.github.io/embodied-lab/#lab)对比 25 ms 和 50 ms。先算每秒最多处理多少帧，再比较按序处理与只保留最新帧的代价。回看[队列与 QoS](https://z-y-m-123.github.io/embodied-lab/#unit/8-3)。
+3. **检测到物体就能一直跟着它吗？** 在[跨帧跟踪](https://z-y-m-123.github.io/embodied-lab/#unit/10-2)画两条交叉轨迹，标注遮挡前后的身份。给出一个检测准确、跟踪仍会失败的例子。
+4. **上位机卡住时谁负责？** 阅读[命令时效](https://z-y-m-123.github.io/embodied-lab/#unit/6-4)和[系统分工](https://z-y-m-123.github.io/embodied-lab/#unit/14-1)。在仿真里让新命令中断 100 ms，写出下位机的判断条件、降级动作和恢复条件。
 
 ## 技术栈索引 · 14 章 120 节
 
@@ -162,20 +162,20 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 | 章节 | 学完能做什么 | 讲解 | 测验 |
 | --- | --- | --- | --- |
-| 01 编程与工程基础 | 把传感器读数变成有单位、可测试的程序。 | [Python 与时间序列](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-1)、[C 的指针、数组与所有权](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-2)、[C++ 对象生命周期与并发](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-3)、[数据结构、构建与调试](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-4)、[第一课 · 让小车停在目标前](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-5)、[变量、循环与边界测试](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-6)、[一帧数据在内存里长什么样](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-7)、[用双端队列还原积压](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/1-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/1) |
-| 02 数学与物理 | 从离散读数推算运动，识别误差和参照系。 | [微积分、离散化与力矩](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-1)、[矩阵、坐标系与三维旋转](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-2)、[概率、协方差与最小二乘](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-3)、[采样、混叠与滤波](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-4)、[从刻度到速度 · 单位检查](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-5)、[向量与投影 · 朝前是哪边](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-6)、[从运动反推动力需求](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-7)、[从像素偏差估计横向误差](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/2-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/2) |
-| 03 电子电路与测量 | 读懂电源、接口电平和测量链路。 | [电压、电流与供电预算](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-1)、[逻辑电平与开漏输出](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-2)、[模拟前端与 ADC](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-3)、[原理图、PCB 与仪器](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-4)、[从电阻分压到传感器读数](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-5)、[供电瞬态与示波器触发](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-6)、[减速器、编码器和回差](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-7)、[用分流电阻读懂电流遥测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/3-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/3) |
-| 04 MCU 与外设 | 用硬件按时采集信号、传输数据和产生输出。 | [MCU、寄存器与启动过程](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-1)、[GPIO、复用功能与中断](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-2)、[定时器、PWM 与编码器](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-3)、[ADC、DMA 与双缓冲](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-4)、[从复位向量到第一行程序](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-5)、[把外设驱动拆成状态机](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-6)、[DMA 缓冲的所有权](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-7)、[输入捕获与计数器回绕](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/4-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/4) |
-| 05 实时操作系统 | 把工作分成有截止时间、能被测量的任务。 | [任务状态与抢占](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-1)、[周期、抖动与截止时间](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-2)、[队列、信号量与任务通知](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-3)、[优先级反转与死锁](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-4)、[周期任务为什么越跑越慢](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-5)、[抢占和最坏响应时间](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-6)、[排队还是覆盖旧值](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-7)、[工作队列的队首阻塞](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/5-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/5) |
-| 06 通信与系统互联 | 让设备知道数据属于谁、何时产生、还能不能用。 | [UART、RS-485 与吞吐预算](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-1)、[I²C、SPI 与总线选型](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-2)、[CAN 仲裁与总线负载](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-3)、[帧格式、时间戳与过期命令](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-4)、[TCP、UDP、DDS 与工业网络](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-5)、[时钟偏差还是网络延迟](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-6)、[序号回绕与断线重连](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-7)、[分包、粘包与重新找帧头](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-8)、[从时间戳分离链路和处理延迟](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/6-9) | [9 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/6) |
-| 07 Linux 与上位机 | 把一次能运行的演示变成可复现的服务。 | [进程、线程与 IPC](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-1)、[设备、驱动与权限](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-2)、[服务启动、容器与交叉编译](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-3)、[调度、缓存与性能分析](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-4)、[BSP 和 Linux 启动链](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-5)、[设备树如何让驱动找到硬件](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-6)、[交叉编译和目标机调试](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-7)、[相机缓冲为何越读越旧](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/7-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/7) |
-| 08 ROS 2 中间件 | 把采集、估计和控制拆成能独立验证的节点。 | [节点、话题与消息类型](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-1)、[Service、Action 与参数](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-2)、[DDS、QoS 与旧帧](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-3)、[Executor 与回调组](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-4)、[TF2、URDF 与坐标链](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-5)、[构建、启动、录包与生命周期](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-6)、[有话题却没数据的排查顺序](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-7)、[回调阻塞如何影响控制](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-8)、[录包回放与 TF 时间对齐](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-9)、[ROS 2 的期限、寿命和应用超时](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/8-10) | [10 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/8) |
-| 09 机器人学与运动控制 | 把车体或末端的目标换成执行器指令，用反馈修正。 | [正逆运动学与雅可比矩阵](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-1)、[差速、阿克曼与全向底盘](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-2)、[PID、饱和与前馈](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-3)、[驱动、级联控制与轨迹](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-4)、[状态空间、LQR 与 MPC](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-5)、[从编码器增量到里程计](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-6)、[电机电流环与限幅](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-7)、[辨识惯量和摩擦](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-8)、[用轮径误差定位里程计偏差](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/9-9) | [9 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/9) |
-| 10 感知与状态估计 | 区分传感器看见的量和机器人真正想知道的量。 | [相机模型、标定与深度](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-1)、[检测、分割与跨帧跟踪](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-2)、[IMU、编码器与滤波](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-3)、[点云配准与 SLAM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-4)、[固定偏差怎样做隔离实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-5)、[不确定性怎样改变融合权重](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-6)、[SLAM 的回环为何会拉歪地图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-7)、[用正反向运动分离标定与滞后](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/10-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/10) |
-| 11 规划、导航与决策 | 串起地图、路径、控制器与任务恢复。 | [地图、代价与可通行空间](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-1)、[Dijkstra、A* 与采样规划](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-2)、[全局路径、局部控制与重规划](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-3)、[状态机、行为树与恢复](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-4)、[从车宽到可通行空间](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-5)、[延迟怎样进入停车距离](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-6)、[恢复行为何时应该停止](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-7)、[局部规划要预留多少反应时间](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/11-8) | [8 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/11) |
-| 12 AI 与具身学习 | 从示范、奖励和语言中学习动作，并检验泛化。 | [张量、监督学习与泛化](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-1)、[模仿学习、行为克隆与 ACT](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-2)、[强化学习与仿真迁移](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-3)、[VLM、VLA 与世界模型](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-4)、[张量、损失与梯度更新](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-5)、[构建示范集与防止数据泄漏](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-6)、[VLA 如何输出一段动作](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-7)、[奖励设计与策略漏洞](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-8)、[世界模型与多步预测误差](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-9)、[逐类评测与长尾失败](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/12-10) | [10 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/12) |
-| 13 边缘计算与部署 | 按真实负载选板，把时间和内存花在有效计算上。 | [CPU、GPU、NPU 与选板](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-1)、[模型导出、量化与正确性](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-2)、[吞吐量、排队与尾延迟](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-3)、[内存、功耗与持续性能](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-4)、[没买板怎样估算算力](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-5)、[异构计算的数据搬运](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-6)、[量化误差怎样影响动作](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-7)、[尾延迟与持续压测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-8)、[两块候选板怎样做公平对照](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/13-9) | [9 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/13) |
-| 14 架构、仿真与验证 | 为每个模块分配职责和时限，用失败样例检验设计。 | [上下位机分工与时间预算](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-1)、[仿真、SIL 与 HIL](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-2)、[故障检测、降级与恢复](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-3)、[可观测性、回归与工程交付](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-4)、[让旧指令失效的两道检查](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-5)、[从仿真到实机的误差清单](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-6)、[从失败回放到下一版模型](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-7)、[把系统假设变成回归测试](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-8)、[用反例验证整条链路](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#unit/14-9) | [9 题](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#test/14) |
+| 01 编程与工程基础 | 把传感器读数变成有单位、可测试的程序。 | [Python 与时间序列](https://z-y-m-123.github.io/embodied-lab/#unit/1-1)、[C 的指针、数组与所有权](https://z-y-m-123.github.io/embodied-lab/#unit/1-2)、[C++ 对象生命周期与并发](https://z-y-m-123.github.io/embodied-lab/#unit/1-3)、[数据结构、构建与调试](https://z-y-m-123.github.io/embodied-lab/#unit/1-4)、[第一课 · 让小车停在目标前](https://z-y-m-123.github.io/embodied-lab/#unit/1-5)、[变量、循环与边界测试](https://z-y-m-123.github.io/embodied-lab/#unit/1-6)、[一帧数据在内存里长什么样](https://z-y-m-123.github.io/embodied-lab/#unit/1-7)、[用双端队列还原积压](https://z-y-m-123.github.io/embodied-lab/#unit/1-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/1) |
+| 02 数学与物理 | 从离散读数推算运动，识别误差和参照系。 | [微积分、离散化与力矩](https://z-y-m-123.github.io/embodied-lab/#unit/2-1)、[矩阵、坐标系与三维旋转](https://z-y-m-123.github.io/embodied-lab/#unit/2-2)、[概率、协方差与最小二乘](https://z-y-m-123.github.io/embodied-lab/#unit/2-3)、[采样、混叠与滤波](https://z-y-m-123.github.io/embodied-lab/#unit/2-4)、[从刻度到速度 · 单位检查](https://z-y-m-123.github.io/embodied-lab/#unit/2-5)、[向量与投影 · 朝前是哪边](https://z-y-m-123.github.io/embodied-lab/#unit/2-6)、[从运动反推动力需求](https://z-y-m-123.github.io/embodied-lab/#unit/2-7)、[从像素偏差估计横向误差](https://z-y-m-123.github.io/embodied-lab/#unit/2-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/2) |
+| 03 电子电路与测量 | 读懂电源、接口电平和测量链路。 | [电压、电流与供电预算](https://z-y-m-123.github.io/embodied-lab/#unit/3-1)、[逻辑电平与开漏输出](https://z-y-m-123.github.io/embodied-lab/#unit/3-2)、[模拟前端与 ADC](https://z-y-m-123.github.io/embodied-lab/#unit/3-3)、[原理图、PCB 与仪器](https://z-y-m-123.github.io/embodied-lab/#unit/3-4)、[从电阻分压到传感器读数](https://z-y-m-123.github.io/embodied-lab/#unit/3-5)、[供电瞬态与示波器触发](https://z-y-m-123.github.io/embodied-lab/#unit/3-6)、[减速器、编码器和回差](https://z-y-m-123.github.io/embodied-lab/#unit/3-7)、[用分流电阻读懂电流遥测](https://z-y-m-123.github.io/embodied-lab/#unit/3-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/3) |
+| 04 MCU 与外设 | 用硬件按时采集信号、传输数据和产生输出。 | [MCU、寄存器与启动过程](https://z-y-m-123.github.io/embodied-lab/#unit/4-1)、[GPIO、复用功能与中断](https://z-y-m-123.github.io/embodied-lab/#unit/4-2)、[定时器、PWM 与编码器](https://z-y-m-123.github.io/embodied-lab/#unit/4-3)、[ADC、DMA 与双缓冲](https://z-y-m-123.github.io/embodied-lab/#unit/4-4)、[从复位向量到第一行程序](https://z-y-m-123.github.io/embodied-lab/#unit/4-5)、[把外设驱动拆成状态机](https://z-y-m-123.github.io/embodied-lab/#unit/4-6)、[DMA 缓冲的所有权](https://z-y-m-123.github.io/embodied-lab/#unit/4-7)、[输入捕获与计数器回绕](https://z-y-m-123.github.io/embodied-lab/#unit/4-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/4) |
+| 05 实时操作系统 | 把工作分成有截止时间、能被测量的任务。 | [任务状态与抢占](https://z-y-m-123.github.io/embodied-lab/#unit/5-1)、[周期、抖动与截止时间](https://z-y-m-123.github.io/embodied-lab/#unit/5-2)、[队列、信号量与任务通知](https://z-y-m-123.github.io/embodied-lab/#unit/5-3)、[优先级反转与死锁](https://z-y-m-123.github.io/embodied-lab/#unit/5-4)、[周期任务为什么越跑越慢](https://z-y-m-123.github.io/embodied-lab/#unit/5-5)、[抢占和最坏响应时间](https://z-y-m-123.github.io/embodied-lab/#unit/5-6)、[排队还是覆盖旧值](https://z-y-m-123.github.io/embodied-lab/#unit/5-7)、[工作队列的队首阻塞](https://z-y-m-123.github.io/embodied-lab/#unit/5-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/5) |
+| 06 通信与系统互联 | 让设备知道数据属于谁、何时产生、还能不能用。 | [UART、RS-485 与吞吐预算](https://z-y-m-123.github.io/embodied-lab/#unit/6-1)、[I²C、SPI 与总线选型](https://z-y-m-123.github.io/embodied-lab/#unit/6-2)、[CAN 仲裁与总线负载](https://z-y-m-123.github.io/embodied-lab/#unit/6-3)、[帧格式、时间戳与过期命令](https://z-y-m-123.github.io/embodied-lab/#unit/6-4)、[TCP、UDP、DDS 与工业网络](https://z-y-m-123.github.io/embodied-lab/#unit/6-5)、[时钟偏差还是网络延迟](https://z-y-m-123.github.io/embodied-lab/#unit/6-6)、[序号回绕与断线重连](https://z-y-m-123.github.io/embodied-lab/#unit/6-7)、[分包、粘包与重新找帧头](https://z-y-m-123.github.io/embodied-lab/#unit/6-8)、[从时间戳分离链路和处理延迟](https://z-y-m-123.github.io/embodied-lab/#unit/6-9) | [9 题](https://z-y-m-123.github.io/embodied-lab/#test/6) |
+| 07 Linux 与上位机 | 把一次能运行的演示变成可复现的服务。 | [进程、线程与 IPC](https://z-y-m-123.github.io/embodied-lab/#unit/7-1)、[设备、驱动与权限](https://z-y-m-123.github.io/embodied-lab/#unit/7-2)、[服务启动、容器与交叉编译](https://z-y-m-123.github.io/embodied-lab/#unit/7-3)、[调度、缓存与性能分析](https://z-y-m-123.github.io/embodied-lab/#unit/7-4)、[BSP 和 Linux 启动链](https://z-y-m-123.github.io/embodied-lab/#unit/7-5)、[设备树如何让驱动找到硬件](https://z-y-m-123.github.io/embodied-lab/#unit/7-6)、[交叉编译和目标机调试](https://z-y-m-123.github.io/embodied-lab/#unit/7-7)、[相机缓冲为何越读越旧](https://z-y-m-123.github.io/embodied-lab/#unit/7-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/7) |
+| 08 ROS 2 中间件 | 把采集、估计和控制拆成能独立验证的节点。 | [节点、话题与消息类型](https://z-y-m-123.github.io/embodied-lab/#unit/8-1)、[Service、Action 与参数](https://z-y-m-123.github.io/embodied-lab/#unit/8-2)、[DDS、QoS 与旧帧](https://z-y-m-123.github.io/embodied-lab/#unit/8-3)、[Executor 与回调组](https://z-y-m-123.github.io/embodied-lab/#unit/8-4)、[TF2、URDF 与坐标链](https://z-y-m-123.github.io/embodied-lab/#unit/8-5)、[构建、启动、录包与生命周期](https://z-y-m-123.github.io/embodied-lab/#unit/8-6)、[有话题却没数据的排查顺序](https://z-y-m-123.github.io/embodied-lab/#unit/8-7)、[回调阻塞如何影响控制](https://z-y-m-123.github.io/embodied-lab/#unit/8-8)、[录包回放与 TF 时间对齐](https://z-y-m-123.github.io/embodied-lab/#unit/8-9)、[ROS 2 的期限、寿命和应用超时](https://z-y-m-123.github.io/embodied-lab/#unit/8-10) | [10 题](https://z-y-m-123.github.io/embodied-lab/#test/8) |
+| 09 机器人学与运动控制 | 把车体或末端的目标换成执行器指令，用反馈修正。 | [正逆运动学与雅可比矩阵](https://z-y-m-123.github.io/embodied-lab/#unit/9-1)、[差速、阿克曼与全向底盘](https://z-y-m-123.github.io/embodied-lab/#unit/9-2)、[PID、饱和与前馈](https://z-y-m-123.github.io/embodied-lab/#unit/9-3)、[驱动、级联控制与轨迹](https://z-y-m-123.github.io/embodied-lab/#unit/9-4)、[状态空间、LQR 与 MPC](https://z-y-m-123.github.io/embodied-lab/#unit/9-5)、[从编码器增量到里程计](https://z-y-m-123.github.io/embodied-lab/#unit/9-6)、[电机电流环与限幅](https://z-y-m-123.github.io/embodied-lab/#unit/9-7)、[辨识惯量和摩擦](https://z-y-m-123.github.io/embodied-lab/#unit/9-8)、[用轮径误差定位里程计偏差](https://z-y-m-123.github.io/embodied-lab/#unit/9-9) | [9 题](https://z-y-m-123.github.io/embodied-lab/#test/9) |
+| 10 感知与状态估计 | 区分传感器看见的量和机器人真正想知道的量。 | [相机模型、标定与深度](https://z-y-m-123.github.io/embodied-lab/#unit/10-1)、[检测、分割与跨帧跟踪](https://z-y-m-123.github.io/embodied-lab/#unit/10-2)、[IMU、编码器与滤波](https://z-y-m-123.github.io/embodied-lab/#unit/10-3)、[点云配准与 SLAM](https://z-y-m-123.github.io/embodied-lab/#unit/10-4)、[固定偏差怎样做隔离实验](https://z-y-m-123.github.io/embodied-lab/#unit/10-5)、[不确定性怎样改变融合权重](https://z-y-m-123.github.io/embodied-lab/#unit/10-6)、[SLAM 的回环为何会拉歪地图](https://z-y-m-123.github.io/embodied-lab/#unit/10-7)、[用正反向运动分离标定与滞后](https://z-y-m-123.github.io/embodied-lab/#unit/10-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/10) |
+| 11 规划、导航与决策 | 串起地图、路径、控制器与任务恢复。 | [地图、代价与可通行空间](https://z-y-m-123.github.io/embodied-lab/#unit/11-1)、[Dijkstra、A* 与采样规划](https://z-y-m-123.github.io/embodied-lab/#unit/11-2)、[全局路径、局部控制与重规划](https://z-y-m-123.github.io/embodied-lab/#unit/11-3)、[状态机、行为树与恢复](https://z-y-m-123.github.io/embodied-lab/#unit/11-4)、[从车宽到可通行空间](https://z-y-m-123.github.io/embodied-lab/#unit/11-5)、[延迟怎样进入停车距离](https://z-y-m-123.github.io/embodied-lab/#unit/11-6)、[恢复行为何时应该停止](https://z-y-m-123.github.io/embodied-lab/#unit/11-7)、[局部规划要预留多少反应时间](https://z-y-m-123.github.io/embodied-lab/#unit/11-8) | [8 题](https://z-y-m-123.github.io/embodied-lab/#test/11) |
+| 12 AI 与具身学习 | 从示范、奖励和语言中学习动作，并检验泛化。 | [张量、监督学习与泛化](https://z-y-m-123.github.io/embodied-lab/#unit/12-1)、[模仿学习、行为克隆与 ACT](https://z-y-m-123.github.io/embodied-lab/#unit/12-2)、[强化学习与仿真迁移](https://z-y-m-123.github.io/embodied-lab/#unit/12-3)、[VLM、VLA 与世界模型](https://z-y-m-123.github.io/embodied-lab/#unit/12-4)、[张量、损失与梯度更新](https://z-y-m-123.github.io/embodied-lab/#unit/12-5)、[构建示范集与防止数据泄漏](https://z-y-m-123.github.io/embodied-lab/#unit/12-6)、[VLA 如何输出一段动作](https://z-y-m-123.github.io/embodied-lab/#unit/12-7)、[奖励设计与策略漏洞](https://z-y-m-123.github.io/embodied-lab/#unit/12-8)、[世界模型与多步预测误差](https://z-y-m-123.github.io/embodied-lab/#unit/12-9)、[逐类评测与长尾失败](https://z-y-m-123.github.io/embodied-lab/#unit/12-10) | [10 题](https://z-y-m-123.github.io/embodied-lab/#test/12) |
+| 13 边缘计算与部署 | 按真实负载选板，把时间和内存花在有效计算上。 | [CPU、GPU、NPU 与选板](https://z-y-m-123.github.io/embodied-lab/#unit/13-1)、[模型导出、量化与正确性](https://z-y-m-123.github.io/embodied-lab/#unit/13-2)、[吞吐量、排队与尾延迟](https://z-y-m-123.github.io/embodied-lab/#unit/13-3)、[内存、功耗与持续性能](https://z-y-m-123.github.io/embodied-lab/#unit/13-4)、[没买板怎样估算算力](https://z-y-m-123.github.io/embodied-lab/#unit/13-5)、[异构计算的数据搬运](https://z-y-m-123.github.io/embodied-lab/#unit/13-6)、[量化误差怎样影响动作](https://z-y-m-123.github.io/embodied-lab/#unit/13-7)、[尾延迟与持续压测](https://z-y-m-123.github.io/embodied-lab/#unit/13-8)、[两块候选板怎样做公平对照](https://z-y-m-123.github.io/embodied-lab/#unit/13-9) | [9 题](https://z-y-m-123.github.io/embodied-lab/#test/13) |
+| 14 架构、仿真与验证 | 为每个模块分配职责和时限，用失败样例检验设计。 | [上下位机分工与时间预算](https://z-y-m-123.github.io/embodied-lab/#unit/14-1)、[仿真、SIL 与 HIL](https://z-y-m-123.github.io/embodied-lab/#unit/14-2)、[故障检测、降级与恢复](https://z-y-m-123.github.io/embodied-lab/#unit/14-3)、[可观测性、回归与工程交付](https://z-y-m-123.github.io/embodied-lab/#unit/14-4)、[让旧指令失效的两道检查](https://z-y-m-123.github.io/embodied-lab/#unit/14-5)、[从仿真到实机的误差清单](https://z-y-m-123.github.io/embodied-lab/#unit/14-6)、[从失败回放到下一版模型](https://z-y-m-123.github.io/embodied-lab/#unit/14-7)、[把系统假设变成回归测试](https://z-y-m-123.github.io/embodied-lab/#unit/14-8)、[用反例验证整条链路](https://z-y-m-123.github.io/embodied-lab/#unit/14-9) | [9 题](https://z-y-m-123.github.io/embodied-lab/#test/14) |
 
 ## 按基础选入口
 
@@ -305,7 +305,7 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 ## 从运行示例到独立判断
 
 1. **先算再看图。** 单线程每帧 50 ms，每秒最多处理 20 帧。30 帧/秒持续 10 秒，约有 100 帧未处理。若按顺序处理，此时刚完成的图像大约来自 3.33 秒前。只保留最新待处理帧可减少陈旧数据，但会丢帧。真正的跟踪还要关联同一物体在不同帧的身份。
-2. **做一个不用板子的实验。** 进入[帧积压实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#lab)，把耗时调成 25、50、100 ms。每次先预测再看结果。写一个十行以内的 Python 程序计算积压量，再对照网页。完成后，试着解释“积压 100 帧”和“画面旧了几秒”的区别。
+2. **做一个不用板子的实验。** 进入[帧积压实验](https://z-y-m-123.github.io/embodied-lab/#lab)，把耗时调成 25、50、100 ms。每次先预测再看结果。写一个十行以内的 Python 程序计算积压量，再对照网页。完成后，试着解释“积压 100 帧”和“画面旧了几秒”的区别。
 3. **在 ROS 2 里找证据。** 启动示例发布和订阅节点。用 `ros2 node list`、`ros2 topic list`、`ros2 topic info /chatter`、`ros2 topic hz /chatter` 查看通信关系与实际接收频率。若话题不同，替换为列表中的名称。调整发布周期并比较测量值。记录一张节点、话题和消息类型表。
 4. **模拟故障。** 上位机卡顿 100 ms 相当于 20 个 5 ms 控制周期。用软件模拟编号、有效期和心跳，主动延迟一条命令。拒绝失效指令并记录原因，断连后转入预先定义的故障状态。未同步时钟的两端不能直接相减估算单向延迟。
 5. **区分感知和执行。** 先用已知桌面点检查视觉估计，再绕开视觉测末端实际位置。若给定坐标也偏，检查基座、工具中心点、运动学和跟踪误差。若给定坐标准确、视觉估计偏，优先检查相机映射。用独立参考测量，不用同一套待验证的视觉结果自证。
@@ -351,7 +351,7 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 
 假设两根连杆分别长 120 mm 和 80 mm，基座在原点。第一关节相对水平正方向转动，第二关节相对第一根杆转动。先忽略机械限位、碰撞和杆件厚度。完全折叠时最短距离为 40 mm，伸直时最长距离为 200 mm。
 
-**在[实验室](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#lab)里先预测，再试一下。** 保持 Y 为 0，把 X 依次调到 100、200、20 和 220 mm。在 100 mm 处切换肘部构型，观察哪一个点始终不动。试着解释另三个位置为什么只剩一种构型或完全够不到。
+**在[实验室](https://z-y-m-123.github.io/embodied-lab/#lab)里先预测，再试一下。** 保持 Y 为 0，把 X 依次调到 100、200、20 和 220 mm。在 100 mm 处切换肘部构型，观察哪一个点始终不动。试着解释另三个位置为什么只剩一种构型或完全够不到。
 
 ## 步骤 1　由角度算位置
 

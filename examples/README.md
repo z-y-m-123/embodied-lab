@@ -24,7 +24,7 @@
 
 ## 从一帧图像追到控制器
 
-在仓库根目录运行 [frame_trace.py](frame_trace.py)，对照[在线逐帧实验](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#trace)。
+在仓库根目录运行 [frame_trace.py](frame_trace.py)，对照[在线逐帧实验](https://z-y-m-123.github.io/embodied-lab/#trace)。
 
 ```bash
 python3 examples/frame_trace.py --hz 30 --cost 50 --ttl 100 --outage 0
@@ -61,7 +61,7 @@ idf.py build
 - 电脑版测试使用模拟接口与宿主机编译器，不能验证 HAL 工程配置、固件时序、PCB 规则或硬件接线。实物证据需记录测点、单位、仪器设置和失败对照。
 ## 不接板的工程实训
 
-在仓库根目录运行 `python3 examples/workshop.py`。打印的结果与[工程台](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio)采用相同理想假设。先遮住结果预测，再做三次单变量修改。
+在仓库根目录运行 `python3 examples/workshop.py`。打印的结果与[工程台](https://z-y-m-123.github.io/embodied-lab/#studio)采用相同理想假设。先遮住结果预测，再做三次单变量修改。
 
 1. 为 led_ma 传入 2000 Ω。保持推挽、写高、接地，比较电流与 1000 Ω 的结果。
 2. 把 pulse_us 的 ARR 从 999 改为 499，CCR 保持 250。用高电平时间除以周期，解释为什么亮度会变化。
