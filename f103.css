@@ -25,4 +25,38 @@
 .fDots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:350px;margin:0 auto;text-align:center}
 .fDots button{display:block;width:100%;aspect-ratio:1;margin-bottom:4px;background:var(--soft);border:1px solid var(--rim);border-radius:5px;cursor:pointer;padding:0;min-height:0}
 .fDots button[aria-pressed=true]{background:var(--link)}
+.fGuide{max-width:920px;margin:16px 0;padding:0;background:var(--surface);border:1px solid var(--rim);border-radius:16px;overflow:hidden;color:var(--type)}
+.fGuide>summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:15px 20px;list-style:none;font-weight:600;color:var(--type)}
+.fGuide>summary::-webkit-details-marker{display:none}
+.fGuide>summary::before{content:"▸";flex:none;color:var(--link);font-size:1.05em;line-height:1;transition:transform .15s ease}
+.fGuide[open]>summary::before{transform:rotate(90deg)}
+.fGuideTitle{font-size:1rem;font-weight:650}
+.fGuideSub{margin-left:auto;color:var(--quiet);font-size:.87rem;font-weight:500}
+.fGuideBody{padding:0 20px 16px}
+.fGuideTabs{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;margin:0 0 12px;padding:4px;border-radius:12px;background:var(--soft)}
+.fGuideTab{display:inline-flex;align-items:baseline;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;color:var(--quiet);font-size:.94rem;font-weight:600;line-height:1.4;text-align:left}
+.fGuideTab small{font-size:.77rem;font-weight:500;opacity:.8}
+.fGuideTab[aria-selected=true]{background:var(--surface);color:var(--link);box-shadow:0 1px 4px #10203e18}
+.fGuideTab:hover{color:var(--link)}
+.fGuidePane[hidden]{display:none}
+.fGuideLead{margin:0 0 10px;color:var(--quiet);font-size:.92rem;line-height:1.8}
+.fGuideLead b{color:var(--type);font-weight:650;margin-right:.45em}
+.fGuideList>.edLine:first-child,.fGuideGroups>div:first-child,.fGuideRows>div:first-child{border-top:1px solid var(--rim)}
+.fGuideList .edLine{padding:11px 0}
+.fGuideGroups>div,.fGuideRows>div{padding:11px 0;border-top:1px solid var(--rim)}
+.fGuideGroups b,.fGuideRows b{display:block;margin-bottom:6px;color:var(--type);font-size:.94rem;font-weight:650;line-height:1.65}
+.fGuideChips{display:flex;flex-wrap:wrap;gap:6px 8px}
+.fGuideChips a{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--soft);color:var(--link);font-size:.88rem;line-height:1.7;text-decoration:none;overflow-wrap:anywhere}
+.fGuideChips a:hover{background:color-mix(in srgb,var(--accent) 12%,var(--surface));text-decoration:underline}
 @media(max-width:680px){.fBanner{display:block}.fBanner aside{margin:12px 0}.fPage .ptPanel{padding:12px}.fLine li{font-size:.86em}.fNav{display:grid}.fRead,.fCtx{padding:12px}.fIndex .ptTwig{margin:0 10px 12px 18px}.fIndex .ptTwig b{font-size:.93rem}.fPage .benchCard{padding:12px}.fPage .ptRow{gap:8px}}
+@media(max-width:680px){
+ .fGuide>summary{padding:13px 14px}
+ .fGuideSub{flex-basis:100%;margin-left:0;padding-left:22px;font-size:.82rem}
+ .fGuideBody{padding:0 12px 14px}
+ .fGuideTabs{width:100%;flex-wrap:nowrap;gap:2px;padding:3px}
+ .fGuideTab{flex:1 1 0;min-width:0;padding:8px 6px}
+ .fGuideTab small{display:none}
+ .fGuideLead{font-size:.9rem}
+ .fGuideGroups b,.fGuideRows b{font-size:.92rem}
+ .fGuideChips a{font-size:.86rem;padding:3px 8px}
+}

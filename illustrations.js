@@ -393,7 +393,12 @@ function smPicture(id){
  <div class="viResult">${smPicBody(id,i)}</div>
  <div class="viPrompt"><b>${q}</b><p>${tryIt}</p><details><summary>想好后，展开核对</summary><p>${proof}</p></details></div></section>`
 }
-function smAtlas(){
- return `<details class="fRead"><summary>看图学 STM32　·　按现象找实验</summary>
- ${[['电路与引脚','read rails swdebug blink adc impedance'],['波形与测量','irq clock counting pwm capture quad bridge servolimit'],['通信与采集','dma uart packet i2c spi nor imu oled canfilter'],['程序与控制','bootstack rtc rtosport notify guard wear rollback handoff route latency']].map(([title,ids])=>`<div><b>${title}</b>${ids.split(' ').map(id=>`<a href="#stm32/${id}">${stmPictures.figs[stmPictures.topics[id][0]].title} →</a>`).join('')}</div>`).join('')}</details>`
+const smAtlasGroups=[
+ ['电路与引脚','read rails swdebug blink adc impedance'],
+ ['波形与测量','irq clock counting pwm capture quad bridge servolimit'],
+ ['通信与采集','dma uart packet i2c spi nor imu oled canfilter'],
+ ['程序与控制','bootstack rtc rtosport notify guard wear rollback handoff route latency']
+];
+function smAtlasBody(){
+ return `<div class="fGuideGroups">${smAtlasGroups.map(([title,ids])=>`<div><b>${title}</b><div class="fGuideChips">${ids.split(' ').map(id=>`<a href="#stm32/${id}">${stmPictures.figs[stmPictures.topics[id][0]].title}</a>`).join('')}</div></div>`).join('')}</div>`
 }

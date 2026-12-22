@@ -552,6 +552,10 @@ console.log('OK: 48 pin positions, port and peripheral lookup, diagrams, shared 
 const beforeF=JSON.parse(saved), newRows=JSON.parse(run('JSON.stringify(fLessons)'));
 const orderF=Array.from(run('fOrder')), startF=showRoute('stm32');
 assert.equal(orderF.length,new Set(orderF).size);
+assert.equal((startF.match(/class="fGuide"/g)||[]).length,1,'single STM32 guide hub');
+assert.equal((startF.match(/role="tab"/g)||[]).length,3,'three STM32 guide tabs');
+for(const text of ['STM32 学习导航','波特律动','看图找课','按现象找实验','按《STM32笔记》页码找课','讲义页码'])assert.ok(startF.includes(text),text);
+assert.doesNotMatch(startF,/class="fRead"|class="cnGuide"/,'STM32 guide tabs replace separate guide accordions');
 assert.deepEqual([...orderF].sort(),[...units.slice(0,-3).map(r=>r[0]),...newRows.map(t=>t.id)].sort());
 assert.ok(run('fReading.every(r=>r.ids.every(k=>fOrder.includes(k)))'));
 assert.ok(orderF.every(id=>startF.includes('#stm32/'+id)));

@@ -39,7 +39,7 @@ function fIndex(){
  <div class="edActions"><a class="edBtn filled" href="#stm32/${next}">${count===0?'从第一课开始':count===fOrder.length?'回顾第一课':'继续第 '+two(fOrder.indexOf(next)+1)+' 课'}</a><a class="edBtn" href="#stm32/cube">安装与建工程</a></div></div>
  <aside><span>知识题已答对</span><b>${count} <small>/ ${fOrder.length} 课</small></b><progress max="${fOrder.length}" value="${count}"></progress><span>实操另存证据，答对不等于上板成功</span></aside></div>
  <div class="kitLinks"><a href="#start/print">先学 C 语言</a><a href="#start/path">先学电路</a><a href="#stm32/pins">配脚练习</a><a href="#resources">中文资料</a><a href="#stm32/schematic">嘉立创画板</a><a href="#tests">错题与复习</a><a href="#notes">我的笔记</a></div>
- ${mkIndex("mcu")}${smAtlas()}${fLibrary()}<div class="ptTree">${rows}</div>
+ ${fGuide()}<div class="ptTree">${rows}</div>
  <h2>再动手一次</h2><div class="kitLinks">${bonus}</div>
  <h2>Arduino 对照课</h2><div class="kitLinks">${smRows.filter(r=>!fOrder.includes(r[0])).map(r=>`<a href="#stm32/${r[0]}">${r[1]}</a>`).join('')}<a href="#electronics">ESP32-S3 实验</a></div></section>`
 }
@@ -154,9 +154,45 @@ const fReading=[
  ['108–118','MPU6050 与寄存器读写','imu'],
  ['119–123','SPI 与 W25Q64','spi spimode nor']
 ].map(([pages,name,ids])=>({pages,name,ids:ids.split(' ')}));
-function fLibrary(){
- return `<details class="fRead"><summary>按《STM32笔记》页码找课　·　123 页对照</summary><p>按 PDF 页序查对应主题。讲义常用标准外设库，网站用 CubeF1 HAL。实验采用本站板型和引脚，拓展内容由本站补充。</p>
- ${fReading.map(r=>`<div><b>${r.pages} 页　${r.name}</b>${r.ids.map(id=>`<a href="#stm32/${id}">${safe(fName(id))} →</a>`).join('')}</div>`).join('')}</details>`
+function fLibraryBody(){
+ return `<div class="fGuideRows">${fReading.map(r=>`<div><b>${r.pages} 页　${r.name}</b><div class="fGuideChips">${r.ids.map(id=>`<a href="#stm32/${id}">${safe(fName(id))}</a>`).join('')}</div></div>`).join('')}</div>`
+}
+function fGuideTab(key){
+ const root=$('#fGuide');if(!root)return;
+ root.querySelectorAll('.fGuideTab').forEach(tab=>{
+  const on=tab.getAttribute('data-guide')===key;
+  tab.setAttribute('aria-selected',on?'true':'false');tab.tabIndex=on?0:-1;
+ });
+ root.querySelectorAll('.fGuidePane').forEach(pane=>{pane.hidden=pane.getAttribute('data-guide')!==key});
+}
+function fGuideKey(event,key){
+ const keys=['make','pic','book'],i=keys.indexOf(key);
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+ event.preventDefault();
+ const next=event.key==='Home'?keys[0]:event.key==='End'?keys[keys.length-1]:keys[(i+(event.key==='ArrowRight'?1:keys.length-1))%keys.length];
+ fGuideTab(next);
+ const tab=document.getElementById?document.getElementById('fGuide-'+next):$('#fGuide-'+next);
+ if(tab&&tab.focus)tab.focus();
+}
+function fGuide(){
+ const tabs=[['make','波特律动','3 节实操'],['pic','看图找课','按现象'],['book','讲义页码','123 页']];
+ return `<details class="fGuide" id="fGuide">
+ <summary><span class="fGuideTitle">STM32 学习导航</span><span class="fGuideSub">波特律动实操 · 看图找课 · 讲义页码</span></summary>
+ <div class="fGuideBody">
+  <div class="fGuideTabs" role="tablist" aria-label="STM32 找课方式">${tabs.map(([key,label,meta],i)=>`<button type="button" role="tab" class="fGuideTab" id="fGuide-${key}" data-guide="${key}" aria-controls="fGuidePane-${key}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" onclick="fGuideTab('${key}')" onkeydown="fGuideKey(event,'${key}')">${label}<small>${meta}</small></button>`).join('')}</div>
+  <div class="fGuidePane" id="fGuidePane-make" role="tabpanel" aria-labelledby="fGuide-make" data-guide="make">
+   <p class="fGuideLead"><b>波特律动 · STM32 · 3 节实操</b>先对照板型、时钟、引脚和有效电平；学习板绿灯在 PA7，本站用 PB0 外接灯。</p>
+   <div class="fGuideList">${mkIndexList('mcu')}</div>
+  </div>
+  <div class="fGuidePane" id="fGuidePane-pic" role="tabpanel" aria-labelledby="fGuide-pic" data-guide="pic" hidden>
+   <p class="fGuideLead"><b>看图学 STM32 · 按现象找实验</b>按现象、波形或外设找课，直达带交互图的实验。</p>
+   ${smAtlasBody()}
+  </div>
+  <div class="fGuidePane" id="fGuidePane-book" role="tabpanel" aria-labelledby="fGuide-book" data-guide="book" hidden>
+   <p class="fGuideLead"><b>按《STM32笔记》页码找课 · 123 页对照</b>按 PDF 页序查对应主题。讲义常用标准外设库，网站用 CubeF1 HAL。实验采用本站板型和引脚，拓展内容由本站补充。</p>
+   ${fLibraryBody()}
+  </div>
+ </div></details>`
 }
 const fTips={
  uses:'找一颗传感器，顺着图纸写出信号进哪一脚、哪个外设保存数据、CPU 从哪里读。把电机电流路径另画一条线。',

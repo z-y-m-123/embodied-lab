@@ -173,9 +173,13 @@ function mkRelated(id){
 }
 function mkGet(id){return mkLessons.find(t=>t.id===id)}
 function mkStatus(id){const x=state.makeV1?.[id];return x?.ok?(x.report?'已答对 · 有记录':'已答对'):x?.ok===false?'待复习':''}
-function mkIndex(area){
+function mkIndexList(area){
  const rows=mkLessons.filter(t=>t.area===area);
- return `<details class="cnGuide"><summary>${mkTracks[area]} · ${rows.length} 节实操</summary>${edList(rows.map(t=>['make/'+t.id,t.title,mkStatus(t.id)||t.goal]))}</details>`
+ return edList(rows.map(t=>['make/'+t.id,t.title,mkStatus(t.id)||t.goal]))
+}
+function mkIndex(area){
+ const count=mkLessons.filter(t=>t.area===area).length;
+ return `<details class="cnGuide"><summary>${mkTracks[area]} · ${count} 节实操</summary>${mkIndexList(area)}</details>`
 }
 function mkReview(){return `<div class="kitLinks"><a href="#make">画板、装配与固件 · ${mkLessons.filter(t=>state.makeV1?.[t.id]?.ok).length} / ${mkLessons.length}</a>${mkLessons.filter(t=>mkStatus(t.id)==='待复习').map(t=>`<a href="#make/${t.id}">重测 · ${t.title}</a>`).join('')}</div>`}
 // Dimensions in millimetres. The left hole stays aligned when changing pitch.
