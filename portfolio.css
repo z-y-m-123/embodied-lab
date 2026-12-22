@@ -291,3 +291,121 @@
  .archPortfolio-page *{transition:none!important}
 }
 html[data-motion="2"] .archPortfolio-page *{transition:none!important}
+
+/* ---------- 使用指南：读懂档案 / 补齐证据 / 自检 / 作品卡模板 ---------- */
+.archPortfolio-note a{color:var(--link);font-weight:650}
+.archPortfolio-note a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.archPortfolio-readGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px;align-items:stretch;min-width:0}
+.archPortfolio-readCard{min-width:0;padding:15px 17px;border:1px solid var(--rim);border-radius:16px;background:var(--surface)}
+.archPortfolio-readCard h3{margin:0 0 8px;color:var(--type);font-size:.96rem;font-weight:750;line-height:1.5}
+.archPortfolio-readList{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.archPortfolio-readList li{color:var(--quiet);font-size:.85rem;line-height:1.78;overflow-wrap:anywhere}
+.archPortfolio-readList li::marker{color:var(--link);font-weight:700}
+.archPortfolio-readList b{color:var(--type);font-weight:650}
+.archPortfolio-levelList{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.archPortfolio-levelItem{min-width:0;padding:7px 0;border-top:1px dashed var(--rim)}
+.archPortfolio-levelItem:first-child{border-top:0;padding-top:0}
+.archPortfolio-levelItem:last-child{padding-bottom:0}
+.archPortfolio-levelHead{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;margin-bottom:2px}
+.archPortfolio-levelHead b{color:var(--type);font-size:.87rem;font-weight:700;line-height:1.6}
+.archPortfolio-levelBody{display:grid;gap:1px;min-width:0}
+.archPortfolio-levelBody span{display:block;color:var(--quiet);font-size:.82rem;line-height:1.72;overflow-wrap:anywhere}
+.archPortfolio-levelBody em{font-style:normal;font-weight:650;color:var(--type);margin-right:5px}
+
+.archPortfolio-fillGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.archPortfolio-fillCard{
+ display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px 16px 15px;
+ border:1px solid var(--rim);border-top:3px solid color-mix(in srgb,var(--archPortfolio-tone,var(--link)) 55%,var(--rim));
+ border-radius:15px;background:var(--surface);
+}
+.archPortfolio-fillCard[data-level="E1"]{--archPortfolio-tone:var(--archPortfolio-e1)}
+.archPortfolio-fillCard[data-level="E2"]{--archPortfolio-tone:var(--archPortfolio-e2)}
+.archPortfolio-fillCard[data-level="E3"]{--archPortfolio-tone:var(--archPortfolio-e3)}
+.archPortfolio-fillHead{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
+.archPortfolio-fillCard h3{margin:0;color:var(--type);font-size:.98rem;font-weight:750;line-height:1.5;overflow-wrap:anywhere}
+.archPortfolio-fillGoal{margin:0;color:var(--quiet);font-size:.83rem;line-height:1.7;overflow-wrap:anywhere}
+.archPortfolio-fillCard ul{margin:0;padding-left:1.1em;display:grid;gap:5px;flex:1}
+.archPortfolio-fillCard li{color:var(--quiet);font-size:.82rem;line-height:1.76;overflow-wrap:anywhere}
+.archPortfolio-fillCard li::marker{color:var(--link)}
+.archPortfolio-fillCard li b{color:var(--type);font-weight:650}
+.archPortfolio-fillLinks{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:1px;padding-top:9px;border-top:1px dashed var(--rim)}
+.archPortfolio-fillLinks a{color:var(--link);font-size:.82rem;font-weight:650;line-height:1.7;overflow-wrap:anywhere}
+.archPortfolio-fillLinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.archPortfolio-fillE0{
+ display:flex;align-items:flex-start;flex-wrap:wrap;gap:7px;min-width:0;
+ margin-top:11px;padding:10px 13px;border:1px dashed var(--rim);border-radius:12px;background:var(--surface);
+ color:var(--quiet);font-size:.83rem;line-height:1.75;overflow-wrap:anywhere;
+}
+.archPortfolio-fillE0>span:last-child{flex:1;min-width:min(100%,220px)}
+.archPortfolio-fillE0 b{color:var(--type);font-weight:650}
+
+.archPortfolio-checkGrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.88fr);gap:12px;align-items:start;min-width:0}
+.archPortfolio-checkCard{min-width:0;padding:15px 17px;border:1px solid var(--rim);border-radius:16px;background:var(--surface)}
+.archPortfolio-checkCard h3{margin:0 0 8px;color:var(--type);font-size:.96rem;font-weight:750;line-height:1.5}
+.archPortfolio-checkList{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.archPortfolio-checkList li{display:flex;align-items:flex-start;gap:8px;min-width:0;color:var(--quiet);font-size:.85rem;line-height:1.75;overflow-wrap:anywhere}
+.archPortfolio-checkList li>span:last-child{flex:1;min-width:0}
+.archPortfolio-checkList li b{color:var(--type);font-weight:650}
+.archPortfolio-checkBox{
+ flex:none;width:13px;height:13px;margin-top:4px;
+ border:1.5px solid color-mix(in srgb,var(--link) 55%,var(--rim));border-radius:3px;background:var(--surface);
+}
+.archPortfolio-exportCheck{background:linear-gradient(150deg,var(--soft),var(--surface))}
+.archPortfolio-exportActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.archPortfolio-exportActions .edBtn{
+ flex:0 1 auto;min-width:0;max-width:100%;min-height:40px;height:auto;
+ padding:8px 13px;font-size:.85rem;line-height:1.4;white-space:normal;text-align:center;
+}
+.archPortfolio-exportNote{margin:9px 0 0;color:var(--quiet);font-size:.78rem;line-height:1.7;overflow-wrap:anywhere}
+
+.archPortfolio-template{margin-top:12px;min-width:0;overflow:hidden;border:1px solid var(--rim);border-radius:16px;background:var(--surface)}
+.archPortfolio-template>summary{
+ display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:13px 17px;
+ cursor:pointer;list-style:none;color:var(--type);user-select:none;
+}
+.archPortfolio-template>summary::-webkit-details-marker{display:none}
+.archPortfolio-template>summary:before{
+ content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;
+ width:20px;height:20px;border:1px solid var(--rim);border-radius:6px;background:var(--soft);
+ color:var(--link);font:700 .9rem/1 ui-monospace,Consolas,monospace;
+}
+.archPortfolio-template[open]>summary:before{content:"−"}
+.archPortfolio-template>summary:hover{background:var(--soft)}
+.archPortfolio-template>summary:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.archPortfolio-templateTitle{color:var(--type);font-size:.93rem;font-weight:700;line-height:1.6}
+.archPortfolio-templateHint{color:var(--quiet);font-size:.78rem;line-height:1.6;overflow-wrap:anywhere}
+.archPortfolio-templateBody{padding:2px 17px 16px;border-top:1px dashed var(--rim)}
+.archPortfolio-templateIntro{margin:10px 0;color:var(--quiet);font-size:.84rem;line-height:1.75;overflow-wrap:anywhere}
+.archPortfolio-templateIntro a{color:var(--link);font-weight:650}
+.archPortfolio-templateIntro a:hover{text-decoration:underline;text-underline-offset:4px}
+.archPortfolio-templateGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.archPortfolio-templateCol{min-width:0}
+.archPortfolio-templateCol h3{margin:0 0 6px;color:var(--type);font-size:.86rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.archPortfolio-templateCol h3 span{color:var(--quiet);font-weight:500;font-size:.78rem}
+.archPortfolio-templateBlock{
+ margin:0;padding:11px 12px;max-width:100%;min-width:0;
+ border:1px solid var(--rim);border-radius:11px;background:var(--paper);color:var(--type);
+ font:600 .78rem/1.85 ui-monospace,Consolas,"Cascadia Mono","Microsoft Yahei",monospace;
+ white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+.archPortfolio-templateFoot{margin:10px 0 0;color:var(--quiet);font-size:.79rem;line-height:1.7;overflow-wrap:anywhere}
+
+@media(max-width:900px){
+ .archPortfolio-fillGrid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+ .archPortfolio-readGrid,.archPortfolio-checkGrid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .archPortfolio-templateGrid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .archPortfolio-readCard,.archPortfolio-fillCard,.archPortfolio-checkCard{padding:12px 13px}
+ .archPortfolio-fillCard{gap:6px}
+ .archPortfolio-fillCard ul{gap:4px}
+ .archPortfolio-template>summary{padding:11px 13px}
+ .archPortfolio-templateBody{padding:2px 13px 13px}
+ .archPortfolio-templateBlock{font-size:.76rem;line-height:1.8;padding:10px 10px}
+ .archPortfolio-exportActions .edBtn{flex:1 1 auto}
+}

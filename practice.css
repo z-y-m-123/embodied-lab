@@ -221,6 +221,86 @@ html body #app .archPractice-root .archPractice-cmdWrap pre.archPractice-cmd:foc
 .archPractice-next h2{font-size:clamp(1.3rem,2.1vw,1.62rem);line-height:1.35;letter-spacing:-.025em;font-weight:750;color:var(--ap-ink);margin:0 0 4px}
 .archPractice-next p{margin:0;font-size:.89rem;line-height:1.75;color:var(--ap-mut)}
 
+/* 怎么用实践中心 */
+.archPractice-howto{margin-bottom:30px}
+.archPractice-howtoList{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.archPractice-howtoItem{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:12px 13px;background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:14px}
+.archPractice-howtoNo{flex:none;margin-top:1px;padding:2px 7px;border-radius:8px;border:1px solid var(--ap-line);background:var(--ap-soft);color:var(--ap-link);font:700 .74rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.archPractice-howtoItem>div{min-width:0}
+.archPractice-howtoItem b{display:block;margin:0 0 3px;font-size:.92rem;font-weight:700;line-height:1.55;color:var(--ap-ink)}
+.archPractice-howtoItem p{margin:0;font-size:.83rem;line-height:1.76;color:var(--ap-mut);min-width:0}
+.archPractice-howtoFoot{margin:11px 0 0;padding:9px 12px;border-radius:11px;border:1px solid var(--ap-line);background:var(--ap-soft);font-size:.83rem;line-height:1.76;color:var(--ap-mut);min-width:0}
+.archPractice-howtoFoot b{color:var(--ap-ink);font-weight:700}
+
+/* 卡片内展开：做完应看到 / 常见失败 */
+.archPractice-more{margin:0;min-width:0}
+.archPractice-moreSummary{display:flex;align-items:center;gap:5px;margin:0;padding:4px 0 2px;list-style:none;cursor:pointer;font-size:.75rem;font-weight:650;line-height:1.6;color:var(--ap-link);min-width:0;user-select:none}
+.archPractice-moreSummary::-webkit-details-marker{display:none}
+.archPractice-moreSummary::before{content:"▸";flex:none;font-size:.68rem;line-height:1;color:var(--ap-link);transition:transform .15s}
+.archPractice-more[open]>.archPractice-moreSummary::before{transform:rotate(90deg)}
+.archPractice-moreSummary:focus-visible{outline:2px solid var(--ap-link);outline-offset:2px;border-radius:6px}
+.archPractice-moreBody{display:grid;gap:5px;margin-top:4px;padding:7px 9px;border-radius:9px;border:1px solid var(--ap-line);background:var(--ap-soft);min-width:0}
+.archPractice-moreLine{margin:0;font-size:.79rem;line-height:1.74;color:var(--ap-mut);min-width:0;overflow-wrap:anywhere}
+.archPractice-moreLine b{display:block;margin-bottom:1px;font-size:.7rem;font-weight:700;letter-spacing:.02em;color:var(--ap-ink)}
+
+/* 子区块标题（验收示例 / 外站练习任务） */
+.archPractice-subHead{display:flex;flex-direction:column;gap:4px;margin:0 0 11px;min-width:0}
+.archPractice-subHead h3{margin:3px 0 0;font-size:1.12rem;line-height:1.45;font-weight:750;letter-spacing:-.015em;color:var(--ap-ink);text-wrap:balance}
+.archPractice-subHead p{margin:0;font-size:.86rem;line-height:1.78;color:var(--ap-mut);max-width:74em;min-width:0}
+
+/* 验收示例 */
+.archPractice-examplesWrap{margin:24px 0 0;padding-top:18px;border-top:1px dashed var(--ap-line);min-width:0;scroll-margin-top:16px}
+.archPractice-examples{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.archPractice-example{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px 15px;background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:15px;box-shadow:0 2px 8px rgba(16,32,63,.03)}
+.archPractice-exampleHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
+.archPractice-exampleHead .archPractice-cardTop{flex:1 1 auto}
+.archPractice-example h3{margin:0;font-size:1.02rem;line-height:1.5;font-weight:700;color:var(--ap-ink)}
+.archPractice-exampleHeading{margin:0;font-size:.86rem;line-height:1.7;font-weight:650;color:var(--ap-link);min-width:0;overflow-wrap:anywhere}
+.archPractice-examplePre{margin:0;font-size:.81rem;line-height:1.74;color:var(--ap-mut);min-width:0;overflow-wrap:anywhere}
+.archPractice-examplePre b,.archPractice-exampleNote b{display:inline-block;margin-right:6px;padding:0 5px;border-radius:5px;border:1px solid var(--ap-line);background:var(--ap-soft);font-size:.71rem;font-weight:700;letter-spacing:.02em;line-height:1.7;color:var(--ap-ink);vertical-align:1px}
+.archPractice-exampleSample{display:flex;flex-direction:column;gap:4px;min-width:0}
+.archPractice-exampleSample>span{font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--ap-mut)}
+html body #app .archPractice-root .archPractice-example pre.archPractice-sample{
+ margin:0;width:100%;max-width:100%;padding:9px 11px;overflow-x:auto;overscroll-behavior-x:contain;
+ background:var(--ap-soft);color:var(--ap-ink);border:1px solid var(--ap-line);border-radius:10px;
+ font:500 .78rem/1.75 ui-monospace,Consolas,"Cascadia Mono","Microsoft Yahei",monospace;
+ white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;tab-size:2;scrollbar-width:thin;
+}
+html body #app .archPractice-root .archPractice-example pre.archPractice-sample code{font:inherit;color:inherit;background:transparent;border:0;padding:0;white-space:inherit;overflow-wrap:inherit;word-break:inherit}
+.archPractice-exampleRows{display:grid;gap:6px;margin:0;min-width:0}
+.archPractice-exampleRow{display:grid;grid-template-columns:4.7em minmax(0,1fr);gap:8px;align-items:start;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--ap-line);background:var(--ap-panel)}
+.archPractice-exampleRow dt{font-size:.75rem;font-weight:700;line-height:1.8;color:var(--ap-ink);white-space:nowrap}
+.archPractice-exampleRow dd{margin:0;font-size:.84rem;line-height:1.8;color:var(--ap-mut);min-width:0;overflow-wrap:anywhere}
+.archPractice-exampleRowPass{border-color:var(--ap-e1-bd);background:var(--ap-e1-bg)}
+.archPractice-exampleRowPass dt{color:var(--ap-e1-fg)}
+.archPractice-exampleRowFail{border-color:var(--ap-e3-bd);background:var(--ap-e3-bg)}
+.archPractice-exampleRowFail dt{color:var(--ap-e3-fg)}
+.archPractice-exampleLimit{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--ap-line);font-size:.78rem;line-height:1.7;color:var(--ap-mut)}
+.archPractice-exampleNote{margin:0;font-size:.8rem;line-height:1.76;color:var(--ap-mut);min-width:0;overflow-wrap:anywhere}
+
+/* 外站练习任务 */
+.archPractice-tasksJump{margin:-4px 0 12px;min-width:0}
+.archPractice-textBtn{display:inline-flex;align-items:center;gap:4px;min-height:34px;max-width:100%;padding:4px 10px;border-radius:9px;border:1px dashed var(--ap-line);background:var(--ap-panel);color:var(--ap-link);font-size:.8rem;font-weight:650;line-height:1.45;text-align:left;cursor:pointer}
+.archPractice-textBtn:hover{border-color:var(--ap-link);filter:none}
+.archPractice-textBtn:focus-visible{outline:2px solid var(--ap-link);outline-offset:2px}
+.archPractice-taskWrap{margin:22px 0 0;padding-top:18px;border-top:1px dashed var(--ap-line);min-width:0;scroll-margin-top:16px}
+.archPractice-taskGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;min-width:0;align-items:stretch}
+.archPractice-task{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px 14px;background:var(--ap-panel);border:1px solid var(--ap-line);border-radius:15px;box-shadow:0 2px 8px rgba(16,32,63,.03)}
+.archPractice-taskTop{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+.archPractice-taskTop .archPractice-ev{margin-left:auto}
+.archPractice-task h4{margin:0;font-size:.97rem;line-height:1.5;font-weight:700;color:var(--ap-ink)}
+.archPractice-taskSteps{font-size:.83rem;line-height:1.76;color:var(--ap-mut);min-width:0}
+.archPractice-taskSteps>b{display:block;margin-bottom:1px;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--ap-ink)}
+.archPractice-taskSteps ol{margin:0;padding-left:1.25em;display:grid;gap:3px}
+.archPractice-taskSteps li{min-width:0;overflow-wrap:anywhere}
+.archPractice-taskLine{margin:0;font-size:.82rem;line-height:1.78;color:var(--ap-mut);min-width:0;overflow-wrap:anywhere}
+.archPractice-taskLine>b{display:inline-block;margin-right:6px;padding:0 5px;border-radius:5px;border:1px solid var(--ap-line);background:var(--ap-soft);font-size:.71rem;font-weight:700;letter-spacing:.02em;line-height:1.7;color:var(--ap-ink);vertical-align:1px}
+.archPractice-taskLink a,.archPractice-taskBoundary a{font-weight:600}
+.archPractice-taskBoundary{padding:8px 10px;border-radius:9px;border:1px solid var(--ap-e2-bd);background:var(--ap-e2-bg);color:var(--ap-ink)}
+.archPractice-taskBoundary>b{background:transparent;border-color:transparent;color:var(--ap-e2-fg);padding:0;margin-right:5px}
+.archPractice-example code,.archPractice-task code,.archPractice-more code,.archPractice-callout code{font:500 .84em/1.6 ui-monospace,Consolas,"Cascadia Mono","Microsoft Yahei",monospace;padding:1px 5px;border-radius:5px;border:1px solid var(--ap-line);background:var(--ap-soft);color:var(--ap-ink);overflow-wrap:anywhere;word-break:break-word}
+html body #app .archPractice-root .archPractice-example pre.archPractice-sample code{font:inherit;color:inherit;background:transparent;border:0;padding:0;overflow-wrap:inherit;word-break:inherit}
+
 /* 响应式 */
 @media(max-width:930px){
  .archPractice-hero{grid-template-columns:minmax(0,1fr);gap:15px}
@@ -261,4 +341,28 @@ html body #app .archPractice-root .archPractice-cmdWrap pre.archPractice-cmd:foc
 @media(max-width:360px){
  .archPractice-btn{width:100%}
  .archPractice-stats>span{white-space:normal}
+}
+
+/* 新增内容（怎么用 / 验收示例 / 外站任务）的窄屏适配 */
+@media(max-width:930px){
+ .archPractice-exampleRow{grid-template-columns:4.7em minmax(0,1fr)}
+}
+@media(max-width:640px){
+ .archPractice-howtoList{grid-template-columns:minmax(0,1fr)}
+ .archPractice-howtoItem{padding:11px 12px}
+ .archPractice-example,.archPractice-task{padding:12px 13px}
+ .archPractice-exampleRow{grid-template-columns:minmax(0,1fr);gap:1px;padding:8px 9px}
+ .archPractice-exampleRow dt{white-space:normal;line-height:1.6}
+ .archPractice-exampleHead .archPractice-contractGo{white-space:normal}
+ .archPractice-taskGrid{grid-template-columns:minmax(0,1fr)}
+ .archPractice-taskTop .archPractice-ev{margin-left:0}
+ .archPractice-examplesWrap,.archPractice-taskWrap{padding-top:15px;margin-top:20px}
+ .archPractice-exampleHeading{font-size:.82rem}
+ .archPractice-subHead h3{font-size:1.04rem}
+}
+@media(max-width:430px){
+ .archPractice-exampleRow{grid-template-columns:minmax(0,1fr)}
+ .archPractice-taskSteps{font-size:.82rem}
+ .archPractice-taskLine{font-size:.81rem}
+ .archPractice-moreLine{font-size:.78rem}
 }

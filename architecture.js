@@ -105,13 +105,13 @@ function archTrackStageDone(key,stage){
 }
 
 function archDone(kind,id,extra){
- if(kind==='zero')return typeof zDone==='function'&&zDone(id);
+ if(kind==='zero'){if(!state.zeroBasicsV1||!state.zeroBasicsV1.pages)return false;return typeof zDone==='function'&&zDone(id)}
  if(kind==='f103')return typeof fDone==='function'&&fDone(id);
  if(kind==='unit')return !!(learning?.done?.[id]||learning?.scores?.[id]===0);
  if(kind==='guide')return typeof labStatus==='function'&&labStatus(id)==='已通过';
  if(kind==='kit')return !!state.electronics?.[id]?.passed;
  if(kind==='make')return !!state.makeV1?.[id]?.ok;
- if(kind==='studio')return typeof swDone==='function'&&swDone(id)>0;
+ if(kind==='studio'){if(!state.workshopV1||!state.workshopV1.cases)return false;return typeof swDone==='function'&&swDone(id)>0}
  if(kind==='track')return archTrackStageDone(id,extra??0);
  return false;
 }

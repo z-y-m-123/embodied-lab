@@ -266,7 +266,8 @@ function archPortfolioNoteStats(S){
 
 function archPortfolioContinueInfo(S){
   const c=archPortfolioObj(S.course),lastId=archPortfolioText(c.last);
-  const hasProgress=Object.keys(archPortfolioObj(c.read)).length+Object.keys(archPortfolioObj(c.scores)).length+Object.keys(archPortfolioObj(c.done)).length>0||(typeof zCount==='function'&&zCount()>0);
+  // 用只读统计判断，避免直接调 zCount() 在 fresh state 下触发 zBook() 的 state.zeroBasicsV1 ??= …。
+  const hasProgress=Object.keys(archPortfolioObj(c.read)).length+Object.keys(archPortfolioObj(c.scores)).length+Object.keys(archPortfolioObj(c.done)).length>0||archPortfolioZeroStats(S).done>0;
   let lesson=null;
   if(hasProgress&&lastId&&typeof getLesson==='function'){
     try{lesson=getLesson(lastId)||null}catch(e){lesson=null}
@@ -491,11 +492,150 @@ function archPortfolioEvidenceHtml(snap){
   }).join('');
 }
 
+/* ---------- 使用指南：怎么读懂 / 怎么补齐 / 自检 / 作品卡模板 ---------- */
+
+function archPortfolioReadGuideHtml(){
+  const rows=[
+    {level:'E0',see:'课程题、自评勾选、自填报告、笔记',yes:'“理解了、能复述”',no:'不等于动手完成'},
+    {level:'E1',see:'本机命令、自动测试、终端输出与哈希',yes:'“按给定条件可复现”',no:'旧状态不采集，需自行附终端记录'},
+    {level:'E2',see:'网页交互实验、回放台、外站仿真',yes:'“在模型/回放条件下成立”',no:'不是实物实测'},
+    {level:'E3',see:'板卡、仪器、实测读数或波形记录',yes:'“在这块板、这个条件下测到”',no:'不外推到其它硬件，也不等于安全认证'}
+  ];
+  const items=rows.map(r=>'<li class="archPortfolio-levelItem">'
+    +'<div class="archPortfolio-levelHead">'+archPortfolioBadge(r.level,false,false)+'<b>'+archPortfolioEsc(archPortfolioLevelMeta(r.level).name)+'</b></div>'
+    +'<div class="archPortfolio-levelBody"><span><em>看什么</em>'+archPortfolioEsc(r.see)+'</span><span><em>能说明</em>'+archPortfolioEsc(r.yes)+'</span><span><em>别当成</em>'+archPortfolioEsc(r.no)+'</span></div>'
+    +'</li>').join('');
+  return '<section class="archPortfolio-section" aria-labelledby="archPortfolio-readTitle">'
+    +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">HOW TO READ</span><h2 id="archPortfolio-readTitle">怎么读懂这份档案</h2></div><span class="archPortfolio-secNote">先看来源，再看等级</span></div>'
+    +'<p class="archPortfolio-note">本页只把旧 <code>joint-lab.v1</code> 里的记录换个角度摆出来：没记录的就显示“暂无记录”，不会自动替你补。E0–E3 是证据类型与强度，不是能力排名，也不等于平台认证。</p>'
+    +'<div class="archPortfolio-readGrid">'
+    +'<div class="archPortfolio-readCard"><h3>三句话读懂</h3><ol class="archPortfolio-readList">'
+    +'<li><b>来源：</b>只读课程、预备课、STM32、实验、电子、排错、制作、场景与笔记等旧状态；实际接线、仪器读数、终端输出不在旧状态里，不会自动出现。</li>'
+    +'<li><b>等级：</b>E0 学习自测 → E1 可执行契约 → E2 仿真/回放 → E3 受控实测；同一件事可以同时有“预测 E0”和“实测 E3”，分开看，不用互相替代。</li>'
+    +'<li><b>用法：</b>先用“下一步建议/目标路线”决定做什么，再用“怎么补齐证据”把过程写进笔记；导出前对照自检清单。</li>'
+    +'</ol></div>'
+    +'<div class="archPortfolio-readCard"><h3>E0–E3 速查</h3><ul class="archPortfolio-levelList">'+items+'</ul></div>'
+    +'</div></section>';
+}
+
+function archPortfolioFillHtml(){
+  const cards=[
+    {level:'E1',title:'把终端结果带进笔记',goal:'让“能跑通”变成可复核的可执行契约。',items:[
+      '在本机运行与作品相关的仓库测试或回放，例如 <code>node tests/flow.cjs</code>、<code>python3 labs/arm.py</code>、<code>python3 examples/f103_replay.py</code>。',
+      '在 <code>#notes</code> 写下：命令、系统与 Node/Python 版本、日期、退出码、关键输出；再附文件哈希（<code>sha256sum 文件</code>；Windows 用 <code>Get-FileHash 文件 -Algorithm SHA256</code>）。',
+      '旧状态不采集这些运行结果；没跑过就保留“暂无记录”，不要只写“跑过了”。'
+    ],links:[['#notes','写进技术笔记 →'],['#labs','查看验收契约 →']]},
+    {level:'E2',title:'记录仿真条件与回放',goal:'让“在模型里成立”可被复现，也说得清边界。',items:[
+      '用 <code>#labs</code> 的交互实验/回放台或外站仿真时，记下工具与版本、模型与参数、输入/场景、回放次数。',
+      '保存关键截图、日志与失败样本到笔记；写明哪些结论只是仿真或回放，哪些还不能推出。',
+      '外站仿真（Wokwi、CircuitJS、Tinkercad）只算 E2 参考，不要写成实测。'
+    ],links:[['#labs','打开实践中心 →'],['#notes','记录条件 →']]},
+    {level:'E3',title:'写清板卡、仪器与边界',goal:'让“在这块板、这个条件下测到”有原始记录。',items:[
+      '记录板卡型号/版本、供电与接线、仪器与量程、探头位置、固件版本、环境条件；贴原始读数或波形。',
+      '写清重复次数、失败样本，以及“只对该板卡、版本、条件成立”；不外推到其它硬件或安全认证。',
+      '电子实操的 <code>measured</code> 只是自填标记，平台不校验仪器、读数与日期；原始数据请放 <code>#notes</code>。没有实物就保留 E2，不补写 E3。'
+    ],links:[['#electronics','打开电子实操 →'],['#notes','记录实测 →']]}
+  ];
+  const html=cards.map(c=>'<article class="archPortfolio-fillCard" data-level="'+archPortfolioEsc(c.level)+'">'
+    +'<div class="archPortfolio-fillHead">'+archPortfolioBadge(c.level,true,false)+'<h3>'+archPortfolioEsc(c.title)+'</h3></div>'
+    +'<p class="archPortfolio-fillGoal">'+archPortfolioEsc(c.goal)+'</p>'
+    +'<ul>'+c.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
+    +'<div class="archPortfolio-fillLinks">'+c.links.map(l=>'<a href="'+archPortfolioEsc(l[0])+'">'+archPortfolioEsc(l[1])+'</a>').join('')+'</div>'
+    +'</article>').join('');
+  return '<section class="archPortfolio-section" aria-labelledby="archPortfolio-fillTitle">'
+    +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">HOW TO STRENGTHEN</span><h2 id="archPortfolio-fillTitle">怎么补齐证据</h2></div><span class="archPortfolio-secNote">材料由你自己保存；本页不自动采集</span></div>'
+    +'<p class="archPortfolio-note">本页不会监听终端、不会上传，也不会自动生成 E1/E2/E3 记录。把材料写进 <a href="#notes">技术笔记</a> 并保存，才会随“导出学习记录”带走；没做过的证据，保留“暂无记录”比补一段漂亮话更有用。</p>'
+    +'<div class="archPortfolio-fillGrid">'+html+'</div>'
+    +'<div class="archPortfolio-fillE0">'+archPortfolioBadge('E0',false)+'<span><b>也别跳过：</b>把答对的题写成“问题 → 预测 → 验证 → 仍不确定”四行笔记。能复述是后面所有证据的起点，写好后会出现在“最近笔记”并随导出带走。</span></div>'
+    +'</section>';
+}
+
+function archPortfolioCardTemplateHtml(){
+  const cap=(typeof archCapstone==='function'?archCapstone('light-board'):null)||null;
+  const title=archPortfolioText(cap&&cap.title)||'灯键板全栈交付';
+  const id=archPortfolioText(cap&&cap.id)||'light-board';
+  const goalId=archPortfolioText(cap&&cap.goal)||'hardware';
+  const goal=(typeof archGoal==='function'?archGoal(goalId):null);
+  const goalTitle=archPortfolioText(goal&&goal.title)||'硬件设计与装配';
+  const deliverables=archPortfolioArr(cap&&cap.deliverables).map(archPortfolioText).filter(Boolean);
+  const boundaries=archPortfolioArr(cap&&cap.boundaries).map(archPortfolioText).filter(Boolean);
+  const steps=archPortfolioArr(cap&&cap.steps).map(s=>archPortfolioText(s&&s.title)).filter(Boolean);
+  const deliverableText=deliverables.length?deliverables.join('；'):'需求与验收清单；原理图与 PCB/装配检查记录；最小固件与读数/波形；故障隔离记录；复盘';
+  const boundaryText=boundaries.length?boundaries[0]:'没有实物时只能提交离线审图与仿真记录，不能写成实测通过。';
+  const stepText=steps.length?steps.join(' → '):'需求与原理图 → PCB 布局与制板检查 → 结构建模与装配 → 固件与板级联调 → 排错与交付';
+  const template=[
+    '作品名：',
+    '对应路线 / Capstone：',
+    '交付物（来自路线卡）：',
+    '',
+    'E0 学习记录：读了什么、答对什么、仍不确定什么',
+    'E1 可执行契约：命令 / 环境 / 退出码 / 关键输出 / 文件哈希',
+    'E2 仿真或回放：工具与版本 / 模型与参数 / 回放次数 / 失败样本',
+    'E3 受控实测：板卡与仪器型号 / 供电与接线 / 固件版本 / 条件 / 原始读数 / 重复次数',
+    '',
+    '失败对照：预测 → 实际 → 原因 → 修复或下一次怎么测',
+    '边界与未验证：不能推出什么、还缺哪项证据',
+    '下一步：还差什么、准备补哪一级证据'
+  ].join('\n');
+  const example=[
+    '作品名：'+title+'（虚构示例，不是你的记录）',
+    '对应路线 / Capstone：'+goalTitle+' → Capstone '+id,
+    '交付物（来自路线卡）：'+deliverableText,
+    '阶段（来自 Capstone）：'+stepText,
+    'E0 学习记录：示例：课程自测与原理图笔记（不是你的记录）',
+    'E1 可执行契约：示例：运行 node tests/flow.cjs，记录退出码、输出摘要与哈希',
+    'E2 仿真或回放：示例：#make/fit 装配试验，记下孔距/盖高与检查结果',
+    'E3 受控实测：示例：5 V 供电下 PB0 高电平 3.28 V（仅该板、该条件）',
+    '失败对照：示例：上电不亮 → 查共地 → 修复后复测',
+    '边界与未验证：'+boundaryText,
+    '下一步：示例：补一次带时间戳的波形与复盘'
+  ].join('\n');
+  return '<details class="archPortfolio-template">'
+    +'<summary><span class="archPortfolio-templateTitle">作品卡模板/示例</span><span class="archPortfolio-templateHint">可折叠 · 示例为虚构格式，不是你的记录</span></summary>'
+    +'<div class="archPortfolio-templateBody">'
+    +'<p class="archPortfolio-templateIntro">把模板复制到 <a href="#notes">技术笔记</a> 按自己的记录填写；示例只演示格式，其中的结果、日期与读数均为虚构，不代表你的进度，也不是平台认证。完整交付物与边界见 <a href="#capstones/'+archPortfolioEsc(id)+'">该 Capstone</a>。</p>'
+    +'<div class="archPortfolio-templateGrid">'
+    +'<div class="archPortfolio-templateCol"><h3>模板 · 复制到笔记</h3><pre class="archPortfolio-templateBlock">'+archPortfolioEsc(template)+'</pre></div>'
+    +'<div class="archPortfolio-templateCol"><h3>示例 · '+archPortfolioEsc(title)+' <span>（虚构示例）</span></h3><pre class="archPortfolio-templateBlock">'+archPortfolioEsc(example)+'</pre></div>'
+    +'</div>'
+    +'<p class="archPortfolio-templateFoot">字段对应现有 Capstone 的交付物与边界声明，不新增课程、完成规则或认证；请按自己的证据删改，未做过的项目保留空白。</p>'
+    +'</div></details>';
+}
+
+function archPortfolioChecklistHtml(){
+  const checks=[
+    '每个想展示的作品，都能用一句话说清：<b>做了什么、在什么条件下、结果如何</b>。',
+    '至少有一条 E1/E2/E3 的原始记录支撑，而不是只有“已完成”勾选或答对。',
+    'E1 留了命令、环境、退出码/关键输出与文件哈希；没跑过就空着。',
+    'E2 写清工具、模型、参数、回放次数，并注明“仿真/回放，不是实测”。',
+    'E3 写清板卡、仪器、版本、条件、原始读数、重复次数与适用边界；无实物不补写。',
+    '写了至少一次失败对照或未通过记录，以及下次要补的证据/重测什么。',
+    '引用他人代码、图纸或数据时注明来源与许可；外站仿真只作 E2 参考，不写成 E3。'
+  ];
+  const exportChecks=[
+    '笔记已点“保存笔记”：未保存草稿不进导出，最近笔记也只显示已保存的。',
+    '点“导出学习记录 .md”，确认末尾含「## 学习档案 · 作品集（本机汇总）」；「复制档案摘要」只有本页摘要，不含旧记录与笔记正文，不能替代完整导出。',
+    '把完整 .md 另存到本机或私有仓库；换设备或清浏览器前确认文件能打开。导出是当时快照，换设备后旧状态不会自动同步。'
+  ];
+  const list=arr=>arr.map(x=>'<li><span class="archPortfolio-checkBox" aria-hidden="true"></span><span>'+x+'</span></li>').join('');
+  return '<section class="archPortfolio-section" aria-labelledby="archPortfolio-checkTitle">'
+    +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">CHECKLIST</span><h2 id="archPortfolio-checkTitle">作品集自检清单</h2></div><span class="archPortfolio-secNote">展示 / 导出前过一遍</span></div>'
+    +'<p class="archPortfolio-note">不是平台评分表：逐项对照自己的作品，缺哪项就回到对应模块补材料；没做的就留空并写“未验证”，不要用漂亮话代替证据。</p>'
+    +'<div class="archPortfolio-checkGrid">'
+    +'<div class="archPortfolio-checkCard"><h3>内容自检 · 7 项</h3><ul class="archPortfolio-checkList">'+list(checks)+'</ul></div>'
+    +'<div class="archPortfolio-checkCard archPortfolio-exportCheck"><h3>导出前检查 · 3 项</h3><ul class="archPortfolio-checkList">'+list(exportChecks)+'</ul>'
+    +'<div class="archPortfolio-exportActions"><button type="button" class="edBtn filled" onclick="download()">导出学习记录</button><a class="edBtn" href="#notes">检查已保存笔记</a></div>'
+    +'<p class="archPortfolio-exportNote">本页只读：不会自动保存、上传或发证；导出由浏览器下载，“复制档案摘要”只含本页汇总。</p></div>'
+    +'</div>'
+    +archPortfolioCardTemplateHtml()
+    +'</section>';
+}
+
 function archPortfolioBoundaryHtml(){
   return '<footer class="archPortfolio-boundary" aria-labelledby="archPortfolio-boundaryTitle">'
     +'<h2 id="archPortfolio-boundaryTitle">数据边界</h2>'
     +'<ul>'
-    +'<li>本页只读聚合当前浏览器里的 <code>joint-lab.v1</code>：没有账号、没有云同步，也不会上传记录或新增存储 key。</li>'
+    +'<li>本页只读聚合当前浏览器里的 <code>joint-lab.v1</code>：没有账号、没有云同步，不会自动采集终端/仿真/仪器数据，也不会上传记录或新增存储 key。</li>'
     +'<li>记录只在本机保存；换设备、换域名或清浏览器数据前，请先用“导出学习记录”保存 Markdown。复制与导出都只是本机快照。</li>'
     +'<li>作品集只是自评汇总，不是平台认证、官方证书、就业承诺或安全认证；仿真实训（E2）不叫实测，自评验收（E0）不等于独立完成。</li>'
     +'<li>E1 可执行契约需要本机命令 / 自动测试输出，旧状态未采集；请自行附终端输出，本页不代填、不推断。</li>'
@@ -578,15 +718,18 @@ function archPortfolioPage(){
     +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">GOALS</span><h2 id="archPortfolio-goalsTitle">目标路线</h2></div><a class="archPortfolio-secLink" href="#plan">全部路线 →</a></div>'
     +'<p class="archPortfolio-note">进度由旧记录按路线清单派生（已读/答对、自评、实验达标、实操与场景自评等），不新增完成规则。</p>'
     +goalHtml+'</section>'
+    +archPortfolioReadGuideHtml()
     +'<section class="archPortfolio-section" aria-labelledby="archPortfolio-evTitle">'
     +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">EVIDENCE</span><h2 id="archPortfolio-evTitle">实践与证据</h2></div><span class="archPortfolio-secNote">E0 → E3，按证据语义分组</span></div>'
     +'<p class="archPortfolio-note">只读聚合旧状态。等级越高只表示记录更接近受控实测，不代表能力更强；网页答题、自评勾选与自填读数都不等于平台认证或硬件验收。</p>'
     +'<div class="archPortfolio-evGroups">'+archPortfolioEvidenceHtml(snap)+'</div>'
     +'</section>'
+    +archPortfolioFillHtml()
     +'<section class="archPortfolio-section" aria-labelledby="archPortfolio-capsTitle">'
     +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">CAPSTONES</span><h2 id="archPortfolio-capsTitle">作品线</h2></div><a class="archPortfolio-secLink" href="#capstones">全部作品 →</a></div>'
     +'<p class="archPortfolio-note">三条全栈主线都只引用现有课程、实验与项目；进度是阶段条目的勾选汇总，不是作品验收或能力认证。</p>'
     +capHtml+'</section>'
+    +archPortfolioChecklistHtml()
     +'<section class="archPortfolio-section" aria-labelledby="archPortfolio-notesTitle">'
     +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">NOTES</span><h2 id="archPortfolio-notesTitle">最近笔记</h2></div><a class="archPortfolio-secLink" href="#notes">全部笔记'+(notes.count?'（'+notes.count+' 篇）':'')+' →</a></div>'
     +'<p class="archPortfolio-note">按保存顺序取最近 3 条；未保存草稿不在这里，也不在导出里。</p>'

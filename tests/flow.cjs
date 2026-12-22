@@ -721,17 +721,37 @@ assert.equal(run('archEvidenceLevels.length'),4);
 const archBadRefs=run(`(()=>{const bad=[];const check=(where,raw)=>{const r=archRef(raw);if(!r.href||!r.label||r.label===raw.id||r.label===raw.kind)bad.push(where+':'+raw.kind+':'+raw.id)};archGoals.forEach(g=>g.stages.forEach((s,i)=>s.items.forEach(x=>check('goal:'+g.id+':'+i,x))));archCapstones.forEach(c=>(c.steps||[]).forEach((s,i)=>s.items.forEach(x=>check('cap:'+c.id+':'+i,x))));archCapstones.forEach(c=>(c.resources||[]).forEach((a,i)=>a.forEach(x=>check('capres:'+c.id+':'+i,x))));return bad})()`);
 assert.deepEqual([...archBadRefs],[],'every architecture reference resolves to an existing content label');
 const archHome=showRoute('home');
-for(const text of ['从这里开始','选择你的目标','全栈作品中心','学习档案','实践中心','探索学习方向'])assert.ok(archHome.includes(text),text);
+for(const text of ['从这里开始','选择你的目标','全栈作品中心','学习档案','实践中心','探索学习方向','怎么用这座站','选目标或当前条件','做实验与作品','留下证据与下一步'])assert.ok(archHome.includes(text),text);
 for(const href of ['#plan','#capstones','#labs','#portfolio','#feedback'])assert.ok(archHome.includes('href="'+href+'"'),href);
 assert.equal(run('edLinks.map(x=>x[0]).join()'),'courses,road,labs,portfolio,resources');
+run('edHeader()');
+const navHead=element('#edHead').innerHTML;
+assert.ok(navHead.includes('edFlyout--routes'),'learning route dropdown rendered');
+for(const t of ['目标路线','按起点 · 路线图','零基础实践主线','应用场景'])assert.ok(navHead.includes(t),'route menu '+t);
+assert.ok(navHead.includes('href="#plan"'),'route menu points to target plan');
+assert.match(navHead,/class="edAccount"[^>]*href="#portfolio"/,'account icon goes to portfolio');
 for(const [path,marker] of [['plan','选一个目标'],['plan/robot','零基础 → 机器人全栈'],['plan/firmware','嵌入式软件 / 固件'],['plan/embodied','机器人系统集成 / 具身智能'],['plan/hardware','硬件设计与装配'],['plan/no-such-goal','选一个目标'],['capstones','全栈作品中心'],['capstones/light-board','灯键板全栈交付'],['capstones/rover-parking','移动机器人 · 视觉停车'],['capstones/arm-grasp','机械臂 · 视觉抓取'],['capstones/no-such-capstone','全栈作品中心'],['portfolio','学习档案 · 作品集'],['feedback','反馈与内容治理']]){
  const page=showRoute(path); assert.ok(page.includes(marker),path+':'+marker); assert.ok(page.length>500,path);
 }
+// Enrichment pass: guidance, common pitfalls, delivery checklists and example tasks live inside existing pages only.
+for(const g of ['robot','firmware','embodied','hardware']){
+ const page=showRoute('plan/'+g);
+ for(const text of ['适合怎么学这条路线','阶段指南','常见误区','练习 / 记录'])assert.ok(page.includes(text),'plan/'+g+':'+text);
+}
+for(const c of ['light-board','rover-parking','arm-grasp']){
+ const page=showRoute('capstones/'+c);
+ for(const text of ['实施指南','交付物检查清单','常见坑','作品卡自检','示例作品卡模板'])assert.ok(page.includes(text),'capstones/'+c+':'+text);
+}
+assert.equal(run('Object.keys(archPlanGuides).length'),4);
+assert.equal(run('Object.keys(archPlanGuides).reduce((n,k)=>n+archPlanGuides[k].stages.length,0)'),20);
+assert.equal(run('Object.keys(archCapGuides).reduce((n,k)=>n+archCapGuides[k].stages.length,0)'),19);
 assert.ok(showRoute('road').includes('#plan'));
 assert.ok(showRoute('resources').includes('#feedback'));
 assert.ok(showRoute('me').includes('#portfolio'));
 const labsArch=showRoute('labs');
-for(const text of ['实践中心','实验索引','验收契约','外部仿真','Wokwi','单线程逐帧实验','各章随堂实验'])assert.ok(labsArch.includes(text),text);
+for(const text of ['实践中心','实验索引','验收契约','外部仿真','Wokwi','单线程逐帧实验','各章随堂实验','怎么用实践中心','验收示例','外站练习任务','做完应看到'])assert.ok(labsArch.includes(text),text);
+const portfolioArch=showRoute('portfolio');
+for(const text of ['怎么读懂这份档案','怎么补齐证据','作品集自检清单','虚构示例','模板 · 复制到笔记'])assert.ok(portfolioArch.includes(text),text);
 for(const [q,marker] of [['目标路线','#plan'],['作品中心','#capstones'],['学习档案','#portfolio'],['反馈与内容治理','#feedback'],['实践中心','#labs']])assert.ok(run("edResults('"+q+"')").includes(marker),q);
 const archExport=run('archPortfolioExport()');
 assert.ok(Array.isArray(archExport)&&archExport.join('\n').includes('学习档案'),'portfolio export lines');

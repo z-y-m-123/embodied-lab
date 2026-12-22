@@ -32,6 +32,24 @@
 .archFootLinks{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
 .archFootLinks a{color:var(--link);text-decoration:none;font-weight:550;font-size:.9rem}
 .archFootLinks a:hover{text-decoration:underline}
+.edFlyout--routes{left:-18px;width:340px;grid-template-columns:1fr;gap:2px}
+.edFlyout--routes a{display:flex;align-items:flex-start;gap:10px;padding:10px 11px!important;line-height:1.5!important}
+.edRouteMenuNum{padding-top:2px;color:var(--link);font:650 .76rem/1.6 ui-monospace,Consolas,monospace;flex:none}
+.edFlyout--routes a>span:last-child{min-width:0}
+.edFlyout--routes b{display:block;color:var(--type);font-size:.95rem;font-weight:650}
+.edFlyout--routes small{display:block;margin-top:2px;color:var(--quiet);font-size:.8rem;line-height:1.55;white-space:normal}
+.edFlyout--routes a:hover b{color:var(--link)}
+.archHome-how{margin-top:16px;padding:16px 18px;border:1px solid var(--rim);border-radius:15px;background:var(--surface)}
+.archHome-howHead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}
+.archHome-howHead b{font-size:.96rem;color:var(--type);font-weight:650}
+.archHome-howHead small{color:var(--quiet);font-size:.84rem;line-height:1.6}
+.archHome-howGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.archHome-howGrid a{display:flex;flex-direction:column;gap:4px;padding:12px 13px;border-radius:11px;background:var(--soft);color:var(--type);min-width:0;transition:transform .16s,box-shadow .16s}
+.archHome-howGrid a:hover{transform:translateY(-2px);box-shadow:0 7px 16px #1c3d820f;filter:none}
+.archHome-howGrid span{color:var(--link);font:650 .76rem/1.5 ui-monospace,Consolas,monospace}
+.archHome-howGrid b{font-size:.9rem;color:var(--type);font-weight:650}
+.archHome-howGrid small{color:var(--quiet);font-size:.8rem;line-height:1.65}
+.archHome-lede{width:min(89%,1150px);margin:-12px auto 18px;color:var(--quiet);font-size:.9rem;line-height:1.75}
 @media(max-width:980px){
  .archHome-panel{grid-template-columns:1fr}
  .archHome-continue{padding:18px 20px}
@@ -45,4 +63,7 @@
  .archHome-goal{padding:13px 14px}
  .archHome-continue{padding:16px}
  .archRmTopLinks{margin-left:0;gap:10px}
+ .archHome-howGrid{grid-template-columns:1fr}
+ .archHome-lede{margin-top:-7px}
+ .edFlyout--routes{width:min(340px,86vw)}
 }

@@ -100,12 +100,18 @@ function edBoard(){
 }
 
 const edLinks=[['courses','课程中心'],['road','学习路线'],['labs','实践中心'],['portfolio','学习档案'],['resources','资源中心']];
+const edRouteLinks=[
+ ['plan','目标路线','按目标或当前条件选 4 条路线'],
+ ['road','按起点 · 路线图','3 条经验路线、学科全景与可拖拽地图'],
+ ['path','零基础实践主线','从 C、电路到控制与机器人的 7 个环节'],
+ ['map','应用场景','移动机器人、云台、四足、飞行器和机械臂']
+];
 function edHeader(){
  $('#edHead').innerHTML=`<div class="edHead"><a class="edBrand" href="#home">${edLogo}电子学社</a>
- <nav id="edNav" aria-label="主导航">${edLinks.map(([url,name],i)=>i?'<a href="#'+url+'">'+name+'</a>':`<div class="edFly"><a href="#courses">课程中心 ${edIcon('down')}</a><div class="edFlyout">${edAreas.map(([slug,title],k)=>'<a href="#courses/'+slug+'">'+edGlyph(k)+title+'</a>').join('')}</div></div>`).join('')}</nav>
+ <nav id="edNav" aria-label="主导航">${edLinks.map(([url,name],i)=>{if(!i)return `<div class="edFly"><a href="#courses">课程中心 ${edIcon('down')}</a><div class="edFlyout">${edAreas.map(([slug,title],k)=>'<a href="#courses/'+slug+'">'+edGlyph(k)+title+'</a>').join('')}</div></div>`;if(url==='road')return `<div class="edFly edFly--routes"><a href="#plan">学习路线 ${edIcon('down')}</a><div class="edFlyout edFlyout--routes">${edRouteLinks.map(([u,t,d],k)=>`<a href="#${u}"><span class="edRouteMenuNum">0${k+1}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div></div>`;return '<a href="#'+url+'">'+name+'</a>'}).join('')}</nav>
  <div class="edTools"><button class="edSearch" aria-label="搜索课程" onclick="edOpen('find')">${edIcon('search')}<span>搜索课程</span><kbd>⌘ K</kbd></button>
  <button aria-label="外观设置" title="外观设置" onclick="edOpen('theme')">${edIcon('palette')}</button>
- <a class="edAccount" aria-label="个人中心" title="个人中心" href="#me">${edIcon('user')}</a>
+ <a class="edAccount" aria-label="学习档案 · 作品集" title="学习档案 · 作品集" href="#portfolio">${edIcon('user')}</a>
  <button id="edMenu" aria-label="展开导航" aria-controls="edNav" aria-expanded="false" onclick="edMenuToggle()">${edIcon('menu')}</button></div></div>`;
 }
 function edMenuToggle(force){
@@ -133,14 +139,15 @@ function home(){
  <div class="edArt">${edTraces()}${edBoard()}${edBot()}</div>
  <div class="edIntro"><h1>从第一行代码，<br class="edBreak">到<span>第一台机器人</span><em>。</em></h1>
  <p>从编程与电子电路出发，动手学习嵌入式系统、机器人与具身智能。</p>
- <div class="edActions"><a class="edBtn filled" href="#plan">${edIcon('way')}选择你的目标</a><a class="edBtn" href="#start/${zFirst().id}">${edIcon('book')}${zBook().last&&zCount()<zLessons.length?'继续预备课':'从预备课开始'}</a><a class="edBtn" href="#road">查看学习路线</a></div></div></section>
+ <div class="edActions"><a class="edBtn filled" href="#plan">${edIcon('way')}选择你的目标</a><a class="edBtn" href="#start/${zFirst().id}">${edIcon('book')}${zBook().last&&zCount()<zLessons.length?'继续预备课':'从预备课开始'}</a><a class="edBtn" href="#road">按起点看路线</a></div></div></section>
  <section class="edBlock archHome" aria-labelledby="archHomeTitle"><div class="edTitle"><h2 id="archHomeTitle">从这里开始</h2><a href="#plan">目标向导</a></div>
  <div class="archHome-panel"><div class="archHome-continue"><span class="archHome-kicker">继续 / 开始</span><b>${cont?safe(cont.row[0]):'先看看哪条路线适合你'}</b><p>${cont?'接着上次的技术栈课程往下学；也可以打开学习档案看完整进度。':'按目标或当前条件选一条路线：零基础全栈、嵌入式固件、机器人系统集成或硬件设计。'}</p><div class="archHome-actions">${cont?`<a class="edBtn filled" href="#unit/${cont.id}">继续上次学习</a>`:`<a class="edBtn filled" href="#plan">按目标选路线</a>`}<a class="edBtn" href="#portfolio">查看学习档案</a></div></div>
  <div class="archHome-goals">${goalCards}</div></div>
  <div class="archHome-states"><b>按当前条件：</b>${stateChips}</div>
- <div class="archHome-quick"><a href="#capstones"><b>全栈作品中心</b><span>用现有课程完成 3 条 Capstone 主线 →</span></a><a href="#labs"><b>实践中心</b><span>实验索引、验收契约与外部仿真 →</span></a><a href="#feedback"><b>反馈与纠错</b><span>发现问题？告诉我们 →</span></a></div></section>
- <section class="edBlock"><div class="edTitle"><h2>探索学习方向</h2><a href="#courses">${edIcon('grid')}全部课程</a></div>${edAreaGrid()}</section>
- <section class="edBlock"><div class="edTitle"><h2>动手试一试</h2><a href="#labs">进入实践中心</a></div><div class="edGrid edFeatures">${features.map(([u,n,p,img])=>'<a href="#'+u+'"><div class="edScene" aria-hidden="true">'+img+'</div><h3>'+n+'</h3><p>'+p+'</p></a>').join('')}</div></section></div>`
+ <div class="archHome-quick"><a href="#capstones"><b>全栈作品中心</b><span>用现有课程完成 3 条 Capstone 主线 →</span></a><a href="#labs"><b>实践中心</b><span>实验索引、验收契约与外部仿真 →</span></a><a href="#feedback"><b>反馈与纠错</b><span>发现问题？告诉我们 →</span></a></div>
+ <div class="archHome-how"><div class="archHome-howHead"><b>怎么用这座站</b><small>不必按顺序读完九大学科：先选一条路线，再用实验和作品把知识变成能展示的成果。</small></div><div class="archHome-howGrid"><a href="#plan"><span>01</span><b>选目标或当前条件</b><small>零基础、嵌入式、机器人或硬件；不确定就选“我只有电脑 / 我有 F103”。</small></a><a href="#labs"><span>02</span><b>做实验与作品</b><small>用互动实验验证概念，再到作品中心把课程串成阶段交付；每步写清观察与边界。</small></a><a href="#portfolio"><span>03</span><b>留下证据与下一步</b><small>笔记、测试和复盘都可导出；档案按 E0–E3 汇总证据，并给出下一步建议。</small></a></div></div></section>
+ <section class="edBlock"><div class="edTitle"><h2>探索学习方向</h2><a href="#courses">${edIcon('grid')}全部课程</a></div><p class="archHome-lede">九大学科是查阅目录，不是必须按顺序通关的关卡。路线会告诉你先学什么；已经会的可以跳过，只补缺口。</p>${edAreaGrid()}</section>
+ <section class="edBlock"><div class="edTitle"><h2>动手试一试</h2><a href="#labs">进入实践中心</a></div><p class="archHome-lede">先预测，再改一个参数，观察结果。这里是网页模拟；做完后到实践中心对照“本机运行 / 外站仿真 / 实物实测”的证据边界。</p><div class="edGrid edFeatures">${features.map(([u,n,p,img])=>'<a href="#'+u+'"><div class="edScene" aria-hidden="true">'+img+'</div><h3>'+n+'</h3><p>'+p+'</p></a>').join('')}</div></section></div>`
 }
 function edItems(){
  return [...Object.entries(guides).map(([id,g])=>['guide/'+id,g.title,g.label,g.intro]),...zLessons.map(t=>['start/'+t.id,t.title,'零基础预备课',t.goal]),...list.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0],t.id+' '+t.row[1]]),...kitRows.map(t=>['electronics/'+t[0],t[1],'电子实操',t[5]]),...fLessons.map(t=>['stm32/'+t.id,t.title,'STM32 实验',t.goal]),...smRows.map(t=>['stm32/'+t[0],t[1],'STM32 与 Arduino',t[3]]),...swIds.map(id=>['studio/'+id,swCases[id].title,'工程排错',swCases[id].goal]),...mkLessons.map(t=>['make/'+t.id,t.title,mkTracks[t.area],t.goal+(t.area==='circuit'?' Expert电子实验室':'')])]
@@ -239,7 +246,10 @@ function edMount(){
 function edNavigate(name){
  roadDispose();
  edClose();
- const section=({make:'courses',pinout:'courses',path:'road',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',plan:'road',inside:'labs',trace:'labs',loop:'road',practice:'labs',map:'labs',quiz:'labs',studio:'labs',capstones:'labs',bench:'labs',drive:'labs',lab:'labs',test:'portfolio',tests:'portfolio',notes:'portfolio',me:'portfolio',portfolio:'portfolio',feedback:'resources',labs:'labs'})[name]||name;
- document.querySelectorAll('#edHead a').forEach(a=>a.classList.toggle('edActive',a.hash==='#'+section));
+ const section=({make:'courses',pinout:'courses',path:'plan',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',plan:'plan',road:'plan',inside:'labs',trace:'labs',loop:'plan',practice:'labs',map:'plan',quiz:'plan',studio:'labs',capstones:'labs',bench:'labs',drive:'labs',lab:'labs',test:'portfolio',tests:'portfolio',notes:'portfolio',me:'portfolio',portfolio:'portfolio',feedback:'resources',labs:'labs'})[name]||name;
+ document.querySelectorAll('#edHead a').forEach(a=>{
+  const inFlyout=a.closest&&a.closest('.edFlyout');
+  a.classList.toggle('edActive',!inFlyout&&a.hash==='#'+section);
+ });
  if(document.documentElement)document.documentElement.dataset.view=name;
 }

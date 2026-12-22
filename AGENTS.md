@@ -24,10 +24,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 - `architecture.js` 是架构层共享 manifest 与只读 helper：4 条目标路线与 4 个按状态入口（`archGoals`/`archStates`）、3 条 Capstone 主线（`archCapstones`）、验收契约（`archContracts`）、证据等级（`archEvidenceLevels`）与外部仿真工具（`archTools`）。它只引用现有稳定 ID/路由，不定义新课程 ID，也不定义第二套完成规则。
 - `plan.js` + `plan.css`：`#plan` 目标向导与 `#plan/:goalId` 路线详情；`capstones.js` + `capstones.css`：`#capstones` 作品中心与 `#capstones/:id`；`portfolio.js` + `portfolio.css`：`#portfolio` 学习档案/作品集（只读聚合）与导出追加段；`practice.js` + `practice.css`：`#labs` 顶部的实践中心扩展（实验索引、验收契约、外部仿真）；`feedback.js` + `feedback.css`：`#feedback` 无后端反馈页。
-- `architecture.css` 承载首页“从这里开始”区与页脚等壳层样式。新增脚本/样式必须平铺在仓库根目录，并在 `index.html` 中 link/script；新脚本若被测试依赖，同时加入 `tests/flow.cjs` 的加载列表。
+- `architecture.css` 承载首页“从这里开始/怎么用这座站”区、顶部“学习路线”展开菜单与页脚等壳层样式。`edHeader()` 把“学习路线”渲染为可展开菜单（目标路线 `#plan`、按起点·路线图 `#road`、零基础主线 `#path`、应用场景 `#map`），顶层链接默认进 `#plan`；右上账户图标进 `#portfolio`，`#me` 保留为旧快捷入口。新增脚本/样式必须平铺在仓库根目录，并在 `index.html` 中 link/script；新脚本若被测试依赖，同时加入 `tests/flow.cjs` 的加载列表。
 - `#labs` 保持旧函数内容（横幅/主实验/随堂实验），只在其顶部插入 `archPracticeExtra()`；`#studio`、`#map`、`#tests`、`#notes`、`#me` 等旧路由不删除、不重定向。首页和主导航只做入口收口（课程中心 / 学习路线 / 实践中心 / 学习档案 / 资源中心）。
 - 新页面渲染必须纯读：不调用 `save()`、不 `state.xxx ??= ...`、不改旧字段、不新增第二个 localStorage key。新状态只能放在 `joint-lab.v1.iaV1` 下，且仅在用户显式操作时写入。旧导出段原样保留；`download()` 只在末尾追加 `archPortfolioExport()` 的行。
 - 进度一律由既有 helper/旧字段派生（`zDone`/`fDone`/`labStatus`/`swDone`/`mkStatus`/`state.*`），不要另造完成语义；场景进度注意 `arm` 用顶层旧字段、其它 track 用 `state.tracks[key].done`。
+- 架构页的指导内容与数据分开放：`archPlanGuides`（plan.js，按 goal id + 阶段下标）、`archCapGuides`（capstones.js，按 capstone id + 阶段下标）只做展示；调整 manifest 的阶段顺序/数量时必须同步。实践中心的验收示例与外站练习任务在 practice.js，学习档案的阅读/补证指南、自检清单与作品卡模板在 portfolio.js；这些内容不参与完成判定，也不写入存储。
 
 ## GitHub Pages 发布
 
