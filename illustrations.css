@@ -1,0 +1,25 @@
+.vi,.cnGuide{box-sizing:border-box;border:1px solid var(--rim);background:var(--surface);border-radius:16px;margin:1.25rem 0;overflow:hidden;color:var(--type);font-size:var(--base,1rem);line-height:1.75}
+.viHead{display:flex;align-items:center;gap:12px;padding:18px 20px 10px;line-height:1.5}
+.viHead small{flex:none;padding:4px 8px;background:var(--soft);border-radius:6px;color:var(--link);font-size:.875rem;font-weight:600}
+.viHead strong{font-size:1.12rem}
+.viControl{display:flex;flex-wrap:wrap;gap:7px;padding:5px 20px 14px}
+.vi .viControl button{font:inherit;font-size:.95rem;padding:6px 14px;background:var(--surface);color:var(--type);border:1px solid var(--rim);border-radius:9px;cursor:pointer;min-height:42px;line-height:1.4}
+.vi .viControl button[aria-pressed=true]{background:var(--link);color:var(--surface);border-color:var(--link)}
+.vi .viControl button:hover{outline:2px solid var(--link);outline-offset:1px}
+.viResult{background:#f3f7fb;border-block:1px solid var(--rim)}
+.vi .viResult svg{display:block;max-width:575px;width:100%;height:auto;margin:auto;font-family:system-ui,sans-serif}
+.vi .viResult p,.vi .viPrompt p,.cnGuide p{font-size:1rem;line-height:1.85;margin:0;overflow-wrap:anywhere}
+.vi .viResult p{padding:10px 20px 15px;color:#213958}
+.viPrompt{padding:15px 20px}
+.vi .viPrompt p{color:var(--type);margin:6px 0 10px}
+.viPrompt details,.cnGuide{padding:0}
+.viPrompt summary,.cnGuide summary{cursor:pointer;color:var(--link);font-weight:600}
+.viPrompt details[open] p{border-left:3px solid var(--link);padding-left:12px}
+.cnGuide{margin:12px 0;padding:0 18px}
+.cnGuide summary{padding:12px 0}
+.cnGuide p{color:var(--quiet)}
+.cnGuide .edLine{gap:12px;flex-wrap:wrap}
+.cnGuide .edLine b{min-width:0;overflow-wrap:anywhere}
+.cnGuide .edLine small{font-size:.875rem}
+@media(min-width:940px){.kit .viResult{display:grid;align-items:center;grid-template-columns:58% 1fr;padding:8px 10px}.kit .vi .viResult p{padding:12px 20px}}
+@media(max-width:560px){.viHead{padding:12px 12px 8px;align-items:start;gap:8px}.viHead strong{font-size:1rem}.viControl{padding:6px 12px 12px}.vi .viControl button{padding:6px 10px}.vi .viResult p,.viPrompt,.cnGuide{padding-inline:12px}.viPrompt{padding-block:12px}.viHead small{padding-inline:5px}.cnGuide .edLine{gap:4px}}

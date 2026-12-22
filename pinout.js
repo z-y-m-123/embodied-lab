@@ -62,7 +62,7 @@ function pinAtlas(scene,active){
  <div id="poInfo" aria-live="polite">${pinInfo(active,scene)}</div>
  <div class="poKey"><span>选中</span><span>本组</span><span>电源与地</span><span>调试 / 启动 / 复位</span></div>
  <p class="poNote">从圆点旁的 1 脚逆时针数。图中是芯片脚号，板上按丝印找端口。仅列常用功能，实际映射以配置为准。</p>
- <div class="poSources"><a href="${mcuSources.ds}#page=26" target="_blank" rel="noopener noreferrer">ST 封装图 ↗</a><a href="${mcuSources.board}" target="_blank" rel="noopener noreferrer">地阔星资料 ↗</a><a href="#stm32/pins">练配脚</a></div></div></div>`
+ <div class="poSources"><a href="${mcuSources.ds}#page=26" target="_blank" rel="noopener noreferrer">ST 封装图 · 英文 ↗</a><a href="${mcuSources.board}" target="_blank" rel="noopener noreferrer">地阔星中文资料 ↗</a><a href="#stm32/pins">练配脚</a></div></div></div>`
 }
 function pinWidget(scene,standalone=false,selected){
  if(!scene)return '';

@@ -769,7 +769,7 @@ function electronics(id){
  const i=kitRows.findIndex(r=>r[0]===id);if(i<0){app.innerHTML=kitIndex();return}
  let r=kitRows[i],w=wiring[r[3]],p=kitProgress()[r[0]]||{},next=kitRows[i+1],prev=kitRows[i-1];kitCurrent=r[0];
  app.innerHTML=`<section class="kit"><div class="kitTop"><a href="#electronics">← 电子实验目录</a><span>${groupsLab.find(g=>i>=g[0]&&i<g[1])[2]}　${two(i+1)} / ${kitRows.length}</span></div>
- <h1>${r[1]}</h1><p>${r[5]}</p>${swSheet('electronics',id)}<div class="kitLinks">${kitLinks(r[4])}</div>
+ <h1>${r[1]}</h1><p>${r[5]}</p>${['setup','draw','pcb'].includes(id)?mkIndex('circuit'):''}${swSheet('electronics',id)}<div class="kitLinks">${kitLinks(r[4])}</div>
  ${id==='pwm'?'<div class="kitLinks"><a href="#electronics/blink">先接外部 LED</a><a href="#electronics/scope">练习示波器</a><a href="#electronics/boot">配置 ESP-IDF</a></div>':''}
  <div class="kitDesk"><article><h2>按顺序做</h2><ol>${r.slice(6,9).map(x=>'<li>'+x+'</li>').join('')}</ol>
  <div class="kitAccept"><b>怎样证明做对了</b><p>${r[9]}</p></div></article>

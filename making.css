@@ -1,0 +1,23 @@
+.mkLesson{max-width:850px;line-height:1.85;margin:auto;overflow-wrap:anywhere}
+.mkLesson ol{padding-left:1.6em}
+.mkLesson li{margin-bottom:1em;padding-left:.35em}
+.mkLesson li::marker{font-weight:bold;color:var(--link)}
+.mkLesson pre{max-width:100%;overflow:auto;font-size:.9em;padding:1em;background:#102c39;color:#dcf8ff;border-radius:12px}
+.mkLesson textarea{display:block;box-sizing:border-box;width:100%;margin:14px 0}
+.mkLesson select,.mkLesson textarea{font:inherit;color:var(--type);background:var(--surface);border:1px solid var(--rim);border-radius:9px;padding:.5em}
+.mkBox{margin:1.4em 0;padding:clamp(12px,3vw,24px);border:1px solid var(--rim);border-radius:16px;background:var(--surface)}
+.mkBox>p{margin:.4em 0 1em}
+.mkBox>b{color:var(--link)}
+.mkLesson .edActions{display:flex;flex-wrap:wrap;gap:.65em;margin:1em 0}
+.mkLesson .edBtn,.mkLesson .edLine{max-width:100%;white-space:normal;text-align:left;box-sizing:border-box;line-height:1.55;height:auto}
+.mkLesson .edLine{flex-wrap:wrap;gap:.5em}
+.mkViews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}
+.mkBox svg{display:block;background:#102c39;border-radius:12px;width:100%;height:auto}
+.mkSignal{max-width:510px;margin:16px auto}
+.mkReadout{margin:14px 0;padding:12px 16px;border-radius:10px;background:var(--soft);border-left:4px solid #d49531;color:var(--type)}
+.mkReadout[data-ok=true]{border-color:#169c81}
+.mkBox input[type=range]{display:block;width:100%;margin:.5em 0 1em;accent-color:#13796b}
+.mkBox input[type=checkbox]{width:1.1em;height:1.1em;vertical-align:middle}
+@media(max-width:670px){.mkViews{grid-template-columns:minmax(0,1fr)}.mkLesson .edLine small{text-align:left}.mkLesson .edBtn{font-size:1rem}}
+
+.mkViews .smSvg{background:#f4faf9}

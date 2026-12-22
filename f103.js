@@ -38,8 +38,8 @@ function fIndex(){
  <p>先在浏览器看信号、试参数，再用 CubeMX 配置，在 CubeIDE 调试。最后把旋钮、按键和灯接到同一套系统里。</p>
  <div class="edActions"><a class="edBtn filled" href="#stm32/${next}">${count===0?'从第一课开始':count===fOrder.length?'回顾第一课':'继续第 '+two(fOrder.indexOf(next)+1)+' 课'}</a><a class="edBtn" href="#stm32/cube">安装与建工程</a></div></div>
  <aside><span>知识题已答对</span><b>${count} <small>/ ${fOrder.length} 课</small></b><progress max="${fOrder.length}" value="${count}"></progress><span>实操另存证据，答对不等于上板成功</span></aside></div>
- <div class="kitLinks"><a href="#start/print">先学 C 语言</a><a href="#start/path">先学电路</a><a href="#stm32/pins">配脚练习</a><a href="#stm32/schematic">嘉立创画板</a><a href="#tests">错题与复习</a><a href="#notes">我的笔记</a></div>
- ${fLibrary()}<div class="ptTree">${rows}</div>
+ <div class="kitLinks"><a href="#start/print">先学 C 语言</a><a href="#start/path">先学电路</a><a href="#stm32/pins">配脚练习</a><a href="#resources">中文资料</a><a href="#stm32/schematic">嘉立创画板</a><a href="#tests">错题与复习</a><a href="#notes">我的笔记</a></div>
+ ${mkIndex("mcu")}${smAtlas()}${fLibrary()}<div class="ptTree">${rows}</div>
  <h2>再动手一次</h2><div class="kitLinks">${bonus}</div>
  <h2>Arduino 对照课</h2><div class="kitLinks">${smRows.filter(r=>!fOrder.includes(r[0])).map(r=>`<a href="#stm32/${r[0]}">${r[1]}</a>`).join('')}<a href="#electronics">ESP32-S3 实验</a></div></section>`
 }
@@ -111,7 +111,7 @@ function fPage(id){
  <div class="ptRow"><a href="#stm32">← STM32 课程目录</a><small>${fTitle(id)}</small></div>
  <h1>${safe(t.title)}</h1><p class="ptGoal">${safe(t.goal)}</p>
  ${fContext(id)}<p><b>先弄懂　</b>${safe(t.before)}</p>${fLink(id)}
- ${fLine(t.flow)}${pinWidget(pinLessonScenes[id])}
+ ${smPicture(id)}${cnPerLesson(id)}${fLine(t.flow)}${pinWidget(pinLessonScenes[id])}
  <p class="fSafety">无板可先做读数练习和测试。接线前断电，只接低压逻辑，先核对板型与丝印。文中的数值示例和代码片段未经实板验证。</p>
  ${t.steps.map(([title,detail],k)=>`<h2>${two(k+1)}　${safe(title)}</h2><p>${safe(detail)}</p>${k===1?fMeter(id):''}`).join('')}
  <h2>对照操作与代码</h2>${fCode(t)}
@@ -122,7 +122,7 @@ function fPage(id){
  <label>记录类型　<select id="fSource" onchange="fEntry('${id}').source=this.value;save()">${['网页练习','图纸检查','电脑运行','硬件实测'].map(name=>`<option ${x?.source===name?'selected':''}>${name}</option>`).join('')}</select></label>
  <textarea rows="4" id="fEvidence" aria-label="实验记录" placeholder="条件、预期、观测、失败原因和复测结果" maxlength="2400" oninput="fEntry('${id}').draft=this.value;save()">${safe(x?.draft||'')}</textarea>
  <div class="ptRow"><button class="edBtn filled" onclick="fNote('${id}')">保存实验与答题笔记</button><a href="#notes">我的笔记</a></div><small role="status" id="fInfo">${x?.report?'已有验收记录。':'草稿保存在当前浏览器。'}</small></section>
- <h2>原始资料</h2>${edList(t.refs.map(([label,url])=>[url,label,new URL(url).hostname]))}
+ ${cnOriginal(id,t.refs)}
  ${fNav(id)}</article>`
 }
 Object.assign(pinScenes,{

@@ -1,10 +1,28 @@
 # 电子学社 · 从第一行代码到第一台机器人
 
+[开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
+
+以下为原站访问链接。
 [首页](https://joint-lab-zym-123.knobbyox7.chatgpt.site/) · [课程中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#courses) · [学习路线](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#road) · [项目工坊](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio) · [资源中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#resources) · [个人中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#me)
 [STM32 引脚速查图](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#pinout) 可按端口、封装脚号或外设查询。进入 [PWM 回测](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#guide/loopback)，点击本课引脚即可定位。图按 ST DS5319 图 8 绘制，适用于 STM32F103C8T6 的 LQFP48 封装。实物请按开发板丝印和原理图找同名网络，排针与封装编号不同。
 
 
-零基础先用浏览器运行第一行 C 程序。已有经验可以按编程基础、数学与物理、电子技术、嵌入式系统、Linux 与上位机、机械设计、控制与电机、机器人学、人工智能与具身智能九个方向找课。一个知识点可被几个方向引用，始终共用原课程编号和记录。机械设计先从传动、尺寸和装配入手。
+零基础先用浏览器运行第一行 C 程序。已有经验可以按编程基础、数学与物理、电子技术、嵌入式系统、Linux 与上位机、机械设计、控制与电机、机器人学、人工智能与具身智能九个方向找课。一个知识点可被几个方向引用，始终共用原课程编号和记录。机械设计以 SolidWorks 和开源机构拆读为主，二维工程图与 DXF 为选修。
+
+### [灯键板实操目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make)
+
+* [嘉立创 EDA 专业版](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/nets) 从 J1 的五个网络出发，按 B 站 Expert电子实验室分集索引查操作，再制作 B 版安装孔、检查回流、导出 Gerber 和 STEP。分 P 编号采用播放器顺序。
+* [SolidWorks](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/model) 从 roboArm 和 Moveo 拆读接口，重建底板，练习配合。[装配试验台](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/fit) 支持修改孔距、盖高和接头完整性。导出 DXF 含当前底板及两个孔，按 mm 导入，复测 50 × 35 与所选孔距。仅供教学，未校验工艺和实物。
+* [波特律动对照实操](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#make/port) 从 PA7 迁移到 PB0，用 TIM3 比较脉宽，再验证串口半包、错行、满队列和恢复。编译主机示例并检查断言。
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror examples/led_queue.c -o /tmp/led_queue
+/tmp/led_queue
+node tests/flow.cjs
+```
+
+新增实操按稳定的 make 路由保存到 makeV1。题目答对与提交实操记录分别标记，记录可随笔记导出。软件操作、实物测试和网页演示分开记录。
+
 
 用 Ctrl + K 或 ⌘ + K 搜索课程和实验。右上角的调色盘提供主题、主色、阅读字号、正文宽度、代码背景、动画和专注阅读设置。选择保存在原站浏览器的 joint-lab.v1 数据中，单独使用 appearanceV1 字段。个人中心可继续上次的课、重做错题、查看笔记或导出 Markdown。导出用于阅读和归档。
 
@@ -64,6 +82,14 @@ GPIO 和 PWM 回测提供 HAL、标准外设库、寄存器三种写法的局部
 | 视觉停车 | 区分消息没收到、收到太晚与动作未完成 | [ROS 2](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/topic0) · [帧龄](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#studio/age0) |
 
 每组含 A、B 两台单故障模拟设备。读数是教学回放，PB0 电流采用理想模型。工程项目的作品由学习者自行核验。各节的六步练习可以单独记草稿。新记录保存在原浏览器数据的 workshopV1 下，使用固定的案例和故障名作为键。不要重排 A、B 或复用旧故障名。重练保留曾经通过的标记，详细过程请先保存到笔记。已有题目、错题和实操记录独立统计。
+
+## 看图学 STM32
+
+[专题目录](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32) 可按现象找图，也可按讲义页码进入原课。先试 [PWM](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/pwm)，把 25% 改成 75%，指出变化的边沿。再进 [输入捕获](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#stm32/capture)，检查为什么断线后的旧值不能用于控制。每张图下方有一个读图任务和可展开的核对说明。
+
+- [中文资料中心](https://joint-lab-zym-123.knobbyox7.chatgpt.site/#resources) 按工具、寄存器、信号、通信、存储与画板分类。课内先看「中文资料与接线差异」，再根据需要打开英文手册。中文产品入口不保证附件均有译本。
+- 图为本站绘制的教学示意，参数与波形有标注的假设，不作为实测记录。切换图形不会写入成绩或覆盖笔记。
+- 图定义、课内问题与解读在 illustrations.js，中文资料及适配说明在 study-cn.js。运行 node tests/flow.cjs 可核对所有课程与图形的对应关系、SVG 输出和资料索引。
 
 ## 按 STM32 讲义找课
 

@@ -5,7 +5,7 @@ const edAreas=[
  ['circuit','电子技术','电路基础、测量与 PCB 设计','沿着一条灯路认识元件，学会测量、读图，再把图纸变成布线。','start/path','start/ohm start/led start/meter start/network start/holes start/nets start/divider start/switch start/rc electronics/setup electronics/draw electronics/divide electronics/supply electronics/scope electronics/pcb stm32/schematic stm32/layout stm32/route stm32/review','3','start/meter','接线、测量与画板','虚拟万用表'],
  ['mcu','嵌入式系统','STM32、ESP32 与实时系统','学会从手册查引脚，让外设采集信号，再安排多个任务按时执行。','start/pin','start/config start/bounce start/final stm32 electronics/boot electronics/onboard electronics/blink electronics/key electronics/irq electronics/pwm electronics/adc electronics/cal electronics/dma electronics/period electronics/timing electronics/queue electronics/lock electronics/uart electronics/rs485 electronics/i2c electronics/spi electronics/can electronics/frame electronics/stale','4 5 6','inside','从引脚到实时任务','芯片内部实验'],
  ['linux','Linux 与上位机','嵌入式 Linux、ROS 2 与通信','从进程、设备和日志开始，追踪一帧消息怎样到达另一个节点。','unit/7-1','unit/7-2 unit/8-1 electronics/network electronics/profile','7 8 13','studio/topic0','设备与消息','排查 ROS 2 收不到图像'],
- ['mechanics','机械设计','机械传动、尺寸与装配','从传动比和安装尺寸入手，用纸样、轮径和编码器验证设计。这里先收录与现有项目直接相关的机械基础。','unit/3-7','electronics/gear unit/2-7 unit/9-8 stm32/layout stm32/encoder unit/9-9','', 'studio/layout0','从传动到装配','封装与装配尺寸检查'],
+ ['mechanics','机械设计','SolidWorks 建模、装配与传动','从开源机器人学装配，给灯键板设计底板，试装后检查孔位和插拔空间。二维工程图与 DXF 可选学。','make/model','unit/3-7 electronics/gear unit/2-7 unit/9-8 stm32/layout stm32/encoder unit/9-9','', 'studio/layout0','从传动到装配','封装与装配尺寸检查'],
  ['control','控制与电机','PID、驱动与运动控制','先看轮速反馈，再研究控制误差、驱动输出和电流限制。','electronics/speed','electronics/drive stm32/pwm stm32/capture stm32/encoder unit/9-3 unit/9-4 unit/9-5 unit/9-6 unit/9-7 unit/9-8','', 'studio/wheel0','采样、驱动与反馈','轮速标定挑战'],
  ['robot','机器人学','运动学、定位与路径规划','把位置与姿态、反馈与规划连起来，最后把同一套思路迁移到不同机器人。','unit/1-5','unit/2-2 unit/9-1 unit/10-1 unit/11-1','9 10 11 14','drive','先理解运动闭环','差速小车实验'],
  ['ai','人工智能与具身智能','视觉感知、深度学习与具身策略','先弄清训练数据和输出含义，再看模型如何部署到设备上，验证机器人是否及时响应。','unit/12-1','unit/10-2 unit/12-6 unit/12-7 unit/13-2 unit/14-7','12 13','trace','从数据到动作','逐帧比较推理延迟']
@@ -133,10 +133,10 @@ function home(){
  <section class="edBlock"><div class="edTitle"><h2>动手试一试</h2><a href="#labs">进入实验室</a></div><div class="edGrid edFeatures">${features.map(([u,n,p,img])=>'<a href="#'+u+'"><div class="edScene" aria-hidden="true">'+img+'</div><h3>'+n+'</h3><p>'+p+'</p></a>').join('')}</div></section></div>`
 }
 function edItems(){
- return [...Object.entries(guides).map(([id,g])=>['guide/'+id,g.title,g.label,g.intro]),...zLessons.map(t=>['start/'+t.id,t.title,'零基础预备课',t.goal]),...list.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0],t.id+' '+t.row[1]]),...kitRows.map(t=>['electronics/'+t[0],t[1],'电子实操',t[5]]),...fLessons.map(t=>['stm32/'+t.id,t.title,'STM32 实验',t.goal]),...smRows.map(t=>['stm32/'+t[0],t[1],'STM32 与 Arduino',t[3]]),...swIds.map(id=>['studio/'+id,swCases[id].title,'工程排错',swCases[id].goal])]
+ return [...Object.entries(guides).map(([id,g])=>['guide/'+id,g.title,g.label,g.intro]),...zLessons.map(t=>['start/'+t.id,t.title,'零基础预备课',t.goal]),...list.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0],t.id+' '+t.row[1]]),...kitRows.map(t=>['electronics/'+t[0],t[1],'电子实操',t[5]]),...fLessons.map(t=>['stm32/'+t.id,t.title,'STM32 实验',t.goal]),...smRows.map(t=>['stm32/'+t[0],t[1],'STM32 与 Arduino',t[3]]),...swIds.map(id=>['studio/'+id,swCases[id].title,'工程排错',swCases[id].goal]),...mkLessons.map(t=>['make/'+t.id,t.title,mkTracks[t.area],t.goal+(t.area==='circuit'?' Expert电子实验室':'')])]
 }
 function edResults(query){
- const q=query.trim().toLowerCase(),pool=[...edAreas.map(t=>['courses/'+t[0],t[1],'学习方向',t[2]]),...edItems(),['pinout','STM32 引脚速查图','工具','STM32F103C8T6 48 脚 配脚 pinout GPIO PWM '+pinRows.map(r=>r.slice(0,2).join(' ')).join(' ')],...edLinks.map(t=>[...t,'栏目','']),['path','零基础实践主线','学习路线','STM32 实时系统 RTOS PCB'],['inside','拆解 PB0','芯片内部',''],['bench','闭环仿真','实验室','小车'],['tests','测验与复习','个人中心','错题'],['map','应用场景','项目工坊','机械臂 飞行器 云台 四足机器人 移动机器人'],['notes','技术笔记','个人中心','导出'],['trace','逐帧实验','实验室','延迟 积压']];
+ const q=query.trim().toLowerCase(),pool=[...edAreas.map(t=>['courses/'+t[0],t[1],'学习方向',t[2]]),...edItems(),['stm32','看图学 STM32','图解','波形 电路 引脚 图解 概念'],['resources','STM32 中文资料','中文教程','示例 中文版 HAL 外设'],['pinout','STM32 引脚速查图','工具','STM32F103C8T6 48 脚 配脚 pinout GPIO PWM '+pinRows.map(r=>r.slice(0,2).join(' ')).join(' ')],...edLinks.map(t=>[...t,'栏目','']),['path','零基础实践主线','学习路线','STM32 实时系统 RTOS PCB'],['inside','拆解 PB0','芯片内部',''],['bench','闭环仿真','实验室','小车'],['tests','测验与复习','个人中心','错题'],['map','应用场景','项目工坊','机械臂 飞行器 云台 四足机器人 移动机器人'],['notes','技术笔记','个人中心','导出'],['trace','逐帧实验','实验室','延迟 积压']];
  const rank=t=>t[1].toLowerCase().includes(q)?0:1;
  const hits=q?pool.filter(t=>q.split(/\s+/).every(w=>t.join(' ').toLowerCase().includes(w))).sort((a,b)=>rank(a)-rank(b)):pool.slice(0,edAreas.length);
  return '<p class="edDim">'+(q?'找到 '+hits.length+' 项':'按方向浏览')+'</p>'+hits.map(([url,n,tag])=>'<a class="edLine" href="#'+url+'"><b>'+safe(n)+'</b><small>'+safe(tag)+'</small></a>').join('')+(hits.length?'':'<p>可以试试「按键」「PWM」或「ROS」。</p>')
@@ -155,7 +155,7 @@ function courses(id){
  const [,title,,desc,first,links,chs,lab,sub,labName]=edAreas[i],items=edItems();
  const entries=[...new Set([first,...links.split(' ')])].map(k=>k==='stm32'?['stm32','STM32 与 Arduino 专题','配脚、时钟、驱动与 PCB']:items.find(t=>t[0]===k));
  const more=chs?chs.split(' ').map(j=>chapter(Number(j)-1)).flat().filter(t=>!entries.some(e=>e[0]==='unit/'+t.id)):[];
- edPanel(title,desc,`<div class="edActions"><a href="#${first}" class="edBtn filled">从第一课开始</a><a href="#${lab}" class="edBtn">${labName}</a>${id==='mcu'?'<a href="#stm32" class="edBtn">STM32 全部课程</a><a href="#pinout" class="edBtn">引脚速查图</a>':''}<a href="#courses">所有方向</a></div><h2>分层知识树</h2>${pathTree(id)}<details><summary>原有目录 · ${sub}</summary><div class="edBox">${edList(entries)}</div>${more.length?'<h2>更多相关课程</h2><div class="edBox">'+edList(more.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0]]))+'</div>':''}</details>`)
+ edPanel(title,desc,`<div class="edActions"><a href="#${first}" class="edBtn filled">从第一课开始</a><a href="#${lab}" class="edBtn">${labName}</a>${id==='mcu'?'<a href="#stm32" class="edBtn">STM32 全部课程</a><a href="#pinout" class="edBtn">引脚速查图</a>':''}<a href="#courses">所有方向</a></div>${mkTracks[id]?mkIndex(id):''}<h2>分层知识树</h2>${pathTree(id)}<details><summary>原有目录 · ${sub}</summary><div class="edBox">${edList(entries)}</div>${more.length?'<h2>更多相关课程</h2><div class="edBox">'+edList(more.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0]]))+'</div>':''}</details>`)
 }
 function me(){
  const read=list.filter(t=>learning.read[t.id]).length;
@@ -163,8 +163,8 @@ function me(){
  ['start/'+zFirst().id,'零基础预备课',zCount()+' / '+zLessons.length+' 课已通过'],['unit/'+prevLesson().id,'继续学习 · '+prevLesson().row[0],read+' / '+list.length+' 节已读'],['tests','测验与复习',misses().length+' 道技术栈错题'],['start/review','预备课复习',zLessons.filter(t=>zWeak(t.id)).length+' 课有错题'],['studio','工程排错',swCount()+' / '+swIds.length*2+' 项通过'],['notes','技术笔记',state.notes.length+' 篇'],['map','应用场景与阶段项目','五条实践路线']])}</div>`)
 }
 function resources(){
- edPanel('资源中心','从官方资料开始，按教程完成工具安装和第一次验证。',`<h2>安装与练习</h2><div class="edBox">${edList([['start/print','安装 GCC 并运行 C 程序','Windows · MSYS2'],['electronics/setup','安装嘉立创 EDA','从首张原理图开始'],['stm32/cube','配置 STM32 开发环境','CubeMX 与 CubeIDE'],['electronics/boot','配置 ESP-IDF','乐鑫开发环境'],['stm32/uno','Arduino IDE','上传第一份草图']])}</div>
- <h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],new URL(mcuSources[k]).hostname]))}</div><h2>项目资料</h2>${edList([[repo,'课程源码与示例','GitHub · 私有仓库'],[page,'学习路线文档','ChatGPT Page']])}`)
+ edPanel('资源中心','从官方资料开始，按教程完成工具安装和第一次验证。',`<div class="edActions"><a class="edBtn filled" href="#make">嘉立创 EDA、SolidWorks 与波特律动实操</a></div><h2>安装与练习</h2><div class="edBox">${edList([['start/print','安装 GCC 并运行 C 程序','Windows · MSYS2'],['electronics/setup','安装嘉立创 EDA','从首张原理图开始'],['stm32/cube','配置 STM32 开发环境','CubeMX 与 CubeIDE'],['electronics/boot','配置 ESP-IDF','乐鑫开发环境'],['stm32/uno','Arduino IDE','上传第一份草图']])}</div>
+ ${cnHub()}<h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],cnLanguage(mcuSources[k])]))}</div><h2>项目资料</h2>${edList([[repo,'课程源码与示例','GitHub · 私有仓库'],[page,'学习路线文档','ChatGPT Page']])}`)
 }
 function edRoad(){
  const i=routes[learning.path]?Number(learning.path):0;
@@ -228,7 +228,7 @@ function edMount(){
 function edNavigate(name){
  roadDispose();
  edClose();
- const section=({pinout:'courses',path:'road',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',inside:'labs',trace:'labs',loop:'road',practice:'road',map:'studio',quiz:'studio',bench:'labs',drive:'labs',lab:'labs',test:'me',tests:'me',notes:'me'})[name]||name;
+ const section=({make:'courses',pinout:'courses',path:'road',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',inside:'labs',trace:'labs',loop:'road',practice:'road',map:'studio',quiz:'studio',bench:'labs',drive:'labs',lab:'labs',test:'me',tests:'me',notes:'me'})[name]||name;
  document.querySelectorAll('#edHead a').forEach(a=>a.classList.toggle('edActive',a.hash==='#'+section));
  if(document.documentElement)document.documentElement.dataset.view=name;
 }

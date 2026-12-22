@@ -26,21 +26,21 @@ const pathTopics={
  ['面包板与仪器','沿同一个网络追线，明确两个探头各测什么。','zholes zmeter eblink escope 3-6 3-8','示波器探头补偿与带宽'],
  ['读传感器','验证分压、输入阻抗和标定误差。','zdivider zrc edivide 3-5 3-3 eadc ecal wvolt','运放缓冲与抗混叠'],
  ['数字电路与按键','对照上拉和开漏，解释抖动与误触发。','zswitch 3-2 ekey zbounce eirq wkey','逻辑门与施密特触发器'],
- ['嘉立创 EDA 原理图','建立工程、核对网标、封装与管脚编号。','esetup znets edraw 3-4 sread sschematic','从手册新建符号和封装'],
- ['PCB 制作与检查','按板框摆件，沿飞线布线，输出实际尺寸纸样。','epcb slayout sroute sreview wlayout','打样前检查 Gerber 与 BOM']
+ ['嘉立创 EDA 原理图','建立工程、核对网标、封装与管脚编号。','esetup znets edraw 3-4 sread sschematic bnets bheader'],
+ ['PCB 制作与检查','按板框摆件，沿飞线布线，输出实际尺寸纸样。','epcb slayout sroute sreview wlayout boutline bcopper bhandoff']
  ],
  mcu:[
  ['单片机与启动','沿复位入口追到 main，分清存储器和外设。','suses sselect 4-1 4-5 sbootstack'],
- ['工具链与下载','在 CubeMX 画配置，在 CubeIDE 构建和单步。','scube zconfig sblink sswdebug'],
+ ['工具链与下载','在 CubeMX 画配置，在 CubeIDE 构建和单步。','scube zconfig sblink sswdebug bport'],
  ['数据手册与引脚','从封装圆点找到 PB0，再判断复用冲突。','sread zpin spins srails'],
  ['GPIO 输入输出','把一行代码、电平和灯的极性对应起来。','4-2 sblink goutput zswitch zfinal wlamp sregbits ssensor'],
  ['显示与状态输出','先用串口检查显示所需的数据。','suart soled'],
  ['外部中断与 NVIC','用按键复现抖动，区分边沿和一次有效操作。','zbounce sirq 4-6 wkey sexti'],
  ['RCC 与时钟树','沿总线定位定时器真正使用的时钟。','sclock gtick spll'],
- ['TIM 定时器','先数脉冲，再输出、捕获和测量速度。','gtick gpulse spwm wpulse scapture gloopback 4-8 sencoder 4-3 scounting sservolimit sbridge squad'],
+ ['TIM 定时器','先数脉冲，再输出、捕获和测量速度。','gtick gpulse spwm wpulse scapture gloopback 4-8 sencoder 4-3 scounting sservolimit sbridge squad bduty'],
  ['ADC 采样','计算电压，留独立点检查标定。','sadc ecal 3-3 wvolt simpedance'],
  ['DMA 与缓冲区','标出采样正在写哪一半，CPU 何时可读。','4-4 sdma 4-7 wbuffer shalfdma'],
- ['USART 与协议解析','从回环到帧解析，故意截断消息并重新同步。','suart 6-1 6-8 eframe ers485 sidle spacket'],
+ ['USART 与协议解析','从回环到帧解析，故意截断消息并重新同步。','suart 6-1 6-8 eframe ers485 sidle spacket bqueue'],
  ['I²C 两线总线','看懂地址、应答和读寄存器的过程。','6-2 si2c ei2c sunblock simu'],
  ['SPI 同步通信','确认时钟采样边沿，先回环后接器件。','sspi espi sspimode snor'],
  ['CAN 与节点互联','先验证控制器，再验证收发器和仲裁。','scan 6-3 ecan 6-4 scanfilter'],
@@ -61,8 +61,9 @@ const pathTopics={
  ['算力与性能','从相机缓冲到异构部署，拿持续测试结果选板。','7-4 7-8 13-1 13-3 13-4 13-5 13-6 13-8 13-9 eprofile']
  ],
  mechanics:[
+ ['SolidWorks 参数化建模','拆读开源装配，用中心基准控制孔距。','bmodel bsketch bholes'],
  ['从轴到轮子','画传动链，区分电机轴和输出轴。','3-7 egear 2-7','轴承、联轴器与传动比选型'],
- ['尺寸与装配','用纸样验证孔位，再检查接口是否被遮挡。','slayout wlayout','CAD 草图约束、拉伸与工程图｜装配干涉检查'],
+ ['尺寸与装配','用纸样验证孔位，再检查接口是否被遮挡。','slayout wlayout bmates bfit bdrawing'],
  ['测量和校正','区分回差、轮径错误与摩擦。','sencoder 9-8 9-9 10-8','公差链与反向间隙补偿']
  ],
  control:[
@@ -88,11 +89,12 @@ const pathTopics={
  ]
 };
 function pathURL(token){
- const prefix={z:'start',e:'electronics',s:'stm32',g:'guide',w:'studio'}[token[0]];
+ const prefix={b:'make',z:'start',e:'electronics',s:'stm32',g:'guide',w:'studio'}[token[0]];
  return prefix?prefix+'/'+token.slice(1):'unit/'+token
 }
 function pathState(url){
  const [kind,id]=url.split('/');
+ if(kind==='make')return mkStatus(id);
  if(kind==='unit')return learning.scores[id]===0?(learning.done[id]?'已完成':'待实操'):learning.scores[id]>0?'待复习':learning.read[id]?'已读':'';
  if(kind==='start')return zDone(id)?'已通过':zWeak(id)?'待复习':'';
  if(kind==='guide')return labStatus(id);
@@ -318,12 +320,12 @@ function guide(id){
  labValues=[...labDefaults[id]];
  app.innerHTML=`<article class="ptGuide"><div class="ptRow"><a href="#path">零基础实践主线</a><a href="#${g.before[0]}">前置 · ${g.before[1]}</a></div>
  <h1>${g.title}</h1><p class="ptGoal">${g.goal}</p><p>${g.intro}</p>
- ${pinWidget(pinGuideScenes[id])}
+ ${smPicture(smGuidePicture[id])}${cnPerLesson(smGuidePicture[id])}${pinWidget(pinGuideScenes[id])}
  ${g.steps.map(([t,p],j)=>'<h2>'+t+'</h2><p>'+p+'</p>'+(id==='pulse'&&j===1?labWire()+'<a href="#stm32/blink">查看接线和单步调试</a>':'')+(benchCode[id]&&j===3?benchWiring(id):'')+(j===2?'<section id="ptLab">'+labPanel(id)+'</section>':'')).join('')}
  ${benchExtra(id)||`<h2>对照代码</h2><pre><code>${safe(g.code)}</code></pre><p>${g.explain}</p>`}
  <div class="ptGoal"><b>结果对不上，先查哪里？</b><p>${g.fault}</p></div>
  ${benchJournal(id)}<section id="ptQuiz"></section><div class="ptRow"><button class="edBtn" onclick="labSave('${id}',this)">保存实验与答题笔记</button><a href="#notes">我的笔记</a></div>
- <h2>查原始资料</h2>${edList(source.map(([title,url])=>[url,title,new URL(url).hostname]))}
+ ${cnOriginal(smGuidePicture[id],source)}
  <div class="ptRow"><a href="#courses/mcu">嵌入式知识树</a><a class="edBtn filled" href="#${g.next[0]}">下一节 · ${g.next[1]}</a></div></article>`;
  labPaint(id);labQuiz(id);if(benchCode[id])benchTab(id,0)
 }

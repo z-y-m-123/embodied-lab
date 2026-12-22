@@ -61,6 +61,8 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <link rel="stylesheet" href="pathways.css">
 <link rel="stylesheet" href="pinout.css">
 <link rel="stylesheet" href="f103.css">
+<link rel="stylesheet" href="illustrations.css">
+<link rel="stylesheet" href="making.css">
 </head><body>
 <header id="edHead"></header>
 <dialog id="edDialog" aria-labelledby="edDialogTitle"></dialog>
@@ -149,6 +151,9 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <script src="pinout.js"></script>
 <script src="f103-lessons.js"></script>
 <script src="f103.js"></script>
+<script src="illustrations.js"></script>
+<script src="study-cn.js"></script>
+<script src="making.js"></script>
 <script src="electronics.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
@@ -280,6 +285,7 @@ let lines=['# 电子学社 · 学习记录',new Date().toLocaleDateString(),prof
 lines.splice(3,0,'## 技术栈学习进度',...list.map(t=>t.id+' '+t.row[0]+' ｜ '+(learning.read[t.id]?'已读':'未标记已读')+' ｜ '+(learning.scores[t.id]===0?'答对':learning.scores[t.id]>0?'复习':'未答')+' ｜ '+(learning.done[t.id]?'已实操':'待实操')),'## 待复习知识点',...misses().map(t=>t.row[4]+'\n\n'+t.row[5]+'。'+t.row[8]));if(active.result)quiz.forEach((q,i)=>lines.push('### '+q[0]+' · '+(q[3]===active.result[i]?'答对':'待复习'),q[1],'作答　'+(q[2][active.result[i]]||'不确定'),'参考　'+q[2][q[3]],q[4]));else lines.push('尚未完成测评。');
 if(state.guideV1)lines.push('## 实践主线',...Object.keys(guides).filter(id=>state.guideV1[id]).map(labRecord));
 lines.push(...zExport(),...swExport());
+if(state.makeV1)lines.push('## 画板、装配与固件',...mkLessons.filter(t=>Object.hasOwn(state.makeV1,t.id)).map(mkRecord));
 if(state.f103V1)lines.push('## STM32 实验课',...fLessons.filter(t=>Object.hasOwn(state.f103V1,t.id)).map(t=>fRecord(t.id)));
 lines.push('## STM32 与 Arduino',...smRows.map(r=>{let e=smData()[r[0]];return '- '+r[1]+' ｜ '+(e?.correct?'答对':e?.correct===false?'复练':'未答')+' ｜ '+(e?.record||'没有记录')}));
 lines.push('## 嘉立创电子实操',...kitRows.map(r=>{let p=kitProgress()[r[0]];return '- '+r[1]+' ｜ '+(p?.passed?'预测通过':'待预测')+' ｜ '+(p?.measured?'有实测记录':'未记录实测')}));
@@ -2490,7 +2496,7 @@ question(t,'inline');
 function confirmLab(id){learning.done[id]=!learning.done[id];save();$('#checkLab').textContent=learning.done[id]?'已完成实操 · 撤销':'标记实操完成'}
 function markRead(id){learning.read[id]=!learning.read[id];save();$('#readBtn').textContent=learning.read[id]?'已读 · 撤销':'标记已读'}
 async function copySample(b,i){try{await navigator.clipboard.writeText(chapters[i][7][2]);b.textContent='已复制'}catch{let range=document.createRange();range.selectNodeContents(b.closest('details').querySelector('code'));let s=window.getSelection();s.removeAllRanges();s.addRange(range);b.textContent='已选中，请手动复制'}}
-function tests(){let m=misses();app.innerHTML=`<section class="train"><div class="eyebrow">学习记录</div><h1>测验与复习</h1>${labReport()}${zReport()}${smStatus()}${fReview()}${swReview()}<p>${list.length} 节课 · 已读 ${list.filter(t=>learning.read[t.id]).length} 节 · 答对 ${correct(list)} 题 · 待复习 ${m.length} 题 · 自评完成 ${list.filter(t=>learning.done[t.id]).length} 次实操</p>
+function tests(){let m=misses();app.innerHTML=`<section class="train"><div class="eyebrow">学习记录</div><h1>测验与复习</h1>${labReport()}${zReport()}${smStatus()}${fReview()}${mkReview()}${swReview()}<p>${list.length} 节课 · 已读 ${list.filter(t=>learning.read[t.id]).length} 节 · 答对 ${correct(list)} 题 · 待复习 ${m.length} 题 · 自评完成 ${list.filter(t=>learning.done[t.id]).length} 次实操</p>
 <div class="actions"><a class="btn primary" href="#test/mix">跨章测评 · ${chapters.length} 题</a><a class="btn" href="#test/loop">闭环小测</a>${m.length?'<a class="btn" href="#test/retry">重练错题 · '+m.length+' 题</a>':''}<a class="btn" href="#unit/${prevLesson().id}">返回学习</a></div>
 <div class="actions"><a href="#practice">基础实训 · 已通过 ${evidencePassed()}/${fieldTasks.length}</a><a href="#test/trace">联调测验 · ${newIds.length} 题</a></div>${suggestions(list)}<h2>按技术栈练习</h2><div class="quizgrid">${chapters.map((c,i)=>{let arr=chapter(i),n=correct(arr);return '<a href="#test/'+(i+1)+'"><strong>'+chapterHeading(i)+'</strong><small>'+c[3]+' · 答对 '+n+'/'+arr.length+'</small><div class="progress"><i style="width:'+100*n/arr.length+'%"></i></div></a>'}).join('')}</div><h2>错题记录</h2>${m.map(t=>'<a class="review" href="#unit/'+t.id+'">'+t.row[0]+'<small>回看讲解</small></a>').join('')||'<p>暂无待复习题。选“不确定”也会加入这里。</p>'}<p class="small" style="margin-top:22px">统计每道题最近一次作答。已读、答对与独立完成实验分开记录。切换设备前可在页底导出笔记。</p></section>`}
 let round, order=[];
@@ -2739,7 +2745,7 @@ function fieldLink(id){
  if(i<0)i=['13-3','14-5','10-5','13-5'].indexOf(id);
  return i<0?'':`<a href="#practice/${i}">实训 · ${fieldTasks[i][0]}</a>`}
 
-function render(){let [name,param]=location.hash.slice(1).split('/');let f={pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
+function render(){let [name,param]=location.hash.slice(1).split('/');let f={make,pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
 
 edMount();$('#export').onclick=download;window.onhashchange=render;render()
 </script></body></html>

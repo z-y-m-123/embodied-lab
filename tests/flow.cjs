@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -326,7 +326,7 @@ console.log('OK:',zrows.length,'primer lessons, all traces, independent quizzes,
 // The new subject routes are views of existing lessons, never a second progress index.
 const areas=JSON.parse(run('JSON.stringify(edAreas)'));
 const indexed=run('edItems().map(t=>t[0])');
-assert.equal(new Set(indexed).size,ids.length+units.length+zrows.length+kits.length+incidentIds.length+run('Object.keys(guides).length+fLessons.length'));
+assert.equal(new Set(indexed).size,ids.length+units.length+zrows.length+kits.length+incidentIds.length+run('Object.keys(guides).length+fLessons.length+mkLessons.length'));
 assert.equal(new Set(areas.map(a=>a[0])).size,9);
 const showRoute=path=>{
  run("location.hash="+JSON.stringify('#'+path)+";render()");
@@ -608,3 +608,102 @@ assert.deepEqual(afterF.notes.slice(1),beforeF.notes);
 for(const key of ['course','routeMapV1','mcuLab','guideV1','electronics','workshopV1'])
  assert.deepEqual(JSON.parse(saved)[key],beforeF[key],key);
 console.log('OK:',orderF.length,'STM32 lessons,',newRows.length,'added,',newRows.flatMap(t=>t.quiz).length,'questions,',Object.keys(examplesF).length,'Python snippets, review, notes, export and stable storage');
+// A picture is a transient teaching aid. It cannot change an assessment or a notebook.
+const beforePictures=saved;
+const pics=run('Object.keys(stmPictures.figs)'),rendered=[],covered=new Set();
+assert.deepEqual(Array.from(run('Object.keys(stmPictures.topics)')).sort(),[...orderF].sort());
+assert.deepEqual(Array.from(run('Object.keys(cnRead)')).sort(),[...orderF].sort());
+const chinese=showRoute('resources');
+for(const [label,url] of run('Object.values(cnShelf)')){
+ assert.ok(new URL(url).protocol==='https:'&&chinese.includes(url),label);
+}
+assert.ok(showRoute('stm32').includes('按现象找实验'));
+for(const id of orderF){
+ const view=showRoute('stm32/'+id);
+ const [pic,initial,question,exercise,explanation]=run(`stmPictures.topics['${id}']`);
+ assert.ok(view.includes(question)&&view.includes(exercise)&&view.includes(explanation),id);
+ assert.equal((view.match(/class="vi"/g)||[]).length,1);
+ assert.ok(view.includes('中文资料与接线差异'));
+ const selected=run(`cnRead['${id}'].split(' ').map(k=>cnShelf[k])`);
+ assert.ok(selected.length>0&&selected.every(([label,url])=>view.includes(url)&&view.includes(label)),id);
+ const states=run(`stmPictures.figs['${pic}'].states`);
+ assert.ok(states.length>=2&&states[initial]);
+ if(covered.has(pic))continue;
+ covered.add(pic);
+ const variants=new Set();
+ for(let i=0;i<states.length;i++){
+  const markup=run(`smPicBody('${id}',${i})`);
+  const svg=markup.slice(0,markup.indexOf('</svg>')+6);
+  assert.ok(markup.includes(states[i][1]),pic);
+  assert.doesNotMatch(svg,/NaN|undefined|Infinity|<script|foreignObject/i);
+  variants.add(svg.split('</title>')[1]);rendered.push(svg)
+ }
+ assert.equal(variants.size,states.length,pic);
+}
+assert.equal(covered.size,pics.length);
+execFileSync('python3',['-c',`import sys, xml.etree.ElementTree as ET
+for svg in ET.fromstring(sys.stdin.read()):
+    assert svg.get('role') == 'img' and svg.get('aria-label')
+    assert svg.findtext('title')
+    for element in svg.findall('text'):
+        assert 0 <= float(element.get('x')) <= 360 and 0 <= float(element.get('y')) <= 188`],{input:'<collection>'+rendered.join('')+'</collection>'});
+for(const g of run('Object.keys(guides)'))assert.match(showRoute('guide/'+g),/中文资料与接线差异/);
+assert.match(run('smPicBody("pwm",1)'),/CCR 750/);
+assert.match(run('smPicBody("imu",1)'),/−1 g/);
+assert.match(run('smPicBody("capture",2)'),/本次无效/);
+assert.match(run('smPicBody("idle",2)'),/校验失败/);
+assert.match(run('smPicBody("regbits",2)'),/低时吸收电流/);
+assert.equal(saved,beforePictures);
+console.log('OK:',covered.size,'diagram groups,',rendered.length,'SVG states,',run('Object.keys(cnShelf).length'),'Chinese resources, no progress changes');
+const switchState=run(`(()=>{
+ const result={},flags=[];
+ const buttons=[0,1,2,3].map(k=>({setAttribute:(attr,v)=>{flags[k]=v}}));
+ const btn={closest:()=>({querySelectorAll:()=>buttons,querySelector:()=>result})};
+ smChoosePic(btn,'pwm',1);
+ return {flags,body:result.innerHTML}
+})()`);
+assert.deepEqual([...switchState.flags],[false,true,false,false]);
+assert.match(switchState.body,/CCR 750/);
+assert.equal(saved,beforePictures);
+// The added modules have no positional dependencies on the original scores.
+const beforeMake = run('JSON.stringify([state.course,state.f103V1,state.mcuLab,state.electronics])');
+const makes = run('mkLessons');
+assert.ok(showRoute('make').includes('嘉立创'));
+for(const t of makes){
+ const page=showRoute('make/'+t.id);
+ assert.ok(page.includes(t.title)&&page.includes('<svg')&&page.includes(t.proof));
+ assert.ok(indexed.includes(t.base),t.base);
+ assert.ok(t.steps.length>=4&&t.quiz[3].length>10);
+ for(const k of t.refs.split(' '))assert.ok(run(`!!(mkRefs['${k}']||mkVideo['${k}'])`),k);
+ const pick=j=>run(`mkAnswer('${t.id}',${j})`);
+ pick((t.quiz[2]+1)%3);
+ assert.ok(showRoute('tests').includes('重测 · '+t.title));
+ assert.ok(showRoute('make/'+t.id).includes(t.quiz[3]));
+ pick(t.quiz[2]);
+ assert.equal(run(`pathState('make/${t.id}')`),'已答对');
+ assert.equal(JSON.parse(saved).makeV1[t.id].count,2);
+ assert.ok(!showRoute('tests').includes('重测 · '+t.title));
+}
+for(const k of run("Object.keys(mkTopics)"))assert.ok(showRoute('stm32/'+k).includes('动手验证'),k);
+assert.match(showRoute('make/port'),/getting-started_software/);
+assert.match(showRoute('make/copper'),/BV1At421h7Ui\?p=22/);
+assert.match(run('mkSignal("queue",3)'),/置高/);
+assert.match(run('mkSignal("duty",2)'),/750 µs/);
+assert.match(run('mkSignal("port",1)'),/PIN_0/);
+assert.match(run('mkPlots(31,26,true)'),/偏移 -1 mm.*拔出余量 1.4 mm/s);
+assert.match(run('mkPlots(32,18,true)'),/相交/);
+assert.match(run('mkPlots(32,28,false)'),/净空未知/);
+for(let p=29;p<=35;p++){
+ const pairs=run(`mkDxf(${p})`).trim().split('\r\n');
+ assert.equal(pairs.length%2,0);
+ assert.equal(pairs.filter(x=>x==='LINE').length,4);
+ assert.equal(pairs.filter(x=>x==='CIRCLE').length,2);
+ assert.ok(pairs.join(' ').includes(`10 ${9+p} 20 9 30 0 40 1.6`));
+}
+showRoute('make/fit');
+element('#mkDraft').value='插拔余量 <1.4> mm';
+element('#mkMode').value='网页模拟';
+run("mkNote('fit'); download()");
+exported.text().then(md=>assert.ok(md.includes('网页模拟 · 插拔余量 <1.4> mm')&&md.includes('旧笔记')));
+assert.equal(run('JSON.stringify([state.course,state.f103V1,state.mcuLab,state.electronics])'),beforeMake);
+console.log('OK:',makes.length,'making labs,',run('Object.keys(mkTopics).length'),'resource mappings, fit checks, DXF, quiz, notes and old records');
