@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -763,3 +763,89 @@ exported.text().then(md=>{
  assert.ok(md.includes('## 学习档案 · 作品集（本机汇总）'),'portfolio export section appended');
  console.log('OK: markdown export keeps old sections and appends the portfolio summary');
 });
+
+// 《数模电基础》独立课程：24 讲、只读渲染、自测与显式 iaV1 进度、搜索/入口。
+const analogParts=JSON.parse(run('JSON.stringify([analogCourseAnalog,analogCourseDigital].map(p=>({part:p.part,title:p.title,chapters:p.chapters.map(c=>({id:c.id,title:c.title,lessons:c.lessons.map(l=>({id:l.id,title:l.title,minutes:l.minutes,goals:l.goals.length,sections:l.sections.length,keyPoints:l.keyPoints.length,quiz:l.quiz,options:l.quiz.map(q=>q.options.length),practiceLinks:l.practice.links.length,related:l.related.length}))}))})))'));
+assert.equal(analogParts.length,2);
+assert.equal(analogParts[0].part,'analog'); assert.equal(analogParts[1].part,'digital');
+const analogLessons=analogParts.flatMap(p=>p.chapters.flatMap(c=>c.lessons));
+assert.equal(analogParts[0].chapters.length,6); assert.equal(analogParts[1].chapters.length,6);
+assert.equal(analogLessons.length,24);
+assert.deepEqual([...new Set(analogLessons.map(l=>l.id))],['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12','d1','d2','d3','d4','d5','d6','d7','d8','d9','d10','d11','d12']);
+const answerSlots=[0,0,0,0];
+for(const l of analogLessons){
+ assert.ok(l.title&&l.minutes>=15&&l.minutes<=25,l.id+' meta');
+ assert.ok(l.goals>=2&&l.sections>=3&&l.keyPoints>=3,l.id+' structure');
+ assert.ok(l.quiz.length>=2&&l.practiceLinks>=1&&l.related>=2&&l.related<=3,l.id+' support');
+ for(const q of l.quiz){
+  assert.ok(q.options.length===4,l.id+' quiz options');
+  assert.ok(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length,l.id+' quiz answer');
+  assert.ok(q.why&&q.why.length>8,l.id+' quiz why');
+  assert.ok(!/以上(都|均|全)|都不对|都对/.test(q.q+' '+q.options.join(' ')),l.id+' no ambiguous all-of-the-above');
+  answerSlots[q.answer]++;
+ }
+}
+assert.ok(answerSlots.every(n=>n>=6),'quiz answer positions spread '+answerSlots.join('/'));
+const analogLinks=JSON.parse(run(`JSON.stringify((()=>{const out=[];for(const p of [analogCourseAnalog,analogCourseDigital])for(const c of p.chapters)for(const l of c.lessons)for(const x of [...(l.related||[]),...(l.practice&&l.practice.links||[])])out.push({lesson:l.id,href:x.href,label:x.label});return out})())`));
+assert.ok(analogLinks.length>=120);
+const validLinks=new Set(JSON.parse(run(`JSON.stringify([
+ ...zLessons.map(t=>'#start/'+t.id),...list.map(t=>'#unit/'+t.id),...kitRows.map(r=>'#electronics/'+r[0]),...fLessons.map(l=>'#stm32/'+l.id),...swIds.map(id=>'#studio/'+id),
+ ...['#analog','#plan','#plan/robot','#plan/firmware','#plan/embodied','#plan/hardware','#capstones','#capstones/light-board','#capstones/rover-parking','#capstones/arm-grasp','#labs','#portfolio','#feedback','#resources','#pinout','#road','#map']
+])`)));
+for(const l of analogLessons)validLinks.add('#analog/'+l.id);
+const extAllowed=['https://falstad.com/circuit/','https://wokwi.com/','https://www.tinkercad.com/circuits'];
+for(const x of analogLinks){
+ if(x.href.startsWith('#'))assert.ok(validLinks.has(x.href),'unknown course link '+x.lesson+' '+x.href);
+ else assert.ok(extAllowed.includes(x.href),'external link not allowed '+x.lesson+' '+x.href);
+ assert.ok(x.label&&x.label.length>2,'link label '+x.lesson);
+}
+// Read-only rendering of the course overview and a lesson (fresh state untouched).
+const iaBeforeAnalog=run('JSON.stringify(state.iaV1)'), savedBeforeAnalog=saved;
+const analogOverview=showRoute('analog');
+for(const text of ['数模电基础','24 讲','两条主线','模拟电子','数字电子','自测','先搞清楚'])assert.ok(analogOverview.includes(text),'overview: '+text);
+assert.ok(analogOverview.includes('href="#analog/a1"'));
+assert.ok(analogOverview.includes('#analog')||analogOverview.includes('analog/a9'));
+const a1Page=showRoute('analog/a1');
+for(const text of ['电压、电流与功率','自测','SELF CHECK','你能做到','本讲和站内哪里对应','标记完成'])assert.ok(a1Page.includes(text),'a1: '+text);
+assert.ok(showRoute('analog/d12').includes('测量与调试'));
+assert.ok(showRoute('analog/no-such-lesson').includes('两条主线'),'unknown lesson falls back to overview');
+for(const l of analogLessons){
+ const page=showRoute('analog/'+l.id);
+ assert.ok(page.includes(l.title),l.id+' title rendered');
+ assert.ok(page.includes('archAnalog-quiz')&&page.includes('archAnalog-related'),l.id+' quiz and related');
+}
+assert.equal(run('JSON.stringify(state.iaV1)'),iaBeforeAnalog,'rendering analog pages must not create iaV1');
+assert.equal(saved,savedBeforeAnalog,'rendering analog pages must not save');
+assert.equal(run('typeof state.iaV1'),'undefined','fresh course render leaves iaV1 absent');
+// Explicit interactions only: wrong answer persists; all-correct auto-completes; manual mark; keep other iaV1 fields.
+const a1Quiz=JSON.parse(run('JSON.stringify(analogCourseAnalog.chapters[0].lessons[0].quiz)'));
+const wrong0=(a1Quiz[0].answer+1)%a1Quiz[0].options.length;
+run("state.iaV1={keep:{answer:42}}");
+assert.equal(run("archAnalogAnswer('a1',0,"+wrong0+")"),true);
+let iaAfterWrong=JSON.parse(run('JSON.stringify(state.iaV1)'));
+assert.deepEqual(iaAfterWrong.keep,{answer:42});
+assert.equal(iaAfterWrong.analog.quiz.a1[0],wrong0);
+assert.equal(iaAfterWrong.analog.done.a1,undefined);
+assert.ok(saved.includes('"iaV1"'),'answer saves joint-lab.v1');
+const savedAfterWrong=saved;
+assert.equal(run("archAnalogAnswer('a1',0,"+a1Quiz[0].answer+")"),true);
+assert.equal(run("archAnalogAnswer('a1',1,"+a1Quiz[1].answer+")"),true);
+const iaAfterRight=JSON.parse(run('JSON.stringify(state.iaV1)'));
+assert.deepEqual(iaAfterRight.analog.quiz.a1,[a1Quiz[0].answer,a1Quiz[1].answer]);
+assert.equal(iaAfterRight.analog.done.a1,1,'all-correct auto-completes');
+assert.notEqual(saved,savedAfterWrong);
+assert.equal(run("archAnalogMarkDone('d1')"),true);
+const iaAfterMark=JSON.parse(run('JSON.stringify(state.iaV1)'));
+assert.equal(iaAfterMark.analog.done.d1,1,'manual done persists');
+assert.deepEqual(iaAfterMark.keep,{answer:42},'iaV1 other fields preserved');
+assert.equal(run("archAnalogAnswer('no-such',0,0)"),false);
+assert.equal(run("archAnalogMarkDone('no-such')"),false);
+assert.ok(run('archAnalogSearchItems().length')>=25);
+for(const [q,marker] of [['数模电','#analog'],['运放','#analog/a9'],['触发器','#analog/d5']])assert.ok(run("edResults('"+q+"')").includes(marker),'search '+q);
+run('edHeader()');
+assert.ok(element('#edHead').innerHTML.includes('href="#analog"'),'course menu links analog');
+const homeWithAnalog=showRoute('home');
+assert.ok(homeWithAnalog.includes('href="#analog"')&&homeWithAnalog.includes('数模电基础'),'home links analog course');
+const afterAnalog=showRoute('analog');
+assert.ok(afterAnalog.includes('已学 1 / 24 讲')||afterAnalog.includes('已学 2 / 24 讲')||/已学\s*[12]\s*\/\s*24/.test(afterAnalog.replace(/<[^>]+>/g,' ')),'overview reflects saved progress');
+console.log('OK: analog course 24 lessons, links, read-only render, quiz/mark persistence and search/home entry');

@@ -30,6 +30,13 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 - 进度一律由既有 helper/旧字段派生（`zDone`/`fDone`/`labStatus`/`swDone`/`mkStatus`/`state.*`），不要另造完成语义；场景进度注意 `arm` 用顶层旧字段、其它 track 用 `state.tracks[key].done`。
 - 架构页的指导内容与数据分开放：`archPlanGuides`（plan.js，按 goal id + 阶段下标）、`archCapGuides`（capstones.js，按 capstone id + 阶段下标）只做展示；调整 manifest 的阶段顺序/数量时必须同步。实践中心的验收示例与外站练习任务在 practice.js，学习档案的阅读/补证指南、自检清单与作品卡模板在 portfolio.js；这些内容不参与完成判定，也不写入存储。
 
+## 《数模电基础》独立课程（`#analog`）
+
+- 文件与加载顺序：`analog-a.js`（`analogCourseAnalog`，模拟 12 讲）、`analog-d.js`（`analogCourseDigital`，数字 12 讲）、`analog.js`（引擎：`archAnalogPage` / `archAnalogAnswer` / `archAnalogMarkDone` / `archAnalogSearchItems`）、`analog.css`；均平铺根目录，`index.html` 在 inline script 之前依次加载，`render()` 映射 `analog:archAnalogPage`，`edNavigate` 将 `analog` 归到“课程中心”，菜单入口在“课程中心”展开项，首页有“补基础 · 独立课程”入口，搜索通过 `edResults` 中的 `archAnalogSearchItems()` 接入。修改内容/数量时同步 `tests/flow.cjs` 的加载列表与课程断言。
+- 数据 schema、24 讲大纲与站内链接白名单见工作区 `.planning/analog-course-spec.md`（维护参考，不随站点发布）；每个课时含 `goals / sections / keyPoints / quiz / practice / related`。站内关联以 `related` 与 `practice.links` 为准；后续“回顾跳转”可从现有课程/实验反链到 `#analog/<lessonId>`，本轮尚未插入既有页面。
+- 状态：只读渲染不创建 `state.iaV1`、不 `save()`；仅 `archAnalogAnswer` / `archAnalogMarkDone` 显式动作写 `state.iaV1.analog = { done:{}, quiz:{} }`（保留 `iaV1` 其它字段），使用原 `save()`。quiz 全对时自动置 `done[id]=1`，`archAnalogMarkDone` 显式置完成；进度由 `done` 派生，不新增其它存储键。
+- 课程是独立于 14 章 120 节的 24 讲；不要把它接入 `edItems()`/`#unit/...` 编号或旧 `verify_course.py` 的课程链接集合。`analog-a.js`/`analog-d.js` 内容文本为纯文本（允许 `**加粗**` 与反引号 code），由引擎转义与格式化；不要在数据里写 HTML。
+
 ## GitHub Pages 发布
 
 - 在线地址：https://z-y-m-123.github.io/embodied-lab/
@@ -46,7 +53,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## 回归检查
 
-使用 Node 20+、Python 3 和 C/C++ 编译器。检查首页、#courses、#road、#plan、#capstones、#labs、#portfolio、#feedback、#stm32、#make/fit、#tests、#notes，并运行以下命令。
+使用 Node 20+、Python 3 和 C/C++ 编译器。检查首页、#courses、#road、#plan、#capstones、#labs、#portfolio、#feedback、#analog、#analog/a1、#stm32、#make/fit、#tests、#notes，并运行以下命令。
 
 ```sh
 node tests/flow.cjs

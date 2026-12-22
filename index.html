@@ -69,6 +69,7 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <link rel="stylesheet" href="portfolio.css">
 <link rel="stylesheet" href="practice.css">
 <link rel="stylesheet" href="feedback.css">
+<link rel="stylesheet" href="analog.css">
 </head><body>
 <header id="edHead"></header>
 <dialog id="edDialog" aria-labelledby="edDialogTitle"></dialog>
@@ -167,6 +168,9 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <script src="portfolio.js"></script>
 <script src="practice.js"></script>
 <script src="feedback.js"></script>
+<script src="analog-a.js"></script>
+<script src="analog-d.js"></script>
+<script src="analog.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
 const drawings={
@@ -2758,7 +2762,7 @@ function fieldLink(id){
  if(i<0)i=['13-3','14-5','10-5','13-5'].indexOf(id);
  return i<0?'':`<a href="#practice/${i}">实训 · ${fieldTasks[i][0]}</a>`}
 
-function render(){let [name,param]=location.hash.slice(1).split('/');let f={make,pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson,plan:archPlanPage,capstones:archCapstonePage,portfolio:archPortfolioPage,feedback:archFeedbackPage};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
+function render(){let [name,param]=location.hash.slice(1).split('/');let f={make,pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson,plan:archPlanPage,capstones:archCapstonePage,portfolio:archPortfolioPage,feedback:archFeedbackPage,analog:archAnalogPage};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
 
 edMount();$('#export').onclick=download;window.onhashchange=render;render()
 </script></body></html>

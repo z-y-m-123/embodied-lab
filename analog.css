@@ -1,0 +1,500 @@
+/* #analog — 《数模电基础》独立课程样式。
+   所有规则限定在 .archAnalog-page 内，类名全部以 archAnalog- 前缀；
+   沿用站点 CSS 变量（--surface / --type / --quiet / --link / --soft / --paper / --rim / --accent），
+   并在 :root[data-dark=yes] 下单独校正配色。 */
+
+.archAnalog-page{
+ --archAnalog-ok:#0b8a6a;
+ --archAnalog-okSoft:color-mix(in srgb,var(--archAnalog-ok) 10%,var(--surface));
+ --archAnalog-okLine:color-mix(in srgb,var(--archAnalog-ok) 30%,var(--surface));
+ --archAnalog-bad:#c2412f;
+ --archAnalog-badSoft:color-mix(in srgb,var(--archAnalog-bad) 9%,var(--surface));
+ --archAnalog-badLine:color-mix(in srgb,var(--archAnalog-bad) 28%,var(--surface));
+ --archAnalog-tone:#2563eb;
+ --archAnalog-shadow:0 8px 28px #16305a0c;
+ --archAnalog-cardShadow:0 5px 18px #16305a08;
+ --archAnalog-cardHover:0 10px 26px #16305a10;
+ width:min(100%,1120px);
+ max-width:100%;
+ min-width:0;
+ margin:26px auto 72px;
+ color:var(--type);
+ font-size:1rem;
+ line-height:1.75;
+ overflow-wrap:anywhere;
+ word-break:normal;
+}
+:root[data-dark=yes] .archAnalog-page{
+ --archAnalog-ok:#63e2bd;
+ --archAnalog-okSoft:color-mix(in srgb,var(--archAnalog-ok) 13%,var(--surface));
+ --archAnalog-okLine:color-mix(in srgb,var(--archAnalog-ok) 34%,var(--surface));
+ --archAnalog-bad:#ff9b86;
+ --archAnalog-badSoft:color-mix(in srgb,var(--archAnalog-bad) 13%,var(--surface));
+ --archAnalog-badLine:color-mix(in srgb,var(--archAnalog-bad) 32%,var(--surface));
+ --archAnalog-shadow:0 10px 30px #00000038;
+ --archAnalog-cardShadow:0 6px 20px #00000030;
+ --archAnalog-cardHover:0 12px 28px #00000048;
+}
+.archAnalog-page .archAnalog-tone--analog{--archAnalog-tone:#0b8a6a}
+.archAnalog-page .archAnalog-tone--digital{--archAnalog-tone:#7a5bd6}
+.archAnalog-page.archAnalog-tone--analog{--archAnalog-tone:#0b8a6a}
+.archAnalog-page.archAnalog-tone--digital{--archAnalog-tone:#7a5bd6}
+:root[data-dark=yes] .archAnalog-page .archAnalog-tone--analog,
+:root[data-dark=yes] .archAnalog-page.archAnalog-tone--analog{--archAnalog-tone:#63e2bd}
+:root[data-dark=yes] .archAnalog-page .archAnalog-tone--digital,
+:root[data-dark=yes] .archAnalog-page.archAnalog-tone--digital{--archAnalog-tone:#b9a4ff}
+
+.archAnalog-page,.archAnalog-page *,.archAnalog-page *:before,.archAnalog-page *:after{box-sizing:border-box}
+.archAnalog-page a{color:inherit;text-decoration:none}
+.archAnalog-page a:hover{filter:none}
+.archAnalog-page button{font:inherit;color:inherit;cursor:pointer}
+.archAnalog-page a:focus-visible,.archAnalog-page button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.archAnalog-page .archAnalog-jumpTarget:focus{outline:none}
+.archAnalog-page h1,.archAnalog-page h2,.archAnalog-page h3,.archAnalog-page h4{margin:0;color:var(--type);letter-spacing:normal}
+.archAnalog-page p{margin:0}
+.archAnalog-page ul,.archAnalog-page ol{margin:0;padding:0;list-style:none}
+.archAnalog-page strong{font-weight:720;color:var(--type)}
+.archAnalog-page .archAnalog-ico{width:1.12em;height:1.12em;flex:none;display:inline-block;vertical-align:-.16em}
+.archAnalog-page .archAnalog-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.archAnalog-page .archAnalog-code{font:500 .86em/1.55 ui-monospace,Consolas,"Cascadia Mono",monospace;padding:1px 5px;border-radius:5px;background:var(--soft);border:1px solid color-mix(in srgb,var(--rim) 72%,var(--surface));color:color-mix(in srgb,var(--type) 84%,var(--link));overflow-wrap:anywhere;word-break:break-word}
+
+.archAnalog-page .archAnalog-kicker{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 .72rem/1.55 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--link);overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-kicker:before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;flex:none}
+
+/* 按钮 */
+.archAnalog-page .archAnalog-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;max-width:100%;padding:8px 16px;border:1px solid var(--rim);border-radius:11px;background:var(--surface);color:var(--type);font-size:.89rem;font-weight:620;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;white-space:normal;overflow-wrap:anywhere;transition:border-color .18s,background .18s,color .18s,transform .18s}
+.archAnalog-page .archAnalog-btn:hover{filter:none;border-color:var(--link);color:var(--link);transform:translateY(-1px)}
+.archAnalog-page .archAnalog-btn .archAnalog-ico{width:14px;height:14px}
+.archAnalog-page a.archAnalog-btn--primary,.archAnalog-page .archAnalog-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.archAnalog-page a.archAnalog-btn--primary:hover,.archAnalog-page .archAnalog-btn--primary:hover{background:color-mix(in srgb,var(--accent) 86%,#000);border-color:color-mix(in srgb,var(--accent) 86%,#000);color:#fff;transform:translateY(-1px)}
+.archAnalog-page .archAnalog-btn--ghost{background:transparent}
+.archAnalog-page .archAnalog-btn--ghost:hover{background:var(--soft);color:var(--link)}
+.archAnalog-page .archAnalog-btn--wide{width:100%}
+.archAnalog-page .archAnalog-btn--done{border-color:color-mix(in srgb,var(--archAnalog-ok) 34%,var(--rim));color:color-mix(in srgb,var(--archAnalog-ok) 74%,var(--type));background:var(--surface)}
+.archAnalog-page .archAnalog-btn--done:hover{border-color:var(--archAnalog-ok);color:color-mix(in srgb,var(--archAnalog-ok) 82%,var(--type));background:var(--archAnalog-okSoft);transform:translateY(-1px)}
+.archAnalog-page .archAnalog-btn.archAnalog-is-done{background:var(--archAnalog-okSoft);border-color:var(--archAnalog-okLine);color:color-mix(in srgb,var(--archAnalog-ok) 80%,var(--type));cursor:default;transform:none}
+.archAnalog-page .archAnalog-btn.archAnalog-is-done:hover{border-color:var(--archAnalog-okLine);color:color-mix(in srgb,var(--archAnalog-ok) 80%,var(--type));background:var(--archAnalog-okSoft);transform:none}
+
+.archAnalog-page .archAnalog-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-size:.83rem;font-weight:600;line-height:1.6;color:var(--quiet);transition:color .15s}
+.archAnalog-page .archAnalog-back:hover{color:var(--link)}
+.archAnalog-page .archAnalog-back .archAnalog-ico{width:14px;height:14px}
+.archAnalog-page .archAnalog-textLink{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font-size:.85rem;font-weight:550;line-height:1.7;color:var(--quiet);text-align:left;transition:color .15s}
+.archAnalog-page .archAnalog-textLink:hover{color:var(--link)}
+.archAnalog-page .archAnalog-textLink .archAnalog-ico{width:15px;height:15px;color:var(--link)}
+
+/* 进度条 */
+.archAnalog-page .archAnalog-bar{position:relative;height:8px;border-radius:999px;background:color-mix(in srgb,var(--rim) 74%,var(--surface));overflow:hidden;min-width:0}
+.archAnalog-page .archAnalog-bar>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--shine,#75b5ff));transition:width .25s ease}
+.archAnalog-page .archAnalog-bar--tone>i{background:linear-gradient(90deg,var(--archAnalog-tone),color-mix(in srgb,var(--archAnalog-tone) 52%,var(--surface)))}
+
+/* 状态胶囊 */
+.archAnalog-page .archAnalog-status{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:21px;padding:1px 7px;border:1px solid transparent;border-radius:999px;font-size:.67rem;font-weight:650;line-height:1.5;white-space:nowrap;letter-spacing:.01em}
+.archAnalog-page .archAnalog-status--todo{background:var(--soft);border-color:var(--rim);color:var(--quiet)}
+.archAnalog-page .archAnalog-status--done{background:color-mix(in srgb,var(--archAnalog-tone) 10%,var(--surface));border-color:color-mix(in srgb,var(--archAnalog-tone) 24%,var(--surface));color:color-mix(in srgb,var(--archAnalog-tone) 82%,var(--type))}
+.archAnalog-page .archAnalog-status--pass{background:var(--archAnalog-okSoft);border-color:var(--archAnalog-okLine);color:color-mix(in srgb,var(--archAnalog-ok) 84%,var(--type))}
+
+/* 空状态 */
+.archAnalog-page .archAnalog-empty{padding:17px 18px;border:1px dashed var(--rim);border-radius:15px;background:color-mix(in srgb,var(--soft) 45%,var(--surface));font-size:.88rem;line-height:1.8;color:var(--quiet)}
+.archAnalog-page .archAnalog-empty p{margin:0;color:var(--quiet)}
+.archAnalog-page .archAnalog-empty--part{margin-top:12px}
+.archAnalog-page .archAnalog-emptySmall{margin:8px 0 0;font-size:.8rem;line-height:1.7;color:var(--quiet)}
+
+/* ============ 总览：Hero ============ */
+.archAnalog-page .archAnalog-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.68fr);gap:clamp(22px,4vw,44px);align-items:center;padding:clamp(24px,3.6vw,42px);border:1px solid var(--rim);border-radius:26px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--link) 6%,var(--surface)));box-shadow:var(--archAnalog-shadow);overflow:hidden;min-width:0}
+.archAnalog-page .archAnalog-hero:before{content:"";position:absolute;z-index:-1;right:-70px;top:-90px;width:340px;height:340px;border-radius:50%;background-image:radial-gradient(color-mix(in srgb,var(--link) 30%,transparent) 1.1px,transparent 1.25px);background-size:17px 17px;opacity:.55;mask-image:radial-gradient(closest-side,#000 20%,transparent);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);pointer-events:none}
+:root[data-dark=yes] .archAnalog-page .archAnalog-hero:before{opacity:.32}
+.archAnalog-page .archAnalog-heroMain{min-width:0}
+.archAnalog-page .archAnalog-hero h1{font-size:clamp(2.1rem,4.4vw,3.2rem);font-weight:820;line-height:1.22;letter-spacing:-.04em;margin:0 0 12px;overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-heroSub{font-size:clamp(1rem,1.3vw,1.08rem);font-weight:600;line-height:1.75;color:var(--type);margin:0 0 10px;max-width:32em}
+.archAnalog-page .archAnalog-heroLead{font-size:clamp(.91rem,1.15vw,.98rem);line-height:1.9;color:var(--quiet);margin:0;max-width:36em}
+.archAnalog-page .archAnalog-heroActions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:21px}
+.archAnalog-page .archAnalog-nextNote{margin:13px 0 0;font-size:.82rem;line-height:1.7;color:var(--quiet);overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-heroLinks{display:flex;flex-wrap:wrap;gap:6px 19px;margin-top:15px}
+
+.archAnalog-page .archAnalog-progressCard{min-width:0;padding:19px 19px 17px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:var(--archAnalog-shadow)}
+.archAnalog-page .archAnalog-progressCardHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px;font-size:.78rem;line-height:1.6;color:var(--quiet)}
+.archAnalog-page .archAnalog-progressCardHead span:first-child{display:inline-flex;align-items:center;gap:6px;font-weight:650;letter-spacing:.04em;color:var(--type)}
+.archAnalog-page .archAnalog-progressCardHead .archAnalog-ico{width:15px;height:15px;color:var(--link)}
+.archAnalog-page .archAnalog-progressPct{display:flex;align-items:baseline;gap:3px;line-height:1;color:var(--type)}
+.archAnalog-page .archAnalog-progressPct b{font-size:2.55rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-progressPct span{font-size:1rem;font-weight:700;color:var(--quiet)}
+.archAnalog-page .archAnalog-progressMeta{margin:9px 0 0;font-size:.81rem;line-height:1.65;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-progressCard .archAnalog-bar{margin:10px 0 11px}
+.archAnalog-page .archAnalog-progressLegend{display:flex;flex-wrap:wrap;gap:4px 13px;margin:0 0 11px;font-size:.73rem;line-height:1.6;color:var(--quiet)}
+.archAnalog-page .archAnalog-progressLegend>span{display:inline-flex;align-items:center;gap:5px}
+.archAnalog-page .archAnalog-legendDot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--soft);border:1px solid var(--rim);display:inline-block}
+.archAnalog-page .archAnalog-legendDot.archAnalog-is-done{background:color-mix(in srgb,var(--link) 60%,var(--surface));border-color:transparent}
+.archAnalog-page .archAnalog-legendDot.archAnalog-is-pass{background:var(--archAnalog-ok);border-color:transparent}
+.archAnalog-page .archAnalog-progressHint{margin:0 0 13px;font-size:.77rem;line-height:1.7;color:var(--quiet)}
+
+/* 概览事实条 */
+.archAnalog-page .archAnalog-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.archAnalog-page .archAnalog-facts>li{min-width:0;padding:12px 14px;border:1px solid var(--rim);border-radius:14px;background:color-mix(in srgb,var(--soft) 48%,var(--surface));display:flex;flex-direction:column;gap:2px}
+.archAnalog-page .archAnalog-factLabel{font-size:.7rem;font-weight:650;letter-spacing:.06em;line-height:1.6;color:var(--quiet)}
+.archAnalog-page .archAnalog-facts b{font-size:.92rem;font-weight:700;line-height:1.55;color:var(--type);overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-facts small{font-size:.73rem;line-height:1.6;color:var(--quiet)}
+
+/* 通用 section 头 */
+.archAnalog-page .archAnalog-section{margin-top:clamp(34px,5vw,56px);min-width:0}
+.archAnalog-page .archAnalog-sectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;margin:0 0 17px}
+.archAnalog-page .archAnalog-sectionHead h2{font-size:clamp(1.38rem,2.3vw,1.78rem);font-weight:780;line-height:1.4;letter-spacing:-.025em;margin:0}
+.archAnalog-page .archAnalog-sectionHead .archAnalog-kicker{margin-bottom:7px}
+.archAnalog-page .archAnalog-sectionNote{margin:0;max-width:34em;font-size:.85rem;line-height:1.78;color:var(--quiet)}
+
+/* 定位与边界 */
+.archAnalog-page .archAnalog-aboutGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.archAnalog-page .archAnalog-aboutCard{min-width:0;padding:18px 19px;border:1px solid var(--rim);border-radius:18px;background:var(--surface);box-shadow:var(--archAnalog-cardShadow)}
+.archAnalog-page .archAnalog-aboutCard--wide{grid-column:1/-1;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--link) 5%,var(--surface)))}
+.archAnalog-page .archAnalog-aboutHead{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+.archAnalog-page .archAnalog-aboutHead h3{font-size:1.02rem;font-weight:740;line-height:1.5;margin:0}
+.archAnalog-page .archAnalog-aboutIcon{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;background:var(--soft);color:var(--link);border:1px solid color-mix(in srgb,var(--link) 18%,var(--surface))}
+.archAnalog-page .archAnalog-aboutIcon .archAnalog-ico{width:17px;height:17px}
+.archAnalog-page .archAnalog-tickList{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.archAnalog-page .archAnalog-aboutCard--wide .archAnalog-tickList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
+.archAnalog-page .archAnalog-tickList>li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start;font-size:.87rem;line-height:1.78;color:color-mix(in srgb,var(--type) 86%,var(--quiet))}
+.archAnalog-page .archAnalog-tick{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-top:4px;border-radius:50%;background:var(--archAnalog-okSoft);color:var(--archAnalog-ok)}
+.archAnalog-page .archAnalog-tick .archAnalog-ico{width:11px;height:11px}
+.archAnalog-page .archAnalog-tickList--dot .archAnalog-tick{width:6px;height:6px;margin:9px 0 0 5px;background:color-mix(in srgb,var(--link) 58%,var(--surface))}
+
+/* 怎么学 */
+.archAnalog-page .archAnalog-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0;padding:0;list-style:none}
+.archAnalog-page .archAnalog-step{position:relative;min-width:0;padding:17px 16px 15px;border:1px solid var(--rim);border-radius:17px;background:var(--surface);box-shadow:var(--archAnalog-cardShadow);display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.archAnalog-page .archAnalog-step:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--link),color-mix(in srgb,var(--link) 25%,transparent) 70%,transparent);opacity:.82}
+.archAnalog-page .archAnalog-stepNum{font:700 .74rem/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--link);margin-bottom:2px}
+.archAnalog-page .archAnalog-step h3{font-size:.95rem;font-weight:720;line-height:1.55;margin:0}
+.archAnalog-page .archAnalog-step p{font-size:.81rem;line-height:1.76;color:var(--quiet);margin:0}
+
+/* 课程结构 */
+.archAnalog-page .archAnalog-parts{display:flex;flex-direction:column;gap:26px}
+.archAnalog-page .archAnalog-part{min-width:0}
+.archAnalog-page .archAnalog-partHead{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,236px);gap:16px 26px;align-items:end;padding:19px 22px;border:1px solid color-mix(in srgb,var(--archAnalog-tone) 22%,var(--rim));border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--archAnalog-tone) 7%,var(--surface)),var(--surface));overflow:hidden;min-width:0}
+.archAnalog-page .archAnalog-partLetter{position:absolute;z-index:-1;right:14px;top:-24px;font:800 7rem/1 ui-monospace,Consolas,monospace;letter-spacing:-.06em;color:color-mix(in srgb,var(--archAnalog-tone) 12%,transparent);pointer-events:none;user-select:none}
+.archAnalog-page .archAnalog-partMain{min-width:0}
+.archAnalog-page .archAnalog-partHead .archAnalog-kicker{color:color-mix(in srgb,var(--archAnalog-tone) 82%,var(--type));margin-bottom:6px}
+.archAnalog-page .archAnalog-partHead h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:clamp(1.32rem,2.2vw,1.62rem);font-weight:780;line-height:1.4;letter-spacing:-.02em;margin:0 0 5px}
+.archAnalog-page .archAnalog-partCount{font-size:.76rem;font-weight:600;line-height:1.6;letter-spacing:.01em;color:var(--quiet);white-space:normal}
+.archAnalog-page .archAnalog-partBlurb{font-size:.87rem;line-height:1.8;color:var(--quiet);margin:0;max-width:44em}
+.archAnalog-page .archAnalog-partProgress{min-width:0}
+.archAnalog-page .archAnalog-partProgress>p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin:0 0 6px;font-size:.74rem;line-height:1.6;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-partProgress .archAnalog-bar{height:6px}
+
+.archAnalog-page .archAnalog-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.archAnalog-page .archAnalog-chapter{min-width:0;display:flex;flex-direction:column;padding:15px 15px 13px;border:1px solid var(--rim);border-radius:17px;background:var(--surface);box-shadow:var(--archAnalog-cardShadow);transition:border-color .2s,box-shadow .2s,transform .2s}
+.archAnalog-page .archAnalog-chapter:hover{border-color:color-mix(in srgb,var(--archAnalog-tone) 34%,var(--rim));box-shadow:var(--archAnalog-cardHover);transform:translateY(-1px)}
+.archAnalog-page .archAnalog-chapterTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.archAnalog-page .archAnalog-chapterNum{font:650 .69rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.09em;color:color-mix(in srgb,var(--archAnalog-tone) 82%,var(--type))}
+.archAnalog-page .archAnalog-chapterCount{font-size:.7rem;line-height:1.5;color:var(--quiet)}
+.archAnalog-page .archAnalog-chapterTitle{font-size:1.02rem;font-weight:750;line-height:1.5;letter-spacing:-.01em;margin:0 0 4px}
+.archAnalog-page .archAnalog-chapterBlurb{font-size:.79rem;line-height:1.68;color:var(--quiet);margin:0 0 9px}
+.archAnalog-page .archAnalog-lessonList{display:flex;flex-direction:column;gap:6px;margin:auto 0 0;padding:0;list-style:none}
+.archAnalog-page .archAnalog-lessonList>li{min-width:0}
+.archAnalog-page .archAnalog-lessonLink{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:2px 8px;align-items:start;padding:8px;border:1px solid transparent;border-radius:11px;background:color-mix(in srgb,var(--soft) 52%,var(--surface));color:var(--type);transition:background .16s,border-color .16s}
+.archAnalog-page a.archAnalog-lessonLink:hover{background:color-mix(in srgb,var(--archAnalog-tone) 8%,var(--surface));border-color:color-mix(in srgb,var(--archAnalog-tone) 30%,var(--rim));color:var(--type)}
+.archAnalog-page .archAnalog-lessonNum{display:grid;place-items:center;width:25px;height:25px;margin-top:1px;border-radius:8px;background:var(--surface);border:1px solid var(--rim);font:600 .64rem/1 ui-monospace,Consolas,monospace;letter-spacing:.01em;color:var(--quiet)}
+.archAnalog-page .archAnalog-lessonLink.archAnalog-is-pass .archAnalog-lessonNum{background:var(--archAnalog-okSoft);border-color:var(--archAnalog-okLine);color:var(--archAnalog-ok)}
+.archAnalog-page .archAnalog-lessonLink.archAnalog-is-done .archAnalog-lessonNum{background:color-mix(in srgb,var(--archAnalog-tone) 11%,var(--surface));border-color:color-mix(in srgb,var(--archAnalog-tone) 26%,var(--surface));color:color-mix(in srgb,var(--archAnalog-tone) 80%,var(--type))}
+.archAnalog-page .archAnalog-lessonMain{min-width:0;display:flex;flex-direction:column;gap:2px}
+.archAnalog-page .archAnalog-lessonTitle{font-size:.86rem;font-weight:650;line-height:1.5;color:var(--type);overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-lessonMeta{font-size:.7rem;line-height:1.55;color:var(--quiet)}
+.archAnalog-page .archAnalog-lessonLink>.archAnalog-status{margin-top:1px}
+.archAnalog-page .archAnalog-lessonArrow{display:none}
+
+/* 站内入口卡片 */
+.archAnalog-page .archAnalog-siteGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.archAnalog-page a.archAnalog-siteCard{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:17px 18px 15px;border:1px solid var(--rim);border-radius:18px;background:var(--surface);color:var(--type);box-shadow:var(--archAnalog-cardShadow);transition:border-color .2s,box-shadow .2s,transform .2s}
+.archAnalog-page a.archAnalog-siteCard:hover{border-color:color-mix(in srgb,var(--link) 44%,var(--rim));box-shadow:var(--archAnalog-cardHover);transform:translateY(-2px);color:var(--type)}
+.archAnalog-page .archAnalog-siteIcon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:10px;border-radius:12px;background:color-mix(in srgb,var(--link) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--link) 18%,var(--surface));color:var(--link)}
+.archAnalog-page .archAnalog-siteIcon .archAnalog-ico{width:20px;height:20px}
+.archAnalog-page .archAnalog-siteKicker{font-size:.69rem;font-weight:650;line-height:1.6;letter-spacing:.08em;color:var(--quiet);margin-bottom:3px}
+.archAnalog-page .archAnalog-siteTitle{font-size:1rem;font-weight:730;line-height:1.5;margin-bottom:5px}
+.archAnalog-page .archAnalog-siteDesc{font-size:.82rem;line-height:1.74;color:var(--quiet);margin-bottom:11px}
+.archAnalog-page .archAnalog-siteGo{margin-top:auto;font-size:.81rem;font-weight:650;line-height:1.6;color:var(--link)}
+
+/* 页脚 */
+.archAnalog-page .archAnalog-foot{margin-top:clamp(34px,5vw,54px);padding-top:18px;border-top:1px solid var(--rim)}
+.archAnalog-page .archAnalog-footNote{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:15px 17px;border:1px solid var(--rim);border-radius:16px;background:color-mix(in srgb,var(--soft) 48%,var(--surface))}
+.archAnalog-page .archAnalog-noteIcon{display:inline-flex;color:var(--link);margin-top:2px}
+.archAnalog-page .archAnalog-noteIcon .archAnalog-ico{width:18px;height:18px}
+.archAnalog-page .archAnalog-footNote p{font-size:.81rem;line-height:1.8;color:var(--quiet);margin:0}
+.archAnalog-page .archAnalog-footNote b{color:var(--type)}
+.archAnalog-page .archAnalog-footNav{display:flex;flex-wrap:wrap;gap:8px 9px;margin-top:13px}
+.archAnalog-page .archAnalog-footNav a{display:inline-flex;align-items:center;gap:6px;min-height:36px;max-width:100%;padding:5px 11px;border:1px solid var(--rim);border-radius:10px;background:var(--surface);font-size:.8rem;font-weight:600;line-height:1.5;color:var(--quiet);transition:border-color .16s,color .16s,background .16s}
+.archAnalog-page .archAnalog-footNav a:hover{border-color:var(--link);color:var(--link);background:var(--soft)}
+.archAnalog-page .archAnalog-footNav .archAnalog-ico{width:14px;height:14px}
+
+/* ============ 课时页 ============ */
+.archAnalog-page .archAnalog-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin:0 0 14px;font-size:.8rem;line-height:1.7;color:var(--quiet)}
+.archAnalog-page .archAnalog-crumb a{color:var(--quiet);font-weight:550;transition:color .15s}
+.archAnalog-page .archAnalog-crumb a:hover{color:var(--link)}
+.archAnalog-page .archAnalog-crumbSep{color:color-mix(in srgb,var(--quiet) 55%,transparent);user-select:none}
+.archAnalog-page .archAnalog-crumbPart{color:color-mix(in srgb,var(--archAnalog-tone) 82%,var(--type));font-weight:600}
+.archAnalog-page .archAnalog-crumbNow{color:var(--type);font-weight:600}
+
+.archAnalog-page .archAnalog-lessonHero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(248px,.58fr);gap:clamp(20px,3.6vw,40px);align-items:start;padding:clamp(22px,3.2vw,36px);border:1px solid var(--rim);border-radius:24px;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--archAnalog-tone) 6%,var(--surface)));box-shadow:var(--archAnalog-shadow);min-width:0}
+.archAnalog-page .archAnalog-lessonHeroMain{min-width:0}
+.archAnalog-page .archAnalog-lessonHero .archAnalog-kicker{color:color-mix(in srgb,var(--archAnalog-tone) 80%,var(--type))}
+.archAnalog-page .archAnalog-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.archAnalog-page .archAnalog-badge{display:inline-flex;align-items:center;min-height:24px;padding:1px 9px;border-radius:7px;background:var(--soft);color:var(--quiet);font-size:.74rem;font-weight:550;line-height:1.6;white-space:normal}
+.archAnalog-page .archAnalog-lessonHero h1{font-size:clamp(1.9rem,3.7vw,2.75rem);font-weight:810;line-height:1.28;letter-spacing:-.035em;margin:0 0 11px;overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-sub{font-size:clamp(.96rem,1.25vw,1.05rem);line-height:1.8;color:var(--quiet);margin:0;max-width:36em}
+.archAnalog-page .archAnalog-lessonActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.archAnalog-page .archAnalog-lessonActions .archAnalog-btn{min-height:40px;padding:7px 13px;font-size:.85rem}
+
+.archAnalog-page .archAnalog-lessonProgress{min-width:0;padding:17px 17px 15px;border:1px solid var(--rim);border-radius:18px;background:var(--surface);box-shadow:var(--archAnalog-shadow)}
+.archAnalog-page .archAnalog-lessonProgressHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;font-size:.78rem;font-weight:650;letter-spacing:.03em;line-height:1.6;color:var(--quiet)}
+.archAnalog-page .archAnalog-lessonProgressBig{display:flex;align-items:baseline;gap:4px;margin:0 0 8px;line-height:1.2;color:var(--quiet);font-size:.8rem}
+.archAnalog-page .archAnalog-lessonProgressBig b{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--type);font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-lessonProgress .archAnalog-bar{margin:0 0 9px}
+.archAnalog-page .archAnalog-lessonProgressMeta{margin:0 0 8px;font-size:.78rem;line-height:1.65;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-lessonProgressRow{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;padding:8px 10px;margin:0 0 9px;border-radius:10px;background:var(--soft);font-size:.76rem;line-height:1.6;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-lessonProgressRow span:first-child{font-weight:650;color:var(--type)}
+.archAnalog-page .archAnalog-lessonProgressHint{margin:0;font-size:.74rem;line-height:1.68;color:var(--quiet)}
+
+.archAnalog-page .archAnalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:26px;align-items:start;margin-top:18px;min-width:0}
+.archAnalog-page .archAnalog-article{min-width:0;display:flex;flex-direction:column;gap:14px}
+.archAnalog-page .archAnalog-sections{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* 学习目标 */
+.archAnalog-page .archAnalog-goals{padding:20px 22px;border:1px solid var(--rim);border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--archAnalog-tone) 7%,var(--surface)),var(--surface));box-shadow:var(--archAnalog-cardShadow);min-width:0}
+.archAnalog-page .archAnalog-goals .archAnalog-kicker{color:color-mix(in srgb,var(--archAnalog-tone) 82%,var(--type))}
+.archAnalog-page .archAnalog-goals h2{font-size:clamp(1.2rem,2vw,1.45rem);font-weight:760;line-height:1.45;letter-spacing:-.015em;margin:0 0 11px}
+.archAnalog-page .archAnalog-goalList{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.archAnalog-page .archAnalog-goalList>li{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start}
+.archAnalog-page .archAnalog-goalNum{display:grid;place-items:center;width:25px;height:25px;margin-top:3px;border-radius:8px;background:color-mix(in srgb,var(--archAnalog-tone) 11%,var(--surface));border:1px solid color-mix(in srgb,var(--archAnalog-tone) 24%,var(--surface));font:650 .65rem/1 ui-monospace,Consolas,monospace;color:color-mix(in srgb,var(--archAnalog-tone) 82%,var(--type))}
+.archAnalog-page .archAnalog-goalText{font-size:.92rem;line-height:1.82;color:color-mix(in srgb,var(--type) 88%,var(--quiet))}
+
+/* 正文 section */
+.archAnalog-page .archAnalog-sec{padding:21px 23px 20px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:var(--archAnalog-cardShadow);min-width:0;max-width:100%;scroll-margin-top:16px}
+.archAnalog-page .archAnalog-secHead{display:flex;align-items:flex-start;gap:11px;margin:0 0 12px}
+.archAnalog-page .archAnalog-secIndex{flex:none;margin-top:4px;font:700 .69rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--link)}
+.archAnalog-page .archAnalog-secHead h2{font-size:clamp(1.12rem,1.9vw,1.34rem);font-weight:760;line-height:1.48;letter-spacing:-.015em;margin:0;min-width:0}
+.archAnalog-page .archAnalog-prose{display:flex;flex-direction:column;gap:10px;min-width:0}
+.archAnalog-page .archAnalog-prose p{font-size:.93rem;line-height:1.92;color:color-mix(in srgb,var(--type) 88%,var(--quiet));margin:0;text-wrap:pretty}
+.archAnalog-page .archAnalog-bullets{display:flex;flex-direction:column;gap:7px;margin:11px 0 0;padding:0;list-style:none}
+.archAnalog-page .archAnalog-bullets>li{position:relative;padding-left:16px;font-size:.9rem;line-height:1.85;color:color-mix(in srgb,var(--type) 86%,var(--quiet))}
+.archAnalog-page .archAnalog-bullets>li:before{content:"";position:absolute;left:2px;top:.74em;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--link) 62%,var(--surface))}
+
+/* 公式块 */
+.archAnalog-page .archAnalog-formula{margin:13px 0 0;padding:13px 15px 12px;border:1px solid color-mix(in srgb,var(--link) 18%,var(--rim));border-radius:14px;background:color-mix(in srgb,var(--soft) 55%,var(--surface));min-width:0;max-width:100%}
+.archAnalog-page .archAnalog-formulaHead{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;margin-bottom:7px}
+.archAnalog-page .archAnalog-formulaTag{display:inline-flex;align-items:center;gap:4px;font:650 .68rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
+.archAnalog-page .archAnalog-formulaTag .archAnalog-ico{width:12px;height:12px}
+.archAnalog-page .archAnalog-formulaLabel{font-size:.8rem;font-weight:650;line-height:1.6;color:var(--quiet)}
+.archAnalog-page .archAnalog-formulaExpr{margin:0;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--rim);font:600 clamp(.95rem,1.8vw,1.12rem)/1.7 ui-monospace,Consolas,"Cambria Math","Times New Roman",serif;letter-spacing:.01em;color:var(--type);text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
+.archAnalog-page .archAnalog-formulaNote{margin:8px 0 0;font-size:.82rem;line-height:1.8;color:var(--quiet)}
+
+/* ASCII 图示 */
+.archAnalog-page .archAnalog-figure{margin:13px 0 0;padding:12px 13px 11px;border:1px solid var(--rim);border-radius:14px;background:var(--paper);min-width:0;max-width:100%;overflow:hidden}
+.archAnalog-page .archAnalog-figureHead{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;margin-bottom:8px}
+.archAnalog-page .archAnalog-figureTag{display:inline-flex;align-items:center;gap:4px;font:650 .68rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--quiet)}
+.archAnalog-page .archAnalog-figureTag .archAnalog-ico{width:13px;height:13px;color:var(--link)}
+.archAnalog-page .archAnalog-figureTitle{font-size:.83rem;font-weight:650;line-height:1.6;color:var(--type)}
+.archAnalog-page .archAnalog-figureHint{display:none;margin-left:auto;font-size:.68rem;line-height:1.5;color:var(--quiet);white-space:nowrap}
+.archAnalog-page .archAnalog-pre{margin:0;padding:12px 13px;width:100%;max-width:100%;border:1px solid var(--rim);border-radius:10px;background:var(--surface);color:var(--type);font:500 clamp(.69rem,1.5vw,.79rem)/1.68 ui-monospace,Consolas,"Cascadia Mono",monospace;white-space:pre;overflow-x:auto;overflow-y:hidden;tab-size:2;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;text-align:left}
+.archAnalog-page .archAnalog-pre code{font:inherit;color:inherit;background:none;border:0;padding:0;white-space:pre}
+.archAnalog-page .archAnalog-pre:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+/* 站点“代码片段外观”（data-snippet）会给 #app pre 上色；这里把课程 ASCII 图拉回主题变量。 */
+html[data-snippet] #app .archAnalog-page .archAnalog-pre{background:var(--surface);color:var(--type);border-color:var(--rim)}
+.archAnalog-page .archAnalog-figure figcaption{margin-top:8px;font-size:.79rem;line-height:1.75;color:var(--quiet)}
+.archAnalog-page .archAnalog-figureMissing{margin:0;font-size:.82rem;color:var(--quiet)}
+
+/* 本讲要点 */
+.archAnalog-page .archAnalog-keypoints{padding:19px 22px 18px;border:1px solid color-mix(in srgb,var(--archAnalog-ok) 24%,var(--rim));border-radius:20px;background:linear-gradient(135deg,var(--archAnalog-okSoft),var(--surface) 72%);box-shadow:var(--archAnalog-cardShadow);min-width:0;scroll-margin-top:16px}
+.archAnalog-page .archAnalog-keyHead{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.archAnalog-page .archAnalog-keyBadge{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:var(--archAnalog-okSoft);border:1px solid var(--archAnalog-okLine);color:var(--archAnalog-ok)}
+.archAnalog-page .archAnalog-keyBadge .archAnalog-ico{width:18px;height:18px}
+.archAnalog-page .archAnalog-keyHead .archAnalog-kicker{margin-bottom:3px;color:color-mix(in srgb,var(--archAnalog-ok) 78%,var(--type))}
+.archAnalog-page .archAnalog-keyHead h2{font-size:clamp(1.15rem,2vw,1.36rem);font-weight:760;line-height:1.4;margin:0}
+.archAnalog-page .archAnalog-keyList{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.archAnalog-page .archAnalog-keyList>li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:start}
+.archAnalog-page .archAnalog-keyNum{display:grid;place-items:center;width:24px;height:24px;margin-top:2px;border-radius:7px;background:var(--surface);border:1px solid color-mix(in srgb,var(--archAnalog-ok) 26%,var(--rim));font:650 .64rem/1 ui-monospace,Consolas,monospace;color:color-mix(in srgb,var(--archAnalog-ok) 82%,var(--type))}
+.archAnalog-page .archAnalog-keyList p{font-size:.9rem;line-height:1.82;color:color-mix(in srgb,var(--type) 88%,var(--quiet));margin:0}
+
+/* 自测 */
+.archAnalog-page .archAnalog-quiz{padding:21px 23px 20px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:var(--archAnalog-cardShadow);min-width:0;scroll-margin-top:16px}
+.archAnalog-page .archAnalog-quizHead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-bottom:8px}
+.archAnalog-page .archAnalog-quizHead h2{font-size:clamp(1.18rem,2.1vw,1.42rem);font-weight:770;line-height:1.42;letter-spacing:-.018em;margin:0}
+.archAnalog-page .archAnalog-quizScore{display:inline-flex;align-items:baseline;gap:5px;flex:none;padding:5px 11px;border:1px solid var(--rim);border-radius:999px;background:var(--soft);font-size:.74rem;line-height:1.5;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-quizScore b{font-size:.88rem;font-weight:750;color:var(--type)}
+.archAnalog-page .archAnalog-quizNote{margin:0 0 13px;font-size:.82rem;line-height:1.76;color:var(--quiet)}
+.archAnalog-page .archAnalog-qList{display:flex;flex-direction:column;gap:11px}
+.archAnalog-page .archAnalog-q{padding:14px 15px 13px;border:1px solid var(--rim);border-radius:15px;background:color-mix(in srgb,var(--soft) 36%,var(--surface));transition:border-color .2s,background .2s;min-width:0}
+.archAnalog-page .archAnalog-q.archAnalog-is-correct{border-color:var(--archAnalog-okLine);background:color-mix(in srgb,var(--archAnalog-okSoft) 60%,var(--surface))}
+.archAnalog-page .archAnalog-q.archAnalog-is-wrong{border-color:var(--archAnalog-badLine)}
+.archAnalog-page .archAnalog-qTitle{display:flex;align-items:flex-start;gap:9px;margin:0 0 10px;font-size:.93rem;font-weight:650;line-height:1.78;color:var(--type)}
+.archAnalog-page .archAnalog-qNum{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:23px;margin-top:2px;padding:0 7px;border-radius:7px;background:var(--surface);border:1px solid var(--rim);font:700 .66rem/1 ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--link)}
+.archAnalog-page .archAnalog-opts{display:flex;flex-direction:column;gap:6px}
+.archAnalog-page .archAnalog-opt{display:flex;align-items:flex-start;gap:9px;width:100%;min-height:42px;margin:0;padding:8px 11px;border:1px solid var(--rim);border-radius:11px;background:var(--surface);color:var(--type);font-size:.89rem;font-weight:500;line-height:1.66;text-align:left;cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s,color .16s;overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-opt:hover{border-color:color-mix(in srgb,var(--link) 48%,var(--rim));background:color-mix(in srgb,var(--link) 5%,var(--surface));color:var(--type)}
+.archAnalog-page .archAnalog-opt:active{transform:translateY(1px)}
+.archAnalog-page .archAnalog-optKey{flex:none;display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;background:var(--soft);border:1px solid var(--rim);font:650 .68rem/1 ui-monospace,Consolas,monospace;color:var(--quiet);transition:background .16s,color .16s,border-color .16s}
+.archAnalog-page .archAnalog-optText{flex:1;min-width:0}
+.archAnalog-page .archAnalog-optMark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-top:2px;font-size:1rem;line-height:1;font-weight:700}
+.archAnalog-page .archAnalog-optMark .archAnalog-ico{width:15px;height:15px}
+.archAnalog-page .archAnalog-opt.archAnalog-is-selected{border-color:color-mix(in srgb,var(--link) 62%,var(--rim));background:color-mix(in srgb,var(--link) 6%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--link) 28%,transparent) inset}
+.archAnalog-page .archAnalog-opt.archAnalog-is-selected .archAnalog-optKey{background:var(--link);border-color:var(--link);color:var(--surface)}
+.archAnalog-page .archAnalog-opt.archAnalog-is-correct{border-color:var(--archAnalog-ok);background:var(--archAnalog-okSoft);box-shadow:0 0 0 1px var(--archAnalog-ok) inset}
+.archAnalog-page .archAnalog-opt.archAnalog-is-correct:hover{border-color:var(--archAnalog-ok);background:var(--archAnalog-okSoft)}
+.archAnalog-page .archAnalog-opt.archAnalog-is-correct .archAnalog-optKey{background:var(--archAnalog-ok);border-color:var(--archAnalog-ok);color:var(--surface)}
+.archAnalog-page .archAnalog-opt.archAnalog-is-correct .archAnalog-optMark{color:var(--archAnalog-ok)}
+.archAnalog-page .archAnalog-opt.archAnalog-is-correct .archAnalog-optText{font-weight:600}
+.archAnalog-page .archAnalog-opt.archAnalog-is-wrong{border-color:var(--archAnalog-bad);background:var(--archAnalog-badSoft);box-shadow:0 0 0 1px var(--archAnalog-bad) inset}
+.archAnalog-page .archAnalog-opt.archAnalog-is-wrong:hover{border-color:var(--archAnalog-bad);background:var(--archAnalog-badSoft)}
+.archAnalog-page .archAnalog-opt.archAnalog-is-wrong .archAnalog-optKey{background:var(--archAnalog-bad);border-color:var(--archAnalog-bad);color:var(--surface)}
+.archAnalog-page .archAnalog-opt.archAnalog-is-wrong .archAnalog-optMark{color:var(--archAnalog-bad)}
+.archAnalog-page .archAnalog-feedback{margin:9px 0 0;padding:10px 12px;border:1px solid var(--rim);border-radius:11px;background:var(--surface)}
+.archAnalog-page .archAnalog-feedback.archAnalog-is-ok{border-color:var(--archAnalog-okLine);background:var(--archAnalog-okSoft)}
+.archAnalog-page .archAnalog-feedback.archAnalog-is-bad{border-color:var(--archAnalog-badLine);background:var(--archAnalog-badSoft)}
+.archAnalog-page .archAnalog-feedback.archAnalog-is-neutral{border-color:var(--rim);background:var(--soft)}
+.archAnalog-page .archAnalog-feedbackHead{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:.84rem;line-height:1.55;color:var(--type)}
+.archAnalog-page .archAnalog-feedbackHead b{font-weight:700;color:var(--type)}
+.archAnalog-page .archAnalog-feedback.archAnalog-is-ok .archAnalog-feedbackHead b{color:color-mix(in srgb,var(--archAnalog-ok) 80%,var(--type))}
+.archAnalog-page .archAnalog-feedback.archAnalog-is-bad .archAnalog-feedbackHead b{color:color-mix(in srgb,var(--archAnalog-bad) 84%,var(--type))}
+.archAnalog-page .archAnalog-feedbackIcon{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;flex:none}
+.archAnalog-page .archAnalog-feedbackIcon .archAnalog-ico{width:16px;height:16px}
+.archAnalog-page .archAnalog-feedback p{margin:0;font-size:.85rem;line-height:1.8;color:color-mix(in srgb,var(--type) 86%,var(--quiet));overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-feedback .archAnalog-feedbackKeep{margin-top:5px;font-size:.78rem;line-height:1.7;color:var(--quiet)}
+.archAnalog-page .archAnalog-qNote,.archAnalog-page .archAnalog-qMissing{margin:8px 0 0;font-size:.78rem;line-height:1.7;color:var(--quiet)}
+.archAnalog-page .archAnalog-quizKeep{margin:11px 0 0;font-size:.79rem;line-height:1.7;color:var(--quiet)}
+.archAnalog-page .archAnalog-quizPass{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px 13px;border:1px solid var(--archAnalog-okLine);border-radius:13px;background:var(--archAnalog-okSoft)}
+.archAnalog-page .archAnalog-quizPassIcon{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:none;border-radius:50%;background:var(--archAnalog-ok);color:var(--surface)}
+.archAnalog-page .archAnalog-quizPassIcon .archAnalog-ico{width:15px;height:15px}
+.archAnalog-page .archAnalog-quizPass b{display:block;font-size:.9rem;font-weight:720;line-height:1.6;color:color-mix(in srgb,var(--archAnalog-ok) 80%,var(--type))}
+.archAnalog-page .archAnalog-quizPass p{margin:2px 0 0;font-size:.82rem;line-height:1.75;color:color-mix(in srgb,var(--type) 82%,var(--quiet))}
+
+/* 动手 / 观察 */
+.archAnalog-page .archAnalog-practice{padding:19px 22px 18px;border:1px solid color-mix(in srgb,var(--link) 20%,var(--rim));border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--link) 5%,var(--surface)),var(--surface));box-shadow:var(--archAnalog-cardShadow);min-width:0;scroll-margin-top:16px}
+.archAnalog-page .archAnalog-practiceHead{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.archAnalog-page .archAnalog-practiceIcon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:color-mix(in srgb,var(--link) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--link) 20%,var(--surface));color:var(--link)}
+.archAnalog-page .archAnalog-practiceIcon .archAnalog-ico{width:18px;height:18px}
+.archAnalog-page .archAnalog-practiceHead .archAnalog-kicker{margin-bottom:3px}
+.archAnalog-page .archAnalog-practiceHead h2{font-size:clamp(1.1rem,1.9vw,1.3rem);font-weight:760;line-height:1.42;margin:0}
+.archAnalog-page .archAnalog-practiceText{margin:0 0 11px;font-size:.92rem;line-height:1.86;color:color-mix(in srgb,var(--type) 88%,var(--quiet));overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-practiceLinks{display:flex;flex-wrap:wrap;gap:8px}
+.archAnalog-page .archAnalog-chipLink{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:38px;padding:6px 11px;border:1px solid color-mix(in srgb,var(--link) 30%,var(--rim));border-radius:10px;background:var(--surface);font-size:.82rem;font-weight:620;line-height:1.5;color:var(--link);transition:border-color .16s,background .16s,transform .16s;overflow-wrap:anywhere;text-align:left}
+.archAnalog-page a.archAnalog-chipLink:hover{border-color:var(--link);background:color-mix(in srgb,var(--link) 7%,var(--surface));color:var(--link);transform:translateY(-1px)}
+.archAnalog-page .archAnalog-chipLinkLabel{min-width:0}
+.archAnalog-page .archAnalog-linkArrow{display:inline-flex;flex:none;color:currentColor}
+.archAnalog-page .archAnalog-linkArrow .archAnalog-ico{width:13px;height:13px}
+.archAnalog-page .archAnalog-extTag{display:inline-flex;align-items:center;flex:none;padding:0 5px;min-height:18px;border-radius:5px;background:var(--soft);border:1px solid var(--rim);font-size:.64rem;font-weight:650;line-height:1.5;letter-spacing:.02em;color:var(--quiet);white-space:nowrap}
+.archAnalog-page .archAnalog-practiceNote{display:flex;align-items:flex-start;gap:6px;margin:11px 0 0;font-size:.77rem;line-height:1.72;color:var(--quiet)}
+.archAnalog-page .archAnalog-practiceNote .archAnalog-ico{width:14px;height:14px;margin-top:3px;color:var(--link);flex:none}
+
+/* 站内对应 */
+.archAnalog-page .archAnalog-related{padding:19px 22px 18px;border:1px solid var(--rim);border-radius:20px;background:var(--surface);box-shadow:var(--archAnalog-cardShadow);min-width:0;scroll-margin-top:16px}
+.archAnalog-page .archAnalog-relatedHead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:7px 20px;margin-bottom:11px}
+.archAnalog-page .archAnalog-relatedHead h2{font-size:clamp(1.12rem,1.9vw,1.32rem);font-weight:760;line-height:1.42;margin:0}
+.archAnalog-page .archAnalog-relatedNote{margin:0;max-width:30em;font-size:.8rem;line-height:1.75;color:var(--quiet)}
+.archAnalog-page .archAnalog-relatedList{display:flex;flex-direction:column;gap:7px}
+.archAnalog-page .archAnalog-relatedLink{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 11px;border:1px solid var(--rim);border-radius:11px;background:color-mix(in srgb,var(--soft) 42%,var(--surface));color:var(--type);font-size:.87rem;line-height:1.6;transition:border-color .16s,background .16s}
+.archAnalog-page a.archAnalog-relatedLink:hover{border-color:color-mix(in srgb,var(--link) 44%,var(--rim));background:color-mix(in srgb,var(--link) 6%,var(--surface));color:var(--type)}
+.archAnalog-page .archAnalog-relatedNum{flex:none;font:650 .67rem/1 ui-monospace,Consolas,monospace;letter-spacing:.05em;color:var(--link)}
+.archAnalog-page .archAnalog-relatedLabel{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-relatedGo{display:inline-flex;flex:none;color:var(--quiet)}
+.archAnalog-page .archAnalog-relatedGo .archAnalog-ico{width:13px;height:13px}
+
+/* 上一讲 / 下一讲 */
+.archAnalog-page .archAnalog-lessonNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px;min-width:0}
+.archAnalog-page .archAnalog-navCard{display:flex;flex-direction:column;gap:3px;min-width:0;padding:13px 15px;border:1px solid var(--rim);border-radius:15px;background:var(--surface);color:var(--type);transition:border-color .18s,box-shadow .18s,transform .18s;box-shadow:var(--archAnalog-cardShadow)}
+.archAnalog-page a.archAnalog-navCard:hover{border-color:var(--link);box-shadow:var(--archAnalog-cardHover);transform:translateY(-2px);color:var(--type)}
+.archAnalog-page .archAnalog-navCard--next{text-align:right;align-items:flex-end}
+.archAnalog-page .archAnalog-navDir{font-size:.71rem;font-weight:650;letter-spacing:.04em;line-height:1.5;color:var(--link)}
+.archAnalog-page .archAnalog-navCard b{font-size:.91rem;font-weight:680;line-height:1.55;color:var(--type);overflow-wrap:anywhere}
+.archAnalog-page .archAnalog-navMeta{font-size:.71rem;line-height:1.55;color:var(--quiet)}
+.archAnalog-page .archAnalog-navCard.archAnalog-is-disabled{background:color-mix(in srgb,var(--soft) 40%,var(--surface));border-style:dashed;box-shadow:none;color:var(--quiet)}
+.archAnalog-page .archAnalog-navCard.archAnalog-is-disabled b{color:var(--quiet);font-weight:600}
+.archAnalog-page .archAnalog-endActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:2px 0 0}
+.archAnalog-page .archAnalog-endActions .archAnalog-btn{min-height:40px;padding:7px 13px;font-size:.85rem}
+
+/* 右侧栏（目录 + 进度） */
+.archAnalog-page .archAnalog-rail{position:sticky;top:18px;display:flex;flex-direction:column;gap:10px;min-width:0;align-self:start}
+.archAnalog-page .archAnalog-railCard{min-width:0;padding:13px 13px 12px;border:1px solid var(--rim);border-radius:15px;background:var(--surface);box-shadow:var(--archAnalog-cardShadow)}
+.archAnalog-page .archAnalog-railTitle{margin:0 0 7px;font-size:.71rem;font-weight:700;letter-spacing:.08em;line-height:1.6;color:var(--quiet)}
+.archAnalog-page .archAnalog-toc{display:flex;flex-direction:column;gap:1px;margin:0}
+.archAnalog-page .archAnalog-tocLink{display:block;width:100%;padding:5px 7px;border:0;border-radius:7px;background:transparent;color:var(--quiet);font-size:.78rem;font-weight:550;line-height:1.55;text-align:left;overflow-wrap:anywhere;transition:background .15s,color .15s}
+.archAnalog-page .archAnalog-tocLink:hover{background:var(--soft);color:var(--link)}
+.archAnalog-page .archAnalog-railStatusRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.archAnalog-page .archAnalog-railStatusRow>span:first-child{font-size:.76rem;line-height:1.6;color:var(--quiet)}
+.archAnalog-page .archAnalog-railMeta{margin:0 0 6px;font-size:.74rem;line-height:1.65;color:var(--quiet);font-variant-numeric:tabular-nums}
+.archAnalog-page .archAnalog-railStatus .archAnalog-bar{height:5px;margin:0 0 8px}
+.archAnalog-page .archAnalog-railStatus .archAnalog-railMeta:last-child{margin-bottom:0}
+
+/* ============ 响应式 ============ */
+@media(max-width:1040px){
+ .archAnalog-page .archAnalog-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archAnalog-page .archAnalog-siteGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archAnalog-page .archAnalog-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:980px){
+ .archAnalog-page .archAnalog-hero{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+ .archAnalog-page .archAnalog-lessonHero{grid-template-columns:minmax(0,1fr);gap:18px}
+ .archAnalog-page .archAnalog-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+ .archAnalog-page .archAnalog-rail{display:none}
+}
+@media(max-width:900px){
+ .archAnalog-page .archAnalog-aboutGrid{grid-template-columns:minmax(0,1fr)}
+ .archAnalog-page .archAnalog-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archAnalog-page .archAnalog-partHead{grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+ .archAnalog-page .archAnalog-partProgress{max-width:360px}
+}
+@media(max-width:700px){
+ .archAnalog-page{margin:18px auto 56px}
+ .archAnalog-page .archAnalog-hero{padding:22px 19px;border-radius:22px}
+ .archAnalog-page .archAnalog-hero h1{font-size:clamp(1.95rem,9vw,2.5rem)}
+ .archAnalog-page .archAnalog-lessonHero{padding:21px 18px;border-radius:22px}
+ .archAnalog-page .archAnalog-sectionHead{margin-bottom:13px}
+ .archAnalog-page .archAnalog-figureHint{display:inline-flex}
+}
+@media(max-width:620px){
+ .archAnalog-page .archAnalog-chapters{grid-template-columns:minmax(0,1fr)}
+ .archAnalog-page .archAnalog-siteGrid{grid-template-columns:minmax(0,1fr)}
+ .archAnalog-page .archAnalog-steps{grid-template-columns:minmax(0,1fr)}
+ .archAnalog-page .archAnalog-aboutCard--wide .archAnalog-tickList{grid-template-columns:minmax(0,1fr)}
+ .archAnalog-page .archAnalog-sec{padding:17px 15px 16px;border-radius:17px}
+ .archAnalog-page .archAnalog-goals,.archAnalog-page .archAnalog-quiz,.archAnalog-page .archAnalog-practice,.archAnalog-page .archAnalog-related,.archAnalog-page .archAnalog-keypoints{padding:17px 15px 16px;border-radius:17px}
+ .archAnalog-page .archAnalog-progressCard{padding:16px 15px 14px}
+ .archAnalog-page .archAnalog-partHead{padding:17px 16px;border-radius:17px}
+ .archAnalog-page .archAnalog-partLetter{font-size:5.5rem;top:-14px;right:6px}
+ .archAnalog-page .archAnalog-formula{padding:11px 12px}
+ .archAnalog-page .archAnalog-figure{padding:10px 10px 9px}
+ .archAnalog-page .archAnalog-q{padding:12px 11px}
+ .archAnalog-page .archAnalog-opt{padding:8px 9px;gap:7px;font-size:.86rem}
+ .archAnalog-page .archAnalog-lessonNav{grid-template-columns:minmax(0,1fr)}
+ .archAnalog-page .archAnalog-navCard--next{text-align:left;align-items:flex-start}
+ .archAnalog-page .archAnalog-relatedLink{align-items:flex-start;flex-wrap:wrap}
+ .archAnalog-page .archAnalog-relatedLabel{flex-basis:calc(100% - 90px)}
+ .archAnalog-page .archAnalog-footNav a{min-height:38px}
+ .archAnalog-page .archAnalog-lessonActions .archAnalog-btn{min-height:42px}
+}
+@media(max-width:420px){
+ .archAnalog-page .archAnalog-hero{padding:19px 15px;border-radius:20px}
+ .archAnalog-page .archAnalog-lessonHero{padding:18px 14px;border-radius:20px}
+ .archAnalog-page .archAnalog-progressCard{padding:15px 14px 13px}
+ .archAnalog-page .archAnalog-facts{gap:8px}
+ .archAnalog-page .archAnalog-facts>li{padding:10px 11px}
+ .archAnalog-page .archAnalog-page{font-size:1rem}
+ .archAnalog-page .archAnalog-crumb{font-size:.75rem;gap:3px 6px}
+ .archAnalog-page .archAnalog-secHead{gap:8px}
+ .archAnalog-page .archAnalog-qTitle{font-size:.89rem;gap:7px}
+ .archAnalog-page .archAnalog-quizScore{padding:4px 9px}
+ .archAnalog-page .archAnalog-relatedNote{font-size:.78rem}
+ .archAnalog-page .archAnalog-footNote{padding:13px 13px;grid-template-columns:22px minmax(0,1fr)}
+}
+@media(max-width:360px){
+ .archAnalog-page .archAnalog-facts{grid-template-columns:minmax(0,1fr)}
+ .archAnalog-page .archAnalog-hero{padding:17px 13px}
+ .archAnalog-page .archAnalog-btn{padding:8px 12px;font-size:.85rem}
+ .archAnalog-page .archAnalog-goals,.archAnalog-page .archAnalog-quiz,.archAnalog-page .archAnalog-practice,.archAnalog-page .archAnalog-related,.archAnalog-page .archAnalog-keypoints,.archAnalog-page .archAnalog-sec{padding:15px 12px 14px}
+ .archAnalog-page .archAnalog-partHead{padding:15px 13px}
+ .archAnalog-page .archAnalog-chapter{padding:13px 12px 11px}
+ .archAnalog-page .archAnalog-opt{padding:8px 8px;gap:6px;font-size:.84rem}
+ .archAnalog-page .archAnalog-optKey{width:21px;height:21px;font-size:.64rem}
+ .archAnalog-page .archAnalog-optMark{width:16px}
+ .archAnalog-page .archAnalog-progressPct b{font-size:2.25rem}
+ .archAnalog-page .archAnalog-lessonHero h1{font-size:1.72rem}
+ .archAnalog-page .archAnalog-hero h1{font-size:1.9rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .archAnalog-page *,.archAnalog-page *:before,.archAnalog-page *:after{transition:none!important;animation:none!important}
+}

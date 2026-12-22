@@ -3,7 +3,7 @@
 [在线网站](https://z-y-m-123.github.io/embodied-lab/) · [GitHub 仓库](https://github.com/z-y-m-123/embodied-lab) · [Apache-2.0 许可](LICENSE) · [开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
 
 以下为 GitHub Pages 在线访问链接（原站继续保留，仅本人可见）。
-[首页](https://z-y-m-123.github.io/embodied-lab/) · [课程中心](https://z-y-m-123.github.io/embodied-lab/#courses) · [学习路线](https://z-y-m-123.github.io/embodied-lab/#road) · [实践中心](https://z-y-m-123.github.io/embodied-lab/#labs) · [学习档案](https://z-y-m-123.github.io/embodied-lab/#portfolio) · [资源中心](https://z-y-m-123.github.io/embodied-lab/#resources) · [个人中心](https://z-y-m-123.github.io/embodied-lab/#me)
+[首页](https://z-y-m-123.github.io/embodied-lab/) · [课程中心](https://z-y-m-123.github.io/embodied-lab/#courses) · [数模电基础（独立课程）](https://z-y-m-123.github.io/embodied-lab/#analog) · [学习路线](https://z-y-m-123.github.io/embodied-lab/#road) · [实践中心](https://z-y-m-123.github.io/embodied-lab/#labs) · [学习档案](https://z-y-m-123.github.io/embodied-lab/#portfolio) · [资源中心](https://z-y-m-123.github.io/embodied-lab/#resources) · [个人中心](https://z-y-m-123.github.io/embodied-lab/#me)
 [STM32 引脚速查图](https://z-y-m-123.github.io/embodied-lab/#pinout) 可按端口、封装脚号或外设查询。进入 [PWM 回测](https://z-y-m-123.github.io/embodied-lab/#guide/loopback)，点击本课引脚即可定位。图按 ST DS5319 图 8 绘制，适用于 STM32F103C8T6 的 LQFP48 封装。实物请按开发板丝印和原理图找同名网络，排针与封装编号不同。
 
 ## 学习入口
@@ -18,7 +18,15 @@
 
 顶部“学习路线”可展开为四个入口：**目标路线（`#plan`）/ 按起点·路线图（`#road`）/ 零基础实践主线（`#path`）/ 应用场景（`#map`）**；右上角账户图标进入 `#portfolio` 学习档案。
 
-目标路线与 Capstone 的每个阶段已补充可折叠的**阶段指南/实施指南**（学习建议、常见误区、交付物清单与常见坑）；实践中心新增**验收示例**与 6 个外站练习任务；学习档案新增“怎么读懂档案”“怎么补齐证据”“作品集自检清单”和可折叠作品卡模板。所有内容仍位于原有页面内，不新增页面、路由或课程。
+目标路线与 Capstone 的每个阶段已补充可折叠的**阶段指南/实施指南**（学习建议、常见误区、交付物清单与常见坑）；实践中心新增**验收示例**与 6 个外站练习任务；学习档案新增“怎么读懂档案”“怎么补齐证据”“作品集自检清单”和可折叠作品卡模板。这部分内容仍位于原有页面内，不新增页面或路由。
+
+### 数模电基础（独立课程）
+
+- 入口：**`#analog`**（总览）/ **`#analog/<课时>`**（如 `#analog/a1`、`#analog/d1`）；首页“补基础 · 独立课程”和顶部“课程中心”展开菜单均可进入，也可用 Ctrl+K 搜索。
+- 结构：**24 讲 / 2 部分 / 12 章**——模拟电子 12 讲（电路语言、RC 动态、二极管与电源、晶体管与驱动、运放与信号调理、采样与 ADC/DAC）与数字电子 12 讲（数制与逻辑代数、门电路与组合逻辑、锁存器/触发器与计数器、状态机与 CDC、串行接口与存储器、数字系统与测量）。
+- 定位：应用向、稍微系统；不替代本科教材，不要求微积分/复数。每讲含概念讲解、公式/ASCII 图解、本讲要点、2–3 道即时自测、动手/观察任务与站内关联链接（对应预备课、主课程第 3/4/6 章、电子实操与 STM32 实验）。
+- 进度：仅在本机 `joint-lab.v1.iaV1.analog` 保存（`done` / `quiz`）；只在用户显式答题或点“标记本讲完成”时写入并 `save()`，渲染不创建状态、不写存储。自测全部答对会自动标记本讲完成。
+- 边界：`#analog` 是独立课程，不混入既有 14 章 120 节与 `#unit/...` 编号；旧课程、旧题目 ID、旧路由与旧导出保持不变。面向既有课程的“回顾跳转”将在后续轮次接入，本课程每讲的 `related` 已预留站内对应入口。
 
 
 零基础先用浏览器运行第一行 C 程序。已有经验可以按编程基础、数学与物理、电子技术、嵌入式系统、Linux 与上位机、机械设计、控制与电机、机器人学、人工智能与具身智能九个方向找课。一个知识点可被几个方向引用，始终共用原课程编号和记录。机械设计以 SolidWorks 和开源机构拆读为主，二维工程图与 DXF 为选修。
