@@ -2,7 +2,7 @@
 
 [在线网站](https://z-y-m-123.github.io/embodied-lab/) · [GitHub 仓库](https://github.com/z-y-m-123/embodied-lab) · [Apache-2.0 许可](LICENSE) · [开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
 
-以下为 GitHub Pages 在线访问链接（原站继续保留，仅本人可见）。
+以下为 GitHub Pages 在线访问链接。
 [首页](https://z-y-m-123.github.io/embodied-lab/) · [课程中心](https://z-y-m-123.github.io/embodied-lab/#courses) · [数模电基础（独立课程）](https://z-y-m-123.github.io/embodied-lab/#analog) · [学习路线](https://z-y-m-123.github.io/embodied-lab/#road) · [实践中心](https://z-y-m-123.github.io/embodied-lab/#labs) · [学习档案](https://z-y-m-123.github.io/embodied-lab/#portfolio) · [资源中心](https://z-y-m-123.github.io/embodied-lab/#resources) · [个人中心](https://z-y-m-123.github.io/embodied-lab/#me)
 [STM32 引脚速查图](https://z-y-m-123.github.io/embodied-lab/#pinout) 可按端口、封装脚号或外设查询。进入 [PWM 回测](https://z-y-m-123.github.io/embodied-lab/#guide/loopback)，点击本课引脚即可定位。图按 ST DS5319 图 8 绘制，适用于 STM32F103C8T6 的 LQFP48 封装。实物请按开发板丝印和原理图找同名网络，排针与封装编号不同。
 
@@ -46,7 +46,7 @@ node tests/flow.cjs
 新增实操按稳定的 make 路由保存到 makeV1。题目答对与提交实操记录分别标记，记录可随笔记导出。软件操作、实物测试和网页演示分开记录。
 
 
-用 Ctrl + K 或 ⌘ + K 搜索课程和实验。右上角的调色盘提供主题、主色、阅读字号、正文宽度、代码背景、动画和专注阅读设置。选择保存在原站浏览器的 joint-lab.v1 数据中，单独使用 appearanceV1 字段。个人中心可继续上次的课、重做错题、查看笔记或导出 Markdown。导出用于阅读和归档。
+用 Ctrl + K 或 Ctrl + K 搜索课程和实验。右上角的调色盘提供主题、主色、阅读字号、正文宽度、代码背景、动画和专注阅读设置。选择保存在原站浏览器的 joint-lab.v1 数据中，单独使用 appearanceV1 字段。个人中心可继续上次的课、重做错题、查看笔记或导出 Markdown。导出用于阅读和归档。
 
 [继续学习](https://z-y-m-123.github.io/embodied-lab/#unit) · [跨章测评](https://z-y-m-123.github.io/embodied-lab/#test/mix) · [测验与复习](https://z-y-m-123.github.io/embodied-lab/#tests) · [交互实验](https://z-y-m-123.github.io/embodied-lab/#labs) · [技术笔记](https://z-y-m-123.github.io/embodied-lab/#notes) · [应用场景](https://z-y-m-123.github.io/embodied-lab/#map)
 
