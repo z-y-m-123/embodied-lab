@@ -421,3 +421,38 @@
  .archPlan-guidePreview{font-size:.67rem}
  .archPlan-guideCol--practice{padding:8px 9px}
 }
+.archPlan-startFold>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;user-select:none;color:var(--type)}
+.archPlan-startFold>summary::-webkit-details-marker{display:none}
+.archPlan-startFold>summary:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:9px}
+.archPlan-startSummaryText{min-width:0;flex:1}
+.archPlan-startSummaryText .archPlan-kicker{margin-bottom:2px}
+.archPlan-startSummaryText b{display:block;font-size:.96rem;font-weight:650;line-height:1.5;color:var(--type)}
+.archPlan-startSummaryText small{display:block;margin-top:1px;color:var(--quiet);font-size:.8rem;line-height:1.55}
+.archPlan-startChev{display:inline-flex;flex:none;color:var(--quiet);transition:transform .16s}
+.archPlan-startChev .archPlan-ico{width:16px;height:16px}
+.archPlan-startFold[open]{background:var(--paper)}
+.archPlan-startFold[open] .archPlan-startSummaryText b{color:var(--link)}
+.archPlan-startFold[open] .archPlan-startChev{transform:rotate(90deg)}
+.archPlan-startFold[open] .archPlan-startGrid{margin-top:13px;padding-top:12px;border-top:1px dashed var(--rim)}
+.archPlan-statesFold>summary{cursor:pointer;list-style:none;user-select:none}
+.archPlan-statesFold:not([open])>summary{margin-bottom:0}
+.archPlan-statesFold>summary .archPlan-kicker{margin-bottom:4px}
+.archPlan-statesFold>summary::-webkit-details-marker{display:none}
+.archPlan-statesFold>summary:focus-visible{outline:2px solid var(--link);outline-offset:4px;border-radius:9px}
+.archPlan-statesSummaryHint{display:inline-flex;align-items:center;gap:5px;color:var(--quiet);font-size:.84rem;line-height:1.5;white-space:nowrap}
+.archPlan-statesSummaryHint .archPlan-ico{width:15px;height:15px;transition:transform .16s}
+.archPlan-statesFold[open] .archPlan-statesSummaryHint{color:var(--link)}
+.archPlan-statesFold[open] .archPlan-statesSummaryHint .archPlan-ico{transform:rotate(90deg)}
+.archPlan-statesFold[open] .archPlan-sectionHead{margin-bottom:8px}
+.archPlan-statesNote{margin:0 0 14px!important;max-width:78ch}
+@media(max-width:640px){
+ .archPlan-statesSummaryHint{white-space:normal;font-size:.78rem;text-align:right;justify-content:flex-end}
+ .archPlan-startFold>summary{align-items:flex-start}
+ .archPlan-startChev{padding-top:2px}
+}
+.archPlan-shareNote{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:var(--soft);color:var(--quiet);font-size:.76rem;line-height:1.6}
+.archPlan-legacyPath{margin:12px 0 0;padding:10px 14px;border:1px dashed var(--rim);border-radius:11px;background:var(--surface);color:var(--quiet);font-size:.85rem;line-height:1.65}
+.archPlan-legacyPath a{color:var(--link);font-weight:650}
+@media(max-width:720px){
+ .archPlan-index .archPlan-loop{display:none}
+}

@@ -843,6 +843,8 @@ function archPracticeExtra(){
       +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeContracts\')">验收契约</button>'
       +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeTools\')">外部仿真工具</button>'
       +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeOld\')">互动实验</button>'
+      +'<a class="archPractice-btn" href="#capstones">作品中心</a>'
+      +'<a class="archPractice-btn" href="#map">应用场景</a>'
       +'<a class="archPractice-btn" href="#feedback">反馈 / 纠错</a>'
     +'</div>'
     +'<div class="archPractice-stats" aria-label="索引规模"><span><b>'+archPracticeEsc(total)+'</b>个可筛选条目</span>'+statItems+'</div>'

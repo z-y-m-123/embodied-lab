@@ -239,9 +239,9 @@ const archPlanGuides={
    },
    {
     tips:[
-     '先在 #map 选择「移动机器人」或「机械臂」场景，逐阶段读任务与验收，再决定用哪套实验记录去支撑。',
+     '以 #map 的「机械臂」场景为主线：从运动学、视觉定位到抓取，逐阶段读任务与验收，再决定用哪套实验记录去支撑。',
      '把前面的 #trace、#bench、#studio 记录收进一条时间线：目标、现象、证据、结论、边界。',
-     '最后打开对应 Capstone 做阶段检查与作品卡自检：#capstones/rover-parking 或 #capstones/arm-grasp。'
+     '最后打开 #capstones/arm-grasp 做阶段检查与作品卡自检；如果更想做移动机器人，可把 #capstones/rover-parking 当作备选作品。'
     ],
     pitfalls:[
      '把「跑过 demo」当验收：场景验收是你自己的记录，要有条件、读数与复现步骤。',
@@ -388,12 +388,12 @@ function archPlanStartGuide(goalId){
  const g=archPlanGuides[goalId];
  if(!g||!g.before||!g.how)return '';
  const list=function(arr){return (arr||[]).map(function(x){return '<li>'+archPlanEsc(x)+'</li>'}).join('')};
- return '<section class="archPlan-start" aria-labelledby="archPlanStartTitle">'
-  +'<div class="archPlan-startHead"><span class="archPlan-startIcon" aria-hidden="true">'+archPlanIcon('compass')+'</span><div><p class="archPlan-kicker">路线指南 · 开始前建议</p><h2 id="archPlanStartTitle">适合怎么学这条路线</h2></div></div>'
+ return '<details class="archPlan-start archPlan-startFold">'
+  +'<summary class="archPlan-startSummary"><span class="archPlan-startIcon" aria-hidden="true">'+archPlanIcon('compass')+'</span><span class="archPlan-startSummaryText"><span class="archPlan-kicker">路线指南 · 开始前建议</span><b id="archPlanStartTitle">适合怎么学这条路线</b><small>开始前先确认什么、适合怎么学 — 点开看 '+(g.before.length+g.how.length)+' 条建议</small></span><span class="archPlan-startChev" aria-hidden="true">'+archPlanIcon('chev')+'</span></summary>'
   +'<div class="archPlan-startGrid">'
   +'<div class="archPlan-startCol archPlan-startCol--before"><h3>开始前，先确认</h3><ul class="archPlan-startList">'+list(g.before)+'</ul></div>'
   +'<div class="archPlan-startCol archPlan-startCol--how"><h3>适合这样学</h3><ul class="archPlan-startList">'+list(g.how)+'</ul></div>'
-  +'</div></section>';
+  +'</div></details>';
 }
 
 function archPlanGuideHtml(goalId,i,isCurrent){
@@ -401,7 +401,7 @@ function archPlanGuideHtml(goalId,i,isCurrent){
  const s=g&&g.stages?g.stages[i]:null;
  if(!s)return '';
  const list=function(arr){return (arr||[]).map(function(x){return '<li>'+archPlanEsc(x)+'</li>'}).join('')};
- return '<details class="archPlan-guide"'+(isCurrent?' open':'')+'>'
+ return '<details class="archPlan-guide">'
   +'<summary class="archPlan-guideSummary"><span class="archPlan-guideLabel">'+archPlanIcon('compass')+'<span>阶段指南</span></span><span class="archPlan-guidePreview">学习建议 · 常见误区 · 练习记录</span><span class="archPlan-guideChev" aria-hidden="true">'+archPlanIcon('chev')+'</span></summary>'
   +'<div class="archPlan-guideBody"><div class="archPlan-guideGrid">'
   +'<section class="archPlan-guideCol archPlan-guideCol--tips"><h4>学习建议</h4><ol class="archPlan-guideList archPlan-guideList--num">'+list(s.tips)+'</ol></section>'
@@ -444,7 +444,7 @@ function archPlanGoalCard(view,i){
   +'<h3><a href="#plan/'+archPlanEsc(view.id)+'">'+archPlanEsc(view.title)+'</a></h3>'
   +'<p class="archPlan-goalShort">'+archPlanEsc(view.short)+'</p>'
   +archPlanTags(view.tags)
-  +'<dl class="archPlan-goalFacts"><div><dt>适合</dt><dd>'+archPlanEsc(view.audience)+'</dd></div><div><dt>产出</dt><dd>'+archPlanEsc(view.outcome)+'</dd></div></dl>'
+  +'<dl class="archPlan-goalFacts"><div><dt>适合</dt><dd>'+archPlanEsc(view.audience)+'</dd></div></dl>'
   +'<div class="archPlan-goalProgress">'
   +'<div class="archPlan-goalProgressHead"><span>路线进度</span><span>'+p.done+' / '+p.total+' 项 · '+stages.length+' 个阶段</span></div>'
   +archPlanBar(p.pct,'路线「'+view.title+'」完成进度')
@@ -478,7 +478,7 @@ function archPlanLoop(){
 }
 
 function archPlanFootNav(){
- const links=[['plan','back','全部目标路线'],['road','route','学习路线'],['capstones','flag','Capstone 作品中心'],['portfolio','archive','学习档案'],['labs','target','实践中心']];
+ const links=[['plan','back','全部目标路线'],['road','route','按起点看路线图'],['capstones','flag','作品中心'],['portfolio','archive','学习档案'],['labs','target','实践中心']];
  return '<nav class="archPlan-footNav" aria-label="路线相关入口">'+links.map(function(l){
   return '<a href="#'+l[0]+'">'+archPlanIcon(l[1])+'<span>'+l[2]+'</span></a>';
  }).join('')+'</nav>';
@@ -501,19 +501,20 @@ function archPlanIndex(){
  const goals=archAllGoalViews();
  const last=archPlanIntroLast();
  return '<section class="archPlan-page archPlan-index" id="archPlanPage">'
+  +archRouteTabs('plan')
   +'<header class="archPlan-hero archPlan-hero--index">'
   +'<div class="archPlan-heroMain">'
   +'<p class="archPlan-kicker">目标向导 · TARGET TRACKS</p>'
   +'<h1>选一个目标，开始走。</h1>'
-  +'<p class="archPlan-heroLead">不用先研究九大学科。想清楚“我想做出什么”，或者看看自己手里已经有什么，选一条路线按阶段往前走——每一步都对应站内已有的课程、实验和可交付的产出。</p>'
+  +'<p class="archPlan-heroLead">不用先研究九大学科。想清楚“我想做出什么”，或看看手里有什么，选一条路线按阶段走——每一步都对应站内已有课程、实验和交付物。</p>'
   +'<div class="archPlan-heroActions">'
   +'<a class="archPlan-btn archPlan-btn--primary" href="#plan/robot">零基础推荐：机器人全栈'+archPlanIcon('arrow')+'</a>'
-  +'<button type="button" class="archPlan-btn" onclick="archPlanScrollTo(\'archPlanStates\')">按当前条件选'+archPlanIcon('chev')+'</button>'
+  +'<button type="button" class="archPlan-btn" onclick="archPlanOpenStates()">按当前条件选'+archPlanIcon('chev')+'</button>'
   +'<a class="archPlan-btn archPlan-btn--ghost" href="#capstones">看看作品中心</a>'
   +'</div>'
   +'<div class="archPlan-heroLinks">'
   +(last?'<a class="archPlan-textLink" href="#unit/'+archPlanEsc(last.id)+'">'+archPlanIcon('book')+'<span>继续上次学习：'+archPlanEsc(last.title)+'</span></a>':'')
-  +'<a class="archPlan-textLink" href="#road">'+archPlanIcon('route')+'<span>学习路线总览</span></a>'
+  +'<a class="archPlan-textLink" href="#road">'+archPlanIcon('route')+'<span>按起点看路线图</span></a>'
   +'<a class="archPlan-textLink" href="#portfolio">'+archPlanIcon('archive')+'<span>学习档案</span></a>'
   +'</div>'
   +'</div>'
@@ -524,8 +525,11 @@ function archPlanIndex(){
   +'<div class="archPlan-goals">'+goals.map(archPlanGoalCard).join('')+'</div>'
   +'</section>'
   +'<section class="archPlan-section" id="archPlanStates" aria-labelledby="archPlanStatesTitle">'
-  +'<div class="archPlan-sectionHead"><div><p class="archPlan-kicker">按当前条件</p><h2 id="archPlanStatesTitle">还没想好？看看手里有什么</h2></div><p class="archPlan-sectionNote">四种状态对应四个不同的起点，随时可以换路线；先开始，再决定要不要买板。</p></div>'
+  +'<details class="archPlan-statesFold" id="archPlanStatesFold">'
+  +'<summary class="archPlan-sectionHead archPlan-statesSummary"><div><p class="archPlan-kicker">按当前条件</p><h2 id="archPlanStatesTitle">还没想好？看看手里有什么</h2></div><span class="archPlan-statesSummaryHint">4 种起点 · 不知道从哪开始时点开'+archPlanIcon('chev')+'</span></summary>'
+  +'<p class="archPlan-sectionNote archPlan-statesNote">四种状态对应四个不同的起点，随时可以换路线；先开始，再决定要不要买板。</p>'
   +'<div class="archPlan-states">'+archStates.map(archPlanStateCard).join('')+'</div>'
+  +'</details>'
   +'</section>'
   +'<section class="archPlan-foot">'
   +'<div class="archPlan-footNote"><span class="archPlan-noteIcon" aria-hidden="true">'+archPlanIcon('info')+'</span><p><b>关于进度：</b>路线进度只根据你在这台设备上已有的学习记录派生（课程、预备课、实验、排错与场景验收），不新增完成规则；勾选只是学习自评，不等于平台认证。不写固定日程，按建议投入与自己的节奏推进。</p></div>'
@@ -557,6 +561,9 @@ function archPlanDetail(raw){
  const next=archPlanNext(goal);
  const capInfo=archPlanCap(goal.capstone);
  const cap=capInfo?capInfo.view:null;
+ const capRaw=capInfo?capInfo.raw:null;
+ const capGoalRaw=capRaw&&capRaw.goal&&capRaw.goal!==goal.id?archGoal(capRaw.goal):null;
+ const sharedCapTitle=capGoalRaw?capGoalRaw.title:'';
  const capTitle=cap&&cap.title?cap.title:goal.capstone;
  const cp=cap&&cap.progress?cap.progress:null;
  const capStageCount=cap&&cap.steps?cap.steps.length:0;
@@ -565,6 +572,7 @@ function archPlanDetail(raw){
  const stageHtml=stages.map(function(s,i){return archPlanStage(s,i,stages.length,i===currentIndex,goal.id)}).join('');
  const capSide=(cp&&capStageCount)?('<span class="archPlan-finishSideNote">'+[capStageCount+' 个阶段',capDeliverableCount+' 项交付物','已完成 '+cp.done+' / '+cp.total+' 项'].join(' · ')+'</span>'):'';
  return '<section class="archPlan-page archPlan-detail archPlan-tone--'+tone+'" id="archPlanPage">'
+  +archRouteTabs('plan')
   +'<header class="archPlan-hero archPlan-detailHero">'
   +'<div class="archPlan-heroMain">'
   +'<a class="archPlan-back" href="#plan">'+archPlanIcon('back')+'<span>全部目标路线</span></a>'
@@ -585,9 +593,11 @@ function archPlanDetail(raw){
   +archPlanBar(p.pct,'路线「'+goal.title+'」完成进度')
   +'<a class="archPlan-btn archPlan-btn--primary archPlan-btn--wide" href="'+archPlanHref(next.href)+'">'+archPlanEsc(next.label)+archPlanIcon('arrow')+'</a>'
   +'<a class="archPlan-summaryCap" href="'+capHref+'"><span>对应作品</span><b>'+archPlanEsc(capTitle)+'</b>'+archPlanIcon('chev')+'</a>'
+  +(sharedCapTitle?'<p class="archPlan-shareNote">与「'+archPlanEsc(sharedCapTitle)+'」路线共用同一件作品；两条路线侧重不同，作品进度按同一份记录计算。</p>':'')
   +'</aside>'
   +'</header>'
   +archPlanStartGuide(goal.id)
+  +(goal.id==='robot'?'<p class="archPlan-legacyPath">想把零基础走成一条完整项目线？<a href="#path">零基础实践主线</a> 把 C、电路、STM32 与小车串成 7 个环节。</p>':'')
   +'<div class="archPlan-stagesHead"><div><p class="archPlan-kicker">路线阶段</p><h2 id="archPlanStagesTitle">'+stages.length+' 个阶段，一步一个交付物</h2></div>'
   +'<div class="archPlan-filter" role="group" aria-label="筛选阶段"><button type="button" class="is-on" data-arch-plan-filter="all" aria-pressed="true" onclick="archPlanStageFilter(\'all\')">全部阶段</button><button type="button" data-arch-plan-filter="todo" aria-pressed="false" onclick="archPlanStageFilter(\'todo\')">只看未完成</button></div></div>'
   +'<div class="archPlan-stages" id="archPlanStages" aria-labelledby="archPlanStagesTitle">'+stageHtml+'</div>'
@@ -637,4 +647,8 @@ function archPlanScrollTo(id){
  if(typeof document==='undefined'||!document.getElementById)return;
  const el=document.getElementById(id);
  if(el&&typeof el.scrollIntoView==='function')el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function archPlanOpenStates(){
+ try{const d=document.getElementById('archPlanStatesFold');if(d)d.open=true}catch(e){}
+ archPlanScrollTo('archPlanStates');
 }

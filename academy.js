@@ -101,10 +101,8 @@ function edBoard(){
 
 const edLinks=[['courses','课程中心'],['road','学习路线'],['labs','实践中心'],['portfolio','学习档案'],['resources','资源中心']];
 const edRouteLinks=[
- ['plan','目标路线','按目标或当前条件选 4 条路线'],
- ['road','按起点 · 路线图','3 条经验路线、学科全景与可拖拽地图'],
- ['path','零基础实践主线','从 C、电路到控制与机器人的 7 个环节'],
- ['map','应用场景','移动机器人、云台、四足、飞行器和机械臂']
+ ['plan','按目标选路线','4 条目标路线：按你想做出的东西选'],
+ ['road','按起点看路线图','3 条经验路线、学科全景与可拖拽路线图']
 ];
 function edHeader(){
  $('#edHead').innerHTML=`<div class="edHead"><a class="edBrand" href="#home">${edLogo}电子学社</a>
@@ -154,7 +152,7 @@ function edItems(){
  return [...Object.entries(guides).map(([id,g])=>['guide/'+id,g.title,g.label,g.intro]),...zLessons.map(t=>['start/'+t.id,t.title,'零基础预备课',t.goal]),...list.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0],t.id+' '+t.row[1]]),...kitRows.map(t=>['electronics/'+t[0],t[1],'电子实操',t[5]]),...fLessons.map(t=>['stm32/'+t.id,t.title,'STM32 实验',t.goal]),...smRows.map(t=>['stm32/'+t[0],t[1],'STM32 与 Arduino',t[3]]),...swIds.map(id=>['studio/'+id,swCases[id].title,'工程排错',swCases[id].goal]),...mkLessons.map(t=>['make/'+t.id,t.title,mkTracks[t.area],t.goal+(t.area==='circuit'?' Expert电子实验室':'')])]
 }
 function edResults(query){
- const q=query.trim().toLowerCase(),pool=[...edAreas.map(t=>['courses/'+t[0],t[1],'学习方向',t[2]]),...edItems(),...(typeof archAnalogSearchItems==='function'?archAnalogSearchItems():[]),['stm32','看图学 STM32','图解','波形 电路 引脚 图解 概念'],['resources','STM32 中文资料','中文教程','示例 中文版 HAL 外设'],['pinout','STM32 引脚速查图','工具','STM32F103C8T6 48 脚 配脚 pinout GPIO PWM '+pinRows.map(r=>r.slice(0,2).join(' ')).join(' ')],...edLinks.map(t=>[...t,'栏目','']),['path','零基础实践主线','学习路线','STM32 实时系统 RTOS PCB'],['inside','拆解 PB0','芯片内部',''],['bench','闭环仿真','实验室','小车'],['tests','测验与复习','个人中心','错题'],['map','应用场景','项目工坊','机械臂 飞行器 云台 四足机器人 移动机器人'],['notes','技术笔记','个人中心','导出'],['trace','逐帧实验','实验室','延迟 积压'],['plan','目标路线向导','学习路线','按目标 按条件 零基础 嵌入式 机器人 硬件'],['capstones','全栈作品中心','作品','Capstone 灯键板 移动机器人 机械臂'],['portfolio','学习档案 · 作品集','个人中心','进度 证据 作品 复盘 导出'],['feedback','反馈与内容治理','帮助','报错 纠错 提问 贡献 GitHub Issue'],['labs','实践中心 · 实验索引','实验','实验索引 验收契约 外部仿真 Wokwi CircuitJS']];
+ const q=query.trim().toLowerCase(),pool=[...edAreas.map(t=>['courses/'+t[0],t[1],'学习方向',t[2]]),...edItems(),...(typeof archAnalogSearchItems==='function'?archAnalogSearchItems():[]),['stm32','看图学 STM32','图解','波形 电路 引脚 图解 概念'],['resources','STM32 中文资料','中文教程','示例 中文版 HAL 外设'],['pinout','STM32 引脚速查图','工具','STM32F103C8T6 48 脚 配脚 pinout GPIO PWM '+pinRows.map(r=>r.slice(0,2).join(' ')).join(' ')],...edLinks.map(t=>[...t,'栏目','']),['path','零基础实践主线','学习路线','STM32 实时系统 RTOS PCB'],['inside','拆解 PB0','芯片内部',''],['bench','闭环仿真','实验室','小车'],['tests','测验与复习','个人中心','错题'],['map','应用场景与实践','实践中心','机械臂 飞行器 云台 四足机器人 移动机器人 场景验收'],['notes','技术笔记','个人中心','导出'],['trace','逐帧实验','实验室','延迟 积压'],['plan','目标路线向导','学习路线','按目标 按条件 零基础 嵌入式 机器人 硬件'],['capstones','全栈作品中心','作品','Capstone 灯键板 移动机器人 机械臂'],['portfolio','学习档案 · 作品集','个人中心','进度 证据 作品 复盘 导出'],['feedback','反馈与内容治理','帮助','报错 纠错 提问 贡献 GitHub Issue'],['labs','实践中心 · 实验索引','实验','实验索引 验收契约 外部仿真 Wokwi CircuitJS']];
  const rank=t=>t[1].toLowerCase().includes(q)?0:1;
  const hits=q?pool.filter(t=>q.split(/\s+/).every(w=>t.join(' ').toLowerCase().includes(w))).sort((a,b)=>rank(a)-rank(b)):pool.slice(0,edAreas.length);
  return '<p class="edDim">'+(q?'找到 '+hits.length+' 项':'按方向浏览')+'</p>'+hits.map(([url,n,tag])=>'<a class="edLine" href="#'+url+'"><b>'+safe(n)+'</b><small>'+safe(tag)+'</small></a>').join('')+(hits.length?'':'<p>可以试试「按键」「PWM」或「ROS」。</p>')
@@ -188,12 +186,13 @@ function resources(){
 function edRoad(){
  const i=routes[learning.path]?Number(learning.path):0;
  app.innerHTML=`<section class="edPanel rmPage">
- <div class="rmTop"><h1>学习路线</h1><div class="archRmTopLinks"><a class="ptMain" href="#plan">按目标选路线 →</a><a class="ptMain" href="#path">零基础实践主线</a></div><div class="rmSwitch" role="group" aria-label="查看方式">
+ ${archRouteTabs('road')}
+ <div class="rmTop"><div class="rmHead"><p class="archRouteKicker">学习路线 · 按起点</p><h1>按起点看路线图</h1><p class="archRouteIntro">先选最接近现在的起点：刚开始编程、用 AI 调通过项目、能独立开发，或直接看学科全景。地图可拖动、缩放，点节点看任务；想按“做出什么”来选，用上面的切换条。</p></div><div class="rmSwitch" role="group" aria-label="查看方式">
  <button id="rmMapBtn" onclick="roadMode(false)">${edIcon('way')}思维导图</button>
  <button id="rmListBtn" onclick="roadMode(true)">${edIcon('menu')}任务清单</button></div></div>
  <div class="rmTabs" role="group" aria-label="选择学习起点">${[...routes.map(t=>t[0]),'学科全景'].map((name,k)=>'<button data-road="'+k+'" onclick="roadSelect('+k+')">'+name+'</button>').join('')}</div>
  <div id="rmMain"></div><div id="planBody" hidden></div>
- <h2>阶段项目</h2><div class="edBox">${edList([['plan','目标路线向导','按目标/条件选路线'],['capstones','全栈作品中心','灯键板、移动机器人、机械臂'],['practice','基础实训','从延迟到选板'],['studio','五级项目','从灯键板到视觉停车'],['map','应用场景','移动机器人、云台、足式、飞行与机械臂'],['courses','技术栈总目录','按学习层次筛选'],['loop','机器人闭环图','从任务目标到反馈纠偏'],['test/mix','跨章测评','检查知识缺口']])}</div></section>`;roadSelect(state.routeMapV1?.overview?routes.length:i)
+ <p class="archRouteAsideLink">零基础想走一条完整项目链？<a href="#path">看零基础实践主线</a>；想动手做实验或作品，去<a href="#labs">实践中心</a>。</p></section>`;roadSelect(state.routeMapV1?.overview?routes.length:i)
 }
 const edPrefs={
  mode:['主题模式',['浅色','深色','跟随系统']],
@@ -247,7 +246,7 @@ function edMount(){
 function edNavigate(name){
  roadDispose();
  edClose();
- const section=({make:'courses',pinout:'courses',path:'plan',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',analog:'courses',plan:'plan',road:'plan',inside:'labs',trace:'labs',loop:'plan',practice:'labs',map:'plan',quiz:'plan',studio:'labs',capstones:'labs',bench:'labs',drive:'labs',lab:'labs',test:'portfolio',tests:'portfolio',notes:'portfolio',me:'portfolio',portfolio:'portfolio',feedback:'resources',labs:'labs'})[name]||name;
+ const section=({make:'courses',pinout:'courses',path:'plan',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',analog:'courses',plan:'plan',road:'plan',inside:'labs',trace:'labs',loop:'plan',practice:'labs',map:'labs',quiz:'plan',studio:'labs',capstones:'labs',bench:'labs',drive:'labs',lab:'labs',test:'portfolio',tests:'portfolio',notes:'portfolio',me:'portfolio',portfolio:'portfolio',feedback:'resources',labs:'labs'})[name]||name;
  document.querySelectorAll('#edHead a').forEach(a=>{
   const inFlyout=a.closest&&a.closest('.edFlyout');
   a.classList.toggle('edActive',!inFlyout&&a.hash==='#'+section);

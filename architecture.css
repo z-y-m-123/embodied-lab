@@ -63,6 +63,21 @@
 .archHome-analogMain b{display:block;font-size:.98rem;color:var(--type);font-weight:680;line-height:1.5}
 .archHome-analogMain small{display:block;margin-top:2px;color:var(--quiet);font-size:.83rem;line-height:1.65}
 .archHome-analogGo{flex:none;color:var(--link);font-size:.86rem;font-weight:650;white-space:nowrap}
+.archRouteTabs{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;width:100%;margin:0 0 12px;min-width:0}
+.archRouteTabsLabel{display:flex;align-items:center;padding:0 4px 0 0;color:var(--quiet);font-size:.78rem;font-weight:650;letter-spacing:.04em;white-space:nowrap}
+.archRouteTab{display:flex;flex-direction:column;justify-content:center;gap:2px;flex:1 1 210px;max-width:330px;min-width:0;padding:8px 13px;border:1px solid var(--rim);border-radius:11px;background:var(--surface);color:var(--type);text-decoration:none;transition:border-color .16s,background .16s}
+.archRouteTab b{display:block;color:var(--type);font-size:.9rem;font-weight:650;line-height:1.45}
+.archRouteTab small{display:block;color:var(--quiet);font-size:.75rem;line-height:1.5}
+.archRouteTab:hover{border-color:var(--link)}
+.archRouteTab:hover b{color:var(--link)}
+.archRouteTab.is-on{border-color:var(--link);background:var(--soft);box-shadow:0 4px 14px #1c3d820d}
+.archRouteTab.is-on b{color:var(--link)}
+.rmHead{min-width:0;flex:1}
+.archRouteKicker{margin:0 0 4px;color:var(--link);font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.rmHead h1{margin:0 0 6px!important}
+.archRouteIntro{margin:0;color:var(--quiet);font-size:.9rem;line-height:1.7;max-width:64ch}
+.archRouteAsideLink{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--rim);color:var(--quiet);font-size:.86rem;line-height:1.75}
+.archRouteAsideLink a{color:var(--link);font-weight:600}
 @media(max-width:980px){
  .archHome-panel{grid-template-columns:1fr}
  .archHome-continue{padding:18px 20px}
@@ -88,4 +103,7 @@
  .archHome-analog{flex-wrap:wrap;gap:8px 10px;padding:14px}
  .archHome-analogMain{flex-basis:100%;order:3}
  .archHome-analogGo{margin-left:auto}
+ .archRouteTabsLabel{width:100%;padding:0 0 2px}
+ .archRouteTab{max-width:none}
+ .rmHead{flex-basis:100%}
 }

@@ -95,7 +95,7 @@ function swReview(){
  return '<div class="kitLinks"><a href="#studio">工程排错 · '+swCount()+' / '+2*swIds.length+'</a>'+(again.length?'建议复测 '+again.join(''):'')+'</div>'
 }
 function swBanner(){
- return `<section class="swBanner"><div><small>工程实训　/　模拟故障已通过 ${swCount()} · 共 ${swIds.length*2} 项</small><h2>程序跑了，灯为什么没亮？</h2><p>沿着一块灯键板查到整车。先选测点，再用读数证明你的判断。</p></div><div class="actions"><a class="btn" href="#studio">五级项目</a><a class="btn" href="#inside">拆解 PB0</a><a class="btn primary" href="#studio/${swNext()}">${swCount()?'继续排错':'试一次排错'}</a></div></section>`
+ return `<section class="swBanner"><div><small>工程实训　/　模拟故障已通过 ${swCount()} · 共 ${swIds.length*2} 项</small><h2>程序跑了，灯为什么没亮？</h2><p>沿着一块灯键板查到整车。先选测点，再用读数证明你的判断。</p></div><div class="actions"><a class="btn" href="#studio">五级排错</a><a class="btn" href="#inside">拆解 PB0</a><a class="btn primary" href="#studio/${swNext()}">${swCount()?'继续排错':'试一次排错'}</a></div></section>`
 }
 const swBuild=[
  ['断电。先在图上找到 J1.1 的 PWM 和 J1.4 的 GND，沿着 R1 的两脚追到 D1 的 A、K。再查 J1.2 的 3V3 怎样通过 10 kΩ 接到 J1.3 的 KEY_N。','板上按键 PA0 和外接 PB1 的有效电平不同。外接板用 PB1 输入、无内部拉阻，先在调试器看 IDR 位 1。按下读 0，松开读 1。','用外接按钮控制亮灭。若要求按下强制关灯，先确认 PB0 的电平也跟着变，再排查 LED 装反或断路。'],
@@ -112,7 +112,7 @@ const swRefs={
  lamp:['ST · 引脚表',mcuSources.ds],age:['ROS 2 · 时间语义','https://design.ros2.org/articles/clock_and_time.html']
 };
 function swHome(){
- app.innerHTML=`<section class="kit sw"><div class="kitTop"><a href="#road">← 学习路线</a><a href="#tests">测验与复习</a></div>
+ app.innerHTML=`<section class="kit sw"><div class="kitTop"><a href="#labs">← 实践中心</a><a href="#tests">测验与复习</a></div>
  <h1>从一盏灯到视觉停车</h1><p>零基础先拆开看一次 PB0。能用 AI 跑通工程的同学，可以先选一台故障机，自己决定在哪儿测。已有开发经验，试着不看提示通过同一现象的两种故障。</p>
  <div class="actions"><a class="btn primary" href="#inside">第一站 · 点亮 PB0</a><a class="btn" href="#studio/${swNext()}">继续排错</a><a class="btn" href="#notes">查看实验笔记</a></div>${swReview()}
  <p>无需购买器材。读数为固定教学回放，每台只放一个故障。仿真通过与个人作品分开记录，网页不判定硬件合格。</p>
@@ -261,7 +261,7 @@ HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);`],
 let swChip;
 function inside(){
  swChip={clock:false,out:false,high:false,connected:true,part:0,layer:2};
- app.innerHTML=`<section class="kit sw"><div class="kitTop"><a href="#studio">← 五级项目</a><a href="#stm32/cube">安装与生成工程 →</a></div>
+ app.innerHTML=`<section class="kit sw"><div class="kitTop"><a href="#studio">← 五级排错</a><a href="#stm32/cube">安装与生成工程 →</a></div>
  <h1>一行代码，怎样点亮一盏灯？</h1>
  <p>立创地阔星 · STM32F103C8T6 · LQFP48 第 18 脚。这里用 PB0 接外置红灯。先在网页试，再照图断电接线。保持单一低压供电，只接 3.3 V 逻辑。</p>
  <div class="kitDesk"><section><h3>① 先开时钟，再配输出，最后写高</h3><p>试一次跳过第二步。再把输出配好，断开回路，观察两个不同的灭灯原因。</p><div id="swGpio"></div></section>
@@ -334,7 +334,7 @@ function swSheet(type,id){
  ['迁移',transfer]
  ];
  return `<details class="swSheet"><summary>六步练习 · 预测、排错、迁移${swStore().sheets[key]?'　✓ 有记录':''}</summary><ol>${prompts.map(([label,p])=>'<li><b>'+label+'</b>　'+safe(p)+'</li>').join('')}</ol>
- <div class="kitLinks">${main?'':swLink('unit/'+t.id)}<a href="#studio/${target}">排错示范 · ${swCases[target].title}</a><a href="#studio">五级项目</a></div>
+ <div class="kitLinks">${main?'':swLink('unit/'+t.id)}<a href="#studio/${target}">排错示范 · ${swCases[target].title}</a><a href="#studio">五级排错</a></div>
  ${swEntry('sheets',key,swSheetTitle(key),swStore().sheets[key]||'')}</details>`
 }
 function swExport(){
