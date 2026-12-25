@@ -453,6 +453,23 @@
 .archPlan-shareNote{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:var(--soft);color:var(--quiet);font-size:.76rem;line-height:1.6}
 .archPlan-legacyPath{margin:12px 0 0;padding:10px 14px;border:1px dashed var(--rim);border-radius:11px;background:var(--surface);color:var(--quiet);font-size:.85rem;line-height:1.65}
 .archPlan-legacyPath a{color:var(--link);font-weight:650}
+.archPlan-stageFold{min-width:0}
+.archPlan-stageSummary{display:block;cursor:pointer;list-style:none;user-select:none;border-radius:10px}
+.archPlan-stageSummary::-webkit-details-marker{display:none}
+.archPlan-stageSummary:focus-visible{outline:2px solid var(--link);outline-offset:5px}
+.archPlan-stageSummary:hover h3{color:var(--link)}
+.archPlan-stageMore{display:inline-flex;align-items:center;gap:4px;margin-top:1px;color:var(--quiet);font-size:.78rem;font-weight:600;line-height:1.6}
+.archPlan-stageMore .archPlan-ico{width:14px;height:14px;transition:transform .16s}
+.archPlan-stageMoreOpen{display:none}
+.archPlan-stageFold[open] .archPlan-stageMore{color:var(--link)}
+.archPlan-stageFold[open] .archPlan-stageMoreOpen{display:inline}
+.archPlan-stageFold[open] .archPlan-stageMoreClosed{display:none}
+.archPlan-stageFold[open] .archPlan-stageMore .archPlan-ico{transform:rotate(90deg)}
+.archPlan-stageFold[open] .archPlan-stageBrief{margin-bottom:10px}
+.archPlan-stageFold[open] .archPlan-stageBody{padding-top:2px}
+.archPlan-stageBody>.archPlan-guide:first-child{margin-top:0}
 @media(max-width:720px){
  .archPlan-index .archPlan-loop{display:none}
+ .archPlan-stage{padding:20px 0}
+ .archPlan-stageSummary:hover h3{color:var(--type)}
 }

@@ -421,12 +421,15 @@ function archPlanStage(stage,i,total,isCurrent,goalId){
  const deliverable=stage.deliverable?'<div class="archPlan-deliverable"><span class="archPlan-deliverableIcon" aria-hidden="true">'+archPlanIcon('flag')+'</span><div><span class="archPlan-deliverableLabel">阶段交付物</span><p>'+archPlanEsc(stage.deliverable)+'</p></div></div>':'';
  return '<article class="'+cls+'" data-arch-plan-stage data-done="'+(st.key==='done'?'1':'0')+'">'
   +'<div class="archPlan-stageRail" aria-hidden="true"><span class="archPlan-stageNum">'+(st.key==='done'?archPlanIcon('check'):archPlanPad(i+1))+'</span></div>'
-  +'<div class="archPlan-stageBody">'
-  +'<header class="archPlan-stageHead"><div class="archPlan-stageHeading"><p class="archPlan-stageKicker">阶段 '+archPlanPad(i+1)+' / '+archPlanPad(total)+'</p><h3>'+archPlanEsc(stage.title)+'</h3></div><span class="archPlan-stageStatus archPlan-stageStatus--'+st.key+'">'+st.label+'</span></header>'
-  +'<div class="archPlan-stageProgress">'+archPlanBar(p.pct,'阶段 '+(i+1)+' 完成进度')+'<span class="archPlan-stageCount">'+p.done+' / '+p.total+' 项已完成</span></div>'
-  +'<p class="archPlan-stageBrief">'+archPlanEsc(stage.brief)+'</p>'
-  +guide+itemsHtml+extrasHtml+deliverable
-  +'</div></article>';
+   +'<details class="archPlan-stageFold"'+(isCurrent?' open':'')+'>'
+   +'<summary class="archPlan-stageSummary">'
+   +'<div class="archPlan-stageHead"><div class="archPlan-stageHeading"><p class="archPlan-stageKicker">阶段 '+archPlanPad(i+1)+' / '+archPlanPad(total)+'</p><h3>'+archPlanEsc(stage.title)+'</h3></div><span class="archPlan-stageStatus archPlan-stageStatus--'+st.key+'">'+st.label+'</span></div>'
+   +'<div class="archPlan-stageProgress">'+archPlanBar(p.pct,'阶段 '+(i+1)+' 完成进度')+'<span class="archPlan-stageCount">'+p.done+' / '+p.total+' 项已完成</span></div>'
+   +'<div class="archPlan-stageBrief">'+archPlanEsc(stage.brief)+'</div>'
+   +'<span class="archPlan-stageMore"><span class="archPlan-stageMoreOpen">收起阶段内容</span><span class="archPlan-stageMoreClosed">展开阶段内容 · 条目与指南</span>'+archPlanIcon('chev')+'</span>'
+   +'</summary>'
+   +'<div class="archPlan-stageBody">'+guide+itemsHtml+extrasHtml+deliverable+'</div>'
+   +'</details></article>';
 }
 
 function archPlanGoalCard(view,i){
@@ -603,8 +606,9 @@ function archPlanDetail(raw){
   +'<div class="archPlan-stages" id="archPlanStages" aria-labelledby="archPlanStagesTitle">'+stageHtml+'</div>'
   +'<p class="archPlan-empty" id="archPlanFilterEmpty" hidden>所有阶段都已完成，去下面的 Capstone 收个尾吧。</p>'
   +'<section class="archPlan-finish archPlan-tone--'+tone+'" aria-labelledby="archPlanFinishTitle">'
-  +'<div class="archPlan-finishMain"><p class="archPlan-kicker">终点 · CAPSTONE</p><h2 id="archPlanFinishTitle">把这条路线，收成一个能展示的作品。</h2>'
-  +'<p class="archPlan-finishLead">完成《'+archPlanEsc(capTitle)+'》各阶段的交付物，把课程、实验、排错和验收记录收成一份可复盘的作品卡。</p>'
+  +'<div class="archPlan-finishMain"><p class="archPlan-kicker">终点 · 作品收束</p><h2 id="archPlanFinishTitle">把这条路线，收成一个能展示的作品。</h2>'
+  +'<p class="archPlan-finishLead">作品不是另起一个项目：它就是你在这条路线里已完成的阶段交付物，加上场景与排错记录，整理成一份可复盘的作品卡。完成《'+archPlanEsc(capTitle)+'》各阶段后，按对应作品主线自检并导出。</p>'
+  +(sharedCapTitle?'<p class="archPlan-shareNote">与「'+archPlanEsc(sharedCapTitle)+'」路线共用《'+archPlanEsc(capTitle)+'》：两条路线侧重不同，作品进度按同一份记录计算。</p>':'')
   +'<div class="archPlan-finishActions"><a class="archPlan-btn archPlan-btn--primary" href="'+capHref+'">打开 Capstone：'+archPlanEsc(capTitle)+archPlanIcon('arrow')+'</a><a class="archPlan-btn" href="#portfolio">查看学习档案</a></div></div>'
   +'<div class="archPlan-finishSide"><span class="archPlan-finishSideLabel">对应作品进度</span><div class="archPlan-finishSideRow"><b>'+((cp&&cp.pct)||0)+'%</b><span>'+((cp&&cp.total)?(cp.done+' / '+cp.total+' 项'):'进入作品主线查看')+'</span></div>'
   +archPlanBar((cp&&cp.pct)||0,'对应 Capstone 完成进度','archPlan-bar--side')

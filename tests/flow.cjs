@@ -760,6 +760,9 @@ assert.ok(planOverview2.includes('archPlan-statesFold')&&!/<details class="archP
 const robotPlan2=showRoute('plan/robot');
 assert.ok(robotPlan2.includes('archPlan-startFold')&&!/<details class="archPlan-start archPlan-startFold"[^>]* open/.test(robotPlan2),'route start guide folded by default');
 assert.ok(!/<details class="archPlan-guide" open/.test(robotPlan2),'stage guides folded by default');
+assert.equal((robotPlan2.match(/class="archPlan-stageFold"/g)||[]).length,5,'all five stages are accordions');
+assert.equal((robotPlan2.match(/<details class="archPlan-stageFold" open>/g)||[]).length,1,'only the current stage is expanded by default');
+assert.ok(robotPlan2.includes('作品不是另起一个项目'),'route ending explains work closure');
 assert.ok(robotPlan2.includes('href="#path"'),'zero-base mainline is reachable from the zero-base route');
 const roadPage2=showRoute('road');
 assert.ok(roadPage2.includes('archRouteTabs')&&roadPage2.includes('archRouteTab is-on" href="#road"'),'road has shared route tabs');
