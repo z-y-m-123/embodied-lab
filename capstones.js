@@ -726,6 +726,7 @@ function archCapDetail(raw){
   +'</aside>'
   +'</div>'
   +'</header>'
+  +archAnalogReviewStrip('capstones/'+cap.id)
   +'<div class="archCap-stagesHead"><div><p class="archCap-kicker">阶段检查</p><h2 id="archCapStagesTitle">'+steps.length+' 个阶段，逐个交出东西</h2></div>'
   +'<div class="archCap-filter" role="group" aria-label="筛选阶段"><button type="button" class="is-on" data-arch-cap-filter="all" aria-pressed="true" onclick="archCapStageFilter(\'all\')">全部阶段</button><button type="button" data-arch-cap-filter="todo" aria-pressed="false" onclick="archCapStageFilter(\'todo\')">只看未完成</button></div></div>'
   +'<div class="archCap-stages" id="archCapStages" aria-labelledby="archCapStagesTitle">'+stageHtml+'</div>'

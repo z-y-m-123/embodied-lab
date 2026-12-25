@@ -601,6 +601,7 @@ function archPlanDetail(raw){
   +'</header>'
   +archPlanStartGuide(goal.id)
   +(goal.id==='robot'?'<p class="archPlan-legacyPath">想把零基础走成一条完整项目线？<a href="#path">零基础实践主线</a> 把 C、电路、STM32 与小车串成 7 个环节。</p>':'')
+  +archAnalogReviewStrip('plan/'+goal.id)
   +'<div class="archPlan-stagesHead"><div><p class="archPlan-kicker">路线阶段</p><h2 id="archPlanStagesTitle">'+stages.length+' 个阶段，一步一个交付物</h2></div>'
   +'<div class="archPlan-filter" role="group" aria-label="筛选阶段"><button type="button" class="is-on" data-arch-plan-filter="all" aria-pressed="true" onclick="archPlanStageFilter(\'all\')">全部阶段</button><button type="button" data-arch-plan-filter="todo" aria-pressed="false" onclick="archPlanStageFilter(\'todo\')">只看未完成</button></div></div>'
   +'<div class="archPlan-stages" id="archPlanStages" aria-labelledby="archPlanStagesTitle">'+stageHtml+'</div>'

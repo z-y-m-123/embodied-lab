@@ -876,4 +876,28 @@ const homeWithAnalog=showRoute('home');
 assert.ok(homeWithAnalog.includes('href="#analog"')&&homeWithAnalog.includes('数模电基础'),'home links analog course');
 const afterAnalog=showRoute('analog');
 assert.ok(afterAnalog.includes('已学 1 / 24 讲')||afterAnalog.includes('已学 2 / 24 讲')||/已学\s*[12]\s*\/\s*24/.test(afterAnalog.replace(/<[^>]+>/g,' ')),'overview reflects saved progress');
+// Review jumps: existing content links back to specific analog lessons, read-only and optional.
+const reviewTargets=JSON.parse(run('JSON.stringify([...new Set(Object.values(analogReviewMap).flat())])'));
+for(const id of reviewTargets){
+ assert.ok(run("!!(archAnalogModel().byId['"+id+"'])"),'review target exists '+id);
+ assert.ok(run("!!analogReviewShort['"+id+"']"),'review short label '+id);
+}
+assert.equal(run("archAnalogReviewStrip('not/a/page')"),'');
+const unitReview=showRoute('unit/3-2');
+assert.ok(unitReview.includes('archAnalog-review')&&unitReview.includes('href="#analog/d3"')&&unitReview.includes('href="#analog/a7"'),'unit/3-2 review links');
+for(const [path,markers] of [
+ ['start/rc',['href="#analog/a3"','href="#analog/a4"']],
+ ['electronics/adc',['href="#analog/a2"','href="#analog/a11"']],
+ ['stm32/impedance',['href="#analog/a2"','href="#analog/a11"']],
+ ['stm32/bridge',['href="#analog/a8"']],
+ ['stm32/pwm',['href="#analog/a12"','href="#analog/d6"']],
+ ['plan/robot',['href="#analog/a2"','href="#analog/d6"']],
+ ['capstones/light-board',['href="#analog/a5"','href="#analog/a8"']]
+]){
+ const page=showRoute(path);
+ assert.ok(page.includes('archAnalog-review'),path+' review strip');
+ for(const m of markers)assert.ok(page.includes(m),path+' '+m);
+}
+assert.ok(!showRoute('unit/1-1').includes('archAnalog-review'),'unmapped lesson gets no review strip');
 console.log('OK: analog course 24 lessons, links, read-only render, quiz/mark persistence and search/home entry');
+console.log('OK: analog review jumps from units, primer, electronics, STM32, plan and capstones');

@@ -109,7 +109,7 @@ function fPage(id){
  const t=fBook[id],x=state.f103V1?.[id];
  app.innerHTML=`<article class="ptGuide fPage">
  <div class="ptRow"><a href="#stm32">← STM32 课程目录</a><small>${fTitle(id)}</small></div>
- <h1>${safe(t.title)}</h1><p class="ptGoal">${safe(t.goal)}</p>
+ <h1>${safe(t.title)}</h1><p class="ptGoal">${safe(t.goal)}</p>${archAnalogReviewStrip('stm32/'+id)}
  ${fContext(id)}<p><b>先弄懂　</b>${safe(t.before)}</p>${fLink(id)}
  ${smPicture(id)}${cnPerLesson(id)}${fLine(t.flow)}${pinWidget(pinLessonScenes[id])}
  <p class="fSafety">无板可先做读数练习和测试。接线前断电，只接低压逻辑，先核对板型与丝印。文中的数值示例和代码片段未经实板验证。</p>

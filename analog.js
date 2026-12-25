@@ -965,3 +965,58 @@ function archAnalogSearchItems(){
  }catch(e){}
  return items;
 }
+
+// ---------- 回顾跳转：从站内已有课程/实验/路线反查数模电课时（纯读，不写 state） ----------
+const analogReviewShort={
+ a1:'电压电流与功率',a2:'分压与负载效应',a3:'电容电感与时间常数',a4:'RC 低通/高通',
+ a5:'二极管与 LED',a6:'电源与稳压',a7:'BJT/MOS 开关',a8:'H 桥与驱动保护',
+ a9:'运放与负反馈',a10:'差分·比较器·施密特',a11:'采样与 ADC',a12:'DAC/PWM 与误差预算',
+ d1:'数制/补码/位操作',d2:'逻辑代数与真值表',d3:'CMOS/TTL/开漏电平',d4:'组合逻辑',
+ d5:'锁存器与触发器',d6:'计数器与移位寄存器',d7:'有限状态机',d8:'亚稳态与 CDC',
+ d9:'UART/SPI/I²C',d10:'存储器与字节序',d11:'GPIO/定时器/PWM/中断',d12:'示波器/逻辑分析仪'
+};
+const analogReviewMap={
+ 'start/path':['a1','a5'],'start/units':['a1'],'start/ohm':['a1'],'start/led':['a5'],
+ 'start/meter':['a1','a2'],'start/network':['a2'],'start/divider':['a2'],'start/switch':['d3','a7'],
+ 'start/rc':['a3','a4'],'start/bounce':['d5','d7'],'start/bits':['d1'],'start/final':['a5','a7','d3'],
+ 'unit/3-1':['a1','a6'],'unit/3-2':['d3','a7'],'unit/3-3':['a10','a11'],'unit/3-4':['a5','d3','d12'],
+ 'unit/3-5':['a2'],'unit/3-6':['a4','a8'],'unit/3-7':['d3','d6'],'unit/3-8':['a2','a11'],
+ 'unit/4-2':['d3','d5'],'unit/4-3':['d6','a12'],'unit/4-4':['a11','a12'],'unit/4-6':['d7'],
+ 'unit/4-7':['a11'],'unit/4-8':['d6'],'unit/6-1':['d9'],'unit/6-2':['d9'],'unit/6-3':['d9'],
+ 'unit/6-4':['d8','d9'],'unit/6-6':['d8'],'unit/9-4':['d6','a12'],
+ 'electronics/setup':['a5'],'electronics/draw':['a5'],'electronics/divide':['a2'],'electronics/supply':['a6'],
+ 'electronics/scope':['a4','d12'],'electronics/pcb':['a5','a6'],'electronics/boot':['d3'],'electronics/blink':['a5','d3'],
+ 'electronics/onboard':['d3'],'electronics/key':['d3','a7'],'electronics/irq':['d5','d3'],'electronics/pwm':['a12','d6'],
+ 'electronics/adc':['a2','a11'],'electronics/cal':['a11','a12'],'electronics/dma':['a11'],'electronics/drive':['a8'],
+ 'electronics/speed':['d6'],'electronics/gear':['d6'],'electronics/uart':['d9'],'electronics/rs485':['d9'],
+ 'electronics/i2c':['d9'],'electronics/spi':['d9'],'electronics/can':['d9'],'electronics/frame':['d8','d9'],
+ 'electronics/stale':['d8'],'electronics/profile':['a11','d11'],
+ 'stm32/rails':['a6','d3'],'stm32/regbits':['d11','a7'],'stm32/exti':['d5','d3'],'stm32/counting':['d6'],
+ 'stm32/servolimit':['a12','d6'],'stm32/bridge':['a8'],'stm32/quad':['d6','d3'],'stm32/impedance':['a2','a11'],
+ 'stm32/halfdma':['a11'],'stm32/idle':['d9'],'stm32/packet':['d9'],'stm32/spimode':['d9'],'stm32/nor':['d10'],
+ 'stm32/sensor':['a10','a11'],'stm32/notify':['d8','d11'],'stm32/wear':['d10'],'stm32/dualcopy':['d10'],
+ 'stm32/standby':['d11'],'stm32/canfilter':['d9'],'stm32/blink':['a5','d3'],'stm32/irq':['d5','d3'],
+ 'stm32/pwm':['a12','d6'],'stm32/capture':['d6'],'stm32/encoder':['d6','d3'],'stm32/adc':['a11'],'stm32/dma':['a11'],
+ 'stm32/uart':['d9'],'stm32/i2c':['d9'],'stm32/spi':['d9'],'stm32/can':['d9'],
+ 'stm32/schematic':['a5','a6','d3'],'stm32/layout':['a5','a6'],'stm32/route':['a5','a6'],'stm32/review':['a5','d3'],
+ 'plan/robot':['a1','a2','a11','a12','d3','d6'],'plan/firmware':['a7','a11','d3','d5','d6','d9','d10'],
+ 'plan/embodied':['a9','a11','d5','d7','d8','d9'],'plan/hardware':['a5','a6','a7','a8','d3'],
+ 'capstones/light-board':['a5','a6','a7','a8','d3'],'capstones/rover-parking':['a8','a11','a12','d3','d6','d9'],
+ 'capstones/arm-grasp':['a9','a10','a11','d5','d7','d9']
+};
+function archAnalogReviewStrip(key){
+ try{
+  const ids=analogReviewMap[String(key==null?'':key)];
+  if(!ids||!ids.length)return '';
+  let model=null;
+  try{model=archAnalogModel()}catch(e){model=null}
+  const links=ids.map(function(id){
+   const meta=model&&model.byId?model.byId[id]:null;
+   if(!meta)return '';
+   const label=analogReviewShort[id]||meta.title;
+   return '<a class="archAnalog-reviewLink" href="#analog/'+archAnalogEsc(id)+'">'+archAnalogEsc(label)+'</a>';
+  }).filter(Boolean).join('');
+  if(!links)return '';
+  return '<aside class="archAnalog-review" aria-label="回顾数模电基础"><span class="archAnalog-reviewLabel">'+archAnalogIcon('book')+'<span>回顾《数模电基础》</span></span><span class="archAnalog-reviewLinks">'+links+'</span><a class="archAnalog-reviewAll" href="#analog">课程总览 →</a></aside>';
+ }catch(e){return ''}
+}

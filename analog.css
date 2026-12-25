@@ -498,3 +498,16 @@ html[data-snippet] #app .archAnalog-page .archAnalog-pre{background:var(--surfac
 @media(prefers-reduced-motion:reduce){
  .archAnalog-page *,.archAnalog-page *:before,.archAnalog-page *:after{transition:none!important;animation:none!important}
 }
+.archAnalog-review{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:9px 12px;border:1px dashed color-mix(in srgb,var(--link) 28%,var(--rim));border-radius:11px;background:var(--soft);color:var(--quiet);font-size:.82rem;line-height:1.6;min-width:0}
+.archAnalog-reviewLabel{display:inline-flex;align-items:center;gap:5px;flex:none;color:var(--type);font-weight:650;white-space:nowrap}
+.archAnalog-reviewLabel .archAnalog-ico{width:15px;height:15px;color:var(--link)}
+.archAnalog-reviewLinks{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;flex:1 1 220px;min-width:0}
+.archAnalog-reviewLink{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--rim);border-radius:999px;background:var(--surface);color:var(--link);font-size:.79rem;font-weight:600;line-height:1.65;text-decoration:none;white-space:nowrap}
+.archAnalog-reviewLink:hover{border-color:var(--link);background:var(--paper)}
+.archAnalog-reviewAll{flex:none;color:var(--link);font-size:.78rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.archAnalog-reviewAll:hover{text-decoration:underline}
+@media(max-width:640px){
+ .archAnalog-review{align-items:flex-start;gap:6px 7px;padding:10px 11px}
+ .archAnalog-reviewLinks{flex-basis:100%}
+ .archAnalog-reviewAll{margin-left:auto}
+}
