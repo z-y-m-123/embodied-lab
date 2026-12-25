@@ -593,12 +593,15 @@ function archCapStage(cap,stage,i,total,isCurrent){
  const guide=archCapGuideHtml(cap.id,i,isCurrent);
  return '<article class="'+cls+'" data-arch-cap-stage data-done="'+(st.key==='done'?'1':'0')+'">'
   +'<div class="archCap-stageRail" aria-hidden="true"><span class="archCap-stageNum">'+(st.key==='done'?archCapIcon('check'):archCapPad(i+1))+'</span></div>'
-  +'<div class="archCap-stageBody">'
-  +'<header class="archCap-stageHead"><div class="archCap-stageHeading"><p class="archCap-stageKicker">阶段 '+archCapPad(i+1)+' / '+archCapPad(total)+'</p><h3>'+archCapEsc(stage.title)+'</h3></div><span class="archCap-stageStatus archCap-stageStatus--'+st.key+'">'+st.label+'</span></header>'
+  +'<details class="archCap-stageFold"'+(isCurrent?' open':'')+'>'
+  +'<summary class="archCap-stageSummary">'
+  +'<div class="archCap-stageHead"><div class="archCap-stageHeading"><p class="archCap-stageKicker">阶段 '+archCapPad(i+1)+' / '+archCapPad(total)+'</p><h3>'+archCapEsc(stage.title)+'</h3></div><span class="archCap-stageStatus archCap-stageStatus--'+st.key+'">'+st.label+'</span></div>'
   +'<div class="archCap-stageProgress">'+archCapBar(p.pct,'阶段 '+(i+1)+' 完成进度')+'<span class="archCap-stageCount">'+p.done+' / '+p.total+' 项已完成</span></div>'
-  +'<p class="archCap-stageBrief">'+archCapEsc(stage.brief)+'</p>'
-  +guide+itemsHtml+extrasHtml+mapCta+deliverable
-  +'</div></article>';
+  +'<div class="archCap-stageBrief">'+archCapEsc(stage.brief)+'</div>'
+  +'<span class="archCap-stageMore"><span class="archCap-stageMoreOpen">收起阶段内容</span><span class="archCap-stageMoreClosed">展开阶段内容 · 验收、资源与交付物</span>'+archCapIcon('chev')+'</span>'
+  +'</summary>'
+  +'<div class="archCap-stageBody">'+guide+itemsHtml+extrasHtml+mapCta+deliverable+'</div>'
+  +'</details></article>';
 }
 
 function archCapBoundary(cap){
@@ -673,6 +676,7 @@ function archCapIndex(){
   +'</aside>'
   +'</div>'
   +'</header>'
+  +'<p class="archCap-order"><b>建议从哪开始：</b>没有项目经验，先做《灯键板全栈交付》；想练系统集成，做《移动机器人 · 视觉停车》；想做视觉与机械臂，做《机械臂 · 视觉抓取》。已有项目经历可以直接选后两条。</p>'
   +'<section class="archCap-section" aria-labelledby="archCapListTitle">'
   +'<div class="archCap-sectionHead"><div><p class="archCap-kicker">三条主线</p><h2 id="archCapListTitle">挑一个作品，从第一项开始</h2></div><p class="archCap-sectionNote">没有实物也能完成能完成的部分；场景验收是自评记录，仿真与回放不能写成实测。</p></div>'
   +'<div class="archCap-grid">'+caps.map(archCapCard).join('')+'</div>'
@@ -699,6 +703,7 @@ function archCapDetail(raw){
  const goal=typeof archGoal==='function'?archGoal(cap.goal):null;
  const goalTitle=goal&&goal.title?goal.title:cap.goal;
  const goalId=archCapEsc(cap.goal);
+ const originLinks=cap.track==='rover'?[['#map','应用场景 · 移动机器人'],['#studio','五级排错']]:cap.track==='arm'?[['#map','应用场景 · 机械臂'],['#studio','五级排错']]:[['#make','制作实操'],['#studio','五级排错']];
  const stageHtml=steps.map(function(s,i){return archCapStage(cap,s,i,steps.length,i===currentIndex)}).join('');
  const delivHtml=deliverables.map(function(d,i){return '<li><span class="archCap-delivNum">'+archCapPad(i+1)+'</span><span>'+archCapEsc(d)+'</span></li>'}).join('');
  return '<section class="archCap-page archCap-detail archCap-tone--'+tone+'" id="archCapPage">'
@@ -727,6 +732,7 @@ function archCapDetail(raw){
   +'</div>'
   +'</header>'
   +archAnalogReviewStrip('capstones/'+cap.id)
+  +'<div class="archCap-origin" aria-label="作品来源"><span class="archCap-originLabel">'+archCapIcon('flag')+'<span>作品从哪来</span></span><a href="#plan/'+goalId+'">目标路线 · '+archCapEsc(goalTitle)+'</a>'+originLinks.map(function(l){return '<a href="'+l[0]+'">'+archCapEsc(l[1])+'</a>'}).join('')+'<a href="#labs">实验与验收记录</a></div>'
   +'<div class="archCap-stagesHead"><div><p class="archCap-kicker">阶段检查</p><h2 id="archCapStagesTitle">'+steps.length+' 个阶段，逐个交出东西</h2></div>'
   +'<div class="archCap-filter" role="group" aria-label="筛选阶段"><button type="button" class="is-on" data-arch-cap-filter="all" aria-pressed="true" onclick="archCapStageFilter(\'all\')">全部阶段</button><button type="button" data-arch-cap-filter="todo" aria-pressed="false" onclick="archCapStageFilter(\'todo\')">只看未完成</button></div></div>'
   +'<div class="archCap-stages" id="archCapStages" aria-labelledby="archCapStagesTitle">'+stageHtml+'</div>'

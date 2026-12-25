@@ -749,6 +749,14 @@ for(const c of ['light-board','rover-parking','arm-grasp']){
  const page=showRoute('capstones/'+c);
  for(const text of ['实施指南','交付物检查清单','常见坑','作品卡自检','示例作品卡模板'])assert.ok(page.includes(text),'capstones/'+c+':'+text);
 }
+const capIndex2=showRoute('capstones');
+assert.ok(capIndex2.includes('archCap-order')&&capIndex2.includes('建议从哪开始'),'capstone order guidance');
+const capLight2=showRoute('capstones/light-board');
+assert.ok(capLight2.includes('archCap-origin')&&capLight2.includes('作品从哪来')&&capLight2.includes('href="#make"')&&capLight2.includes('href="#studio"'),'capstone provenance links');
+assert.ok(showRoute('capstones/rover-parking').includes('href="#map"'),'rover capstone links to scenario');
+assert.equal((capLight2.match(/class="archCap-stageFold"/g)||[]).length,5,'capstone stages are accordions');
+const capUnfinished=run("archCapstoneView('light-board').steps.filter(s=>s.progress.done<s.progress.total).length");
+assert.equal((capLight2.match(/<details class="archCap-stageFold" open>/g)||[]).length,capUnfinished>0?1:0,'only the current capstone stage is expanded by default');
 assert.equal(run('Object.keys(archPlanGuides).length'),4);
 assert.equal(run('Object.keys(archPlanGuides).reduce((n,k)=>n+archPlanGuides[k].stages.length,0)'),20);
 assert.equal(run('Object.keys(archCapGuides).reduce((n,k)=>n+archCapGuides[k].stages.length,0)'),19);
@@ -777,9 +785,10 @@ assert.ok(showRoute('labs').includes('五级排错')&&!showRoute('labs').include
 assert.ok(showRoute('resources').includes('#feedback'));
 assert.ok(showRoute('me').includes('#portfolio'));
 const labsArch=showRoute('labs');
-for(const text of ['实践中心','实验索引','验收契约','外部仿真','Wokwi','单线程逐帧实验','各章随堂实验','怎么用实践中心','验收示例','外站练习任务','做完应看到'])assert.ok(labsArch.includes(text),text);
+for(const text of ['实践中心','实验索引','验收契约','外部仿真','Wokwi','单线程逐帧实验','各章随堂实验','怎么用实践中心','验收示例','外站练习任务','做完应看到','archPractice-toc','本页目录'])assert.ok(labsArch.includes(text),text);
+assert.ok(labsArch.includes('href="#analog"'),'practice links to analog course');
 const portfolioArch=showRoute('portfolio');
-for(const text of ['怎么读懂这份档案','怎么补齐证据','作品集自检清单','虚构示例','模板 · 复制到笔记'])assert.ok(portfolioArch.includes(text),text);
+for(const text of ['怎么读懂这份档案','怎么补齐证据','作品集自检清单','虚构示例','模板 · 复制到笔记','数模电基础 · 独立课程','iaV1.analog'])assert.ok(portfolioArch.includes(text),text);
 for(const [q,marker] of [['目标路线','#plan'],['作品中心','#capstones'],['学习档案','#portfolio'],['反馈与内容治理','#feedback'],['实践中心','#labs']])assert.ok(run("edResults('"+q+"')").includes(marker),q);
 const archExport=run('archPortfolioExport()');
 assert.ok(Array.isArray(archExport)&&archExport.join('\n').includes('学习档案'),'portfolio export lines');
@@ -899,5 +908,8 @@ for(const [path,markers] of [
  for(const m of markers)assert.ok(page.includes(m),path+' '+m);
 }
 assert.ok(!showRoute('unit/1-1').includes('archAnalog-review'),'unmapped lesson gets no review strip');
+const portfolioWithAnalog=showRoute('portfolio');
+assert.ok(portfolioWithAnalog.includes('已学 2 / 24 讲')&&portfolioWithAnalog.includes('自测通过 1 / 24 讲'),'portfolio reflects analog progress');
+assert.ok(run("archPortfolioExport().join('\\n')").includes('独立课程《数模电基础》：已学 2 / 24 讲，自测通过 1 / 24 讲'),'export appends analog progress');
 console.log('OK: analog course 24 lessons, links, read-only render, quiz/mark persistence and search/home entry');
 console.log('OK: analog review jumps from units, primer, electronics, STM32, plan and capstones');

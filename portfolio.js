@@ -328,6 +328,28 @@ function archPortfolioNextSteps(goals,caps){
 
 /* ---------- 一次性只读快照：页面与导出共用 ---------- */
 
+function archPortfolioAnalogStats(S){
+  try{
+    const parts=[];
+    if(typeof analogCourseAnalog!=='undefined')parts.push(analogCourseAnalog);
+    if(typeof analogCourseDigital!=='undefined')parts.push(analogCourseDigital);
+    const lessons=parts.flatMap(p=>(p&&p.chapters?p.chapters:[]).flatMap(c=>c&&c.lessons?c.lessons:[]));
+    const ia=S&&S.iaV1&&typeof S.iaV1==='object'?S.iaV1:{};
+    const a=ia.analog&&typeof ia.analog==='object'?ia.analog:{};
+    const done=a.done&&typeof a.done==='object'?a.done:{};
+    const quiz=a.quiz&&typeof a.quiz==='object'?a.quiz:{};
+    let learned=0,passed=0;
+    for(const l of lessons){
+      if(!l||!l.id)continue;
+      if(done[l.id])learned++;
+      const choices=Array.isArray(quiz[l.id])?quiz[l.id]:[];
+      const qs=Array.isArray(l.quiz)?l.quiz:[];
+      if(qs.length&&qs.every((q,i)=>q&&typeof q.answer==='number'&&choices[i]===q.answer))passed++;
+    }
+    return {total:lessons.length||24,learned,passed,has:lessons.length>0};
+  }catch(e){return {total:24,learned:0,passed:0,has:false}}
+}
+
 function archPortfolioSnapshot(){
   const S=archPortfolioState();
   const views=archPortfolioViews();
@@ -340,9 +362,10 @@ function archPortfolioSnapshot(){
   const kit=archPortfolioKitStats(S);
   const track=archPortfolioTrackStats(S);
   const notes=archPortfolioNoteStats(S);
+  const analog=archPortfolioAnalogStats(S);
   const cont=archPortfolioContinueInfo(S);
   const next=archPortfolioNextSteps(views.goals,views.caps);
-  return {views,course,zero,f103,labs,make,studio,kit,track,notes,cont,next};
+  return {views,course,zero,f103,labs,make,studio,kit,track,notes,analog,cont,next};
 }
 
 /* ---------- 证据清单（按等级分组） ---------- */
@@ -662,7 +685,7 @@ function archPortfolioPage(){
     try{if(typeof app!=='undefined'&&app)app.innerHTML=html}catch(e){}
     return html;
   }
-  const {views,course,zero,f103,labs,make,studio,kit,track,notes,cont,next}=snap;
+  const {views,course,zero,f103,labs,make,studio,kit,track,notes,analog,cont,next}=snap;
   const goals=views.goals,caps=views.caps;
   const contHref='#unit/'+cont.id;
   const contLabel=cont.hasLast?'继续上次学习':'从第一课开始';
@@ -685,6 +708,12 @@ function archPortfolioPage(){
   const capHtml=caps.length
     ?'<div class="archPortfolio-capGrid">'+caps.map(archPortfolioCapCard).join('')+'</div>'
     :'<div class="archPortfolio-empty"><strong>作品线进度暂时读不到</strong><p>Capstone 数据没有加载成功；旧记录未被改动。可以先打开作品中心，或刷新后重试。</p><div class="archPortfolio-emptyActions"><a class="edBtn" href="#capstones">打开作品中心</a></div></div>';
+  const analogPct=Math.round((analog.learned/Math.max(1,analog.total))*100);
+  const analogHtml='<section class="archPortfolio-section archPortfolio-analog" aria-labelledby="archPortfolio-analogTitle">'
+    +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">COURSE</span><h2 id="archPortfolio-analogTitle">数模电基础 · 独立课程</h2></div><a class="archPortfolio-secLink" href="#analog">打开课程 →</a></div>'
+    +'<div class="archPortfolio-analogCard"><div class="archPortfolio-analogTop"><div><b>已学 '+analog.learned+' / '+analog.total+' 讲</b><span>自测通过 '+analog.passed+' / '+analog.total+' 讲</span></div><a class="archPortfolio-secLink" href="#analog">'+(analog.learned?'继续学习 →':'从第一讲开始 →')+'</a></div>'
+    +'<div class="archPortfolio-analogBar" role="progressbar" aria-valuemin="0" aria-valuemax="'+analog.total+'" aria-valuenow="'+analog.learned+'" aria-label="数模电基础学习进度"><i style="width:'+analogPct+'%"></i></div>'
+    +'<p>只读取本机 <code>iaV1.analog</code> 的显式学习记录（手动标记或全部自测答对）；它属于独立课程，不计入主课程 120 节，也不是平台认证。'+(analog.learned?'':' 还没有记录，可以<a href="#analog/a1">从第一讲</a>开始。')+'</p></div></section>';
 
   const notesHtml=notes.recent.length
     ?'<div class="archPortfolio-notes">'+notes.recent.map(n=>'<a class="archPortfolio-noteCard" href="#notes">'
@@ -718,6 +747,7 @@ function archPortfolioPage(){
     +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">GOALS</span><h2 id="archPortfolio-goalsTitle">目标路线</h2></div><a class="archPortfolio-secLink" href="#plan">全部路线 →</a></div>'
     +'<p class="archPortfolio-note">进度由旧记录按路线清单派生（已读/答对、自评、实验达标、实操与场景自评等），不新增完成规则。</p>'
     +goalHtml+'</section>'
+    +analogHtml
     +archPortfolioReadGuideHtml()
     +'<section class="archPortfolio-section" aria-labelledby="archPortfolio-evTitle">'
     +'<div class="archPortfolio-secHead"><div class="archPortfolio-secTitle"><span class="archPortfolio-kicker">EVIDENCE</span><h2 id="archPortfolio-evTitle">实践与证据</h2></div><span class="archPortfolio-secNote">E0 → E3，按证据语义分组</span></div>'
@@ -749,13 +779,14 @@ function archPortfolioExport(){
   if(!snap){
     return [head,'- 数据边界：只聚合本机 joint-lab.v1 的学习记录；汇总暂时无法读取（暂无记录），旧记录未被改动。作品集只是自评汇总，不是平台认证或官方证书；换设备前请先导出。'];
   }
-  const {views,course,zero,f103,labs,make,studio,kit,track,notes,next}=snap;
+  const {views,course,zero,f103,labs,make,studio,kit,track,notes,analog,next}=snap;
   const goals=views.goals,caps=views.caps;
   const nextTitle=stages=>{const st=archPortfolioNextStage(stages);return st?archPortfolioMd(st.title):''};
   const pct=p=>archPortfolioProgress(p).pct;
   const lines=[head];
   lines.push('- 目标路线：'+(goals.length?goals.map(g=>archPortfolioMd(g.title)+' '+archPortfolioProgress(g.progress).done+'/'+archPortfolioProgress(g.progress).total+'（'+pct(g.progress)+'%）'+(nextTitle(g.stages)?'，下一阶段：'+nextTitle(g.stages):'')).join('；'):'暂无记录'));
   lines.push('- 作品线：'+(caps.length?caps.map(c=>archPortfolioMd(c.title)+' '+archPortfolioProgress(c.progress).done+'/'+archPortfolioProgress(c.progress).total+'（'+pct(c.progress)+'%）'+(nextTitle(c.steps)?'，下一步：'+nextTitle(c.steps):'')).join('；'):'暂无记录'));
+  lines.push('- 独立课程《数模电基础》：已学 '+analog.learned+' / '+analog.total+' 讲，自测通过 '+analog.passed+' / '+analog.total+' 讲（仅读 iaV1.analog；不计入主课程 120 节，不是平台认证）。');
   if(next.length)lines.push('- 下一步建议：'+next.map(n=>(n.kind+(n.route?'「'+archPortfolioMd(n.route)+'」':'')+(n.stage?' ·「'+archPortfolioMd(n.stage)+'」':'')+' → '+archPortfolioMd(n.label)+'（'+n.href+'）')).join('；'));
   lines.push('- 证据 E0 学习自测：主课程 已读 '+course.read+'/'+course.total+'、答对 '+course.correct+'/'+course.total+'、实操自评 '+course.done+'/'+course.total+'；预备课 '+zero.done+'/'+zero.total+'；STM32 '+f103.done+'/'+f103.total+'；基础实训 '+course.fieldPassed+'/'+course.fieldTotal+'；制作实操 '+make.ok+'/'+make.total+'（留有报告 '+make.report+' 节）；应用场景自评验收 '+track.done+'/'+track.total+'；电子实操预测 '+kit.passed+'/'+kit.total+'；技术笔记 '+notes.count+' 篇。');
   lines.push('- 证据 E1 可执行契约：暂无记录（旧状态不采集本机命令/自动测试输出，需自行附终端记录）。');

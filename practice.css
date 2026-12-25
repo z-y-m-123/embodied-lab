@@ -366,3 +366,13 @@ html body #app .archPractice-root .archPractice-example pre.archPractice-sample 
  .archPractice-taskLine{font-size:.81rem}
  .archPractice-moreLine{font-size:.78rem}
 }
+.archPractice-toc{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 18px;padding:8px 10px;border:1px solid var(--rim);border-radius:12px;background:var(--surface)}
+.archPractice-tocLabel{margin-right:3px;color:var(--quiet);font-size:.76rem;font-weight:650;white-space:nowrap}
+.archPractice-tocLink{appearance:none;padding:3px 9px;border:1px solid transparent;border-radius:999px;background:var(--soft);color:var(--type);font:inherit;font-size:.8rem;font-weight:600;line-height:1.65;text-decoration:none;cursor:pointer}
+.archPractice-tocLink:hover{border-color:var(--link);color:var(--link)}
+.archPractice-tocLink--out{margin-left:auto;border-color:var(--rim);background:var(--surface);color:var(--link)}
+@media(max-width:640px){
+ .archPractice-toc{padding:8px}
+ .archPractice-tocLabel{width:100%}
+ .archPractice-tocLink--out{margin-left:0}
+}

@@ -409,3 +409,11 @@ html[data-motion="2"] .archPortfolio-page *{transition:none!important}
  .archPortfolio-templateBlock{font-size:.76rem;line-height:1.8;padding:10px 10px}
  .archPortfolio-exportActions .edBtn{flex:1 1 auto}
 }
+.archPortfolio-analogCard{padding:16px 18px;border:1px solid var(--rim);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--soft) 55%,var(--surface)),var(--surface));box-shadow:0 4px 16px #16305a08}
+.archPortfolio-analogTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.archPortfolio-analogTop b{display:block;color:var(--type);font-size:1.02rem;font-weight:700;line-height:1.5}
+.archPortfolio-analogTop span{display:block;margin-top:2px;color:var(--quiet);font-size:.84rem;line-height:1.6}
+.archPortfolio-analogBar{height:8px;margin:12px 0 9px;border-radius:999px;background:var(--soft);overflow:hidden}
+.archPortfolio-analogBar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--link),#63e2bd)}
+.archPortfolio-analogCard p{margin:0;color:var(--quiet);font-size:.84rem;line-height:1.75}
+.archPortfolio-analogCard p a{color:var(--link);font-weight:600}

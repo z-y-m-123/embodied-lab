@@ -474,3 +474,29 @@
  .archCap-kitHead{gap:9px}
  .archCap-templateHint{font-size:.7rem}
 }
+.archCap-stageFold{min-width:0}
+.archCap-stageSummary{display:block;cursor:pointer;list-style:none;user-select:none;border-radius:10px}
+.archCap-stageSummary::-webkit-details-marker{display:none}
+.archCap-stageSummary:focus-visible{outline:2px solid var(--link);outline-offset:5px}
+.archCap-stageSummary:hover h3{color:var(--link)}
+.archCap-stageMore{display:inline-flex;align-items:center;gap:4px;margin-top:1px;color:var(--quiet);font-size:.78rem;font-weight:600;line-height:1.6}
+.archCap-stageMore .archCap-ico{width:14px;height:14px;transition:transform .16s}
+.archCap-stageMoreOpen{display:none}
+.archCap-stageFold[open] .archCap-stageMore{color:var(--link)}
+.archCap-stageFold[open] .archCap-stageMoreOpen{display:inline}
+.archCap-stageFold[open] .archCap-stageMoreClosed{display:none}
+.archCap-stageFold[open] .archCap-stageMore .archCap-ico{transform:rotate(90deg)}
+.archCap-stageFold[open] .archCap-stageBrief{margin-bottom:10px}
+.archCap-stageFold[open] .archCap-stageBody{padding-top:2px}
+.archCap-stageBody>.archCap-guide:first-child{margin-top:0}
+.archCap-order{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 0;padding:11px 15px;border:1px dashed var(--rim);border-radius:12px;background:var(--surface);color:var(--quiet);font-size:.84rem;line-height:1.75}
+.archCap-order b{color:var(--type);font-weight:650}
+.archCap-origin{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;padding:8px 12px;border:1px solid var(--rim);border-radius:11px;background:var(--surface);color:var(--quiet);font-size:.8rem;line-height:1.6}
+.archCap-originLabel{display:inline-flex;align-items:center;gap:5px;color:var(--type);font-weight:650;white-space:nowrap}
+.archCap-origin a{padding:2px 8px;border:1px solid var(--rim);border-radius:999px;background:var(--soft);color:var(--link);font-weight:600;text-decoration:none}
+.archCap-origin a:hover{border-color:var(--link)}
+@media(max-width:720px){
+ .archCap-stage{padding:20px 0}
+ .archCap-stageSummary:hover h3{color:var(--type)}
+ .archCap-order{padding:10px 12px}
+}

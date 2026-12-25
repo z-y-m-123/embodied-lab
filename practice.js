@@ -834,15 +834,12 @@ function archPracticeExtra(){
  return '<div class="archPractice-root">'
   +'<header class="archPractice-hero">'
    +'<div class="archPractice-heroMain">'
-    +'<div class="archPractice-eyebrow">实践中心 · 实验 / 项目 / 排错</div>'
+    +'<div class="archPractice-eyebrow">实践中心 · 实验 / 场景 / 排错</div>'
     +'<h1>实践中心：先预测，再验证</h1>'
     +'<p class="archPractice-lead">从一个网页实验、一道纸面计算，或一次工程排错开始。先写下你的预测，再动手验证；结果按环境分开记录：<b>网页模拟、本机运行、外站仿真、实物实测</b>分开记录，仿真不冒充实测，外站结果不计入本站实测。</p>'
     +'<div class="archPractice-actions">'
       +'<button type="button" class="archPractice-btn archPractice-btnPrimary" onclick="archPracticeJump(\'archPracticeIndex\')">浏览实验索引</button>'
       +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeHowto\')">怎么用</button>'
-      +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeContracts\')">验收契约</button>'
-      +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeTools\')">外部仿真工具</button>'
-      +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeOld\')">互动实验</button>'
       +'<a class="archPractice-btn" href="#capstones">作品中心</a>'
       +'<a class="archPractice-btn" href="#map">应用场景</a>'
       +'<a class="archPractice-btn" href="#feedback">反馈 / 纠错</a>'
@@ -860,6 +857,9 @@ function archPracticeExtra(){
     +'<p class="archPractice-asideNote">环境说明“在哪里做的”，证据等级说明“留下了什么记录”；两者都写进实验笔记。</p>'
    +'</aside>'
   +'</header>'
+  +'<nav class="archPractice-toc" aria-label="实践中心本页目录"><span class="archPractice-tocLabel">本页目录</span>'+[
+    ['archPracticeHowto','怎么用'],['archPracticeIndex','实验索引'],['archPracticeContracts','验收契约'],['archPracticeExamples','验收示例'],['archPracticeTools','外部仿真'],['archPracticeTasks','外站任务'],['archPracticeLegend','证据等级'],['archPracticeOld','互动实验']
+  ].map(([id,label])=>'<button type="button" class="archPractice-tocLink" onclick="archPracticeJump(\''+id+'\')">'+label+'</button>').join('')+'<a class="archPractice-tocLink archPractice-tocLink--out" href="#analog">先补数模电基础 ↗</a></nav>'
   +archPracticeHowtoHTML()
   +'<section class="archPractice-sec" id="archPracticeIndex" aria-labelledby="archPracticeIndexTitle">'
    +'<div class="archPractice-secHead"><div><div class="archPractice-eyebrow">实验索引 / 案例墙</div><h2 id="archPracticeIndexTitle">找一个现在就能做的实验</h2></div>'

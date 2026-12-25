@@ -10,9 +10,9 @@
 
 - [学习路线 · 按目标选路线](https://z-y-m-123.github.io/embodied-lab/#plan)：4 条目标路线——零基础→机器人全栈、嵌入式软件/固件、机器人系统集成/具身智能、硬件设计与装配。页面顶部的“按当前条件”、路线指南与阶段指南默认折叠；路线详情里只展开当前阶段，其余阶段摘要收起，点开再看。
 - [学习路线 · 按起点看路线图](https://z-y-m-123.github.io/embodied-lab/#road)：3 条经验路线、学科全景与可拖拽路线图；旧 `#road` 不再挂“阶段项目”第二首页。零基础完整项目链 `#path` 从零基础路线进入，应用场景 `#map` 归回实践中心。
-- [全栈作品中心](https://z-y-m-123.github.io/embodied-lab/#capstones)：灯键板、移动机器人、机械臂三条 Capstone 主线，阶段只引用现有课程、实验和排错。
-- [实践中心](https://z-y-m-123.github.io/embodied-lab/#labs)：实验索引/案例墙、验收契约、证据等级和 Wokwi / CircuitJS / Tinkercad 外站仿真入口。
-- [学习档案 · 作品集](https://z-y-m-123.github.io/embodied-lab/#portfolio)：只读聚合本机进度、证据、笔记与下一步建议；导出仍沿用原格式并在末尾追加作品集摘要。
+- [全栈作品中心](https://z-y-m-123.github.io/embodied-lab/#capstones)：灯键板、移动机器人、机械臂三条 Capstone 主线，阶段只引用现有课程、实验和排错。总览给出建议顺序；详情标注“作品从哪来”（关联路线/场景/排错/实操）与可展开的阶段，阶段默认只展开当前阶段。
+- [实践中心](https://z-y-m-123.github.io/embodied-lab/#labs)：实验索引/案例墙、验收契约、证据等级和 Wokwi / CircuitJS / Tinkercad 外站仿真入口。顶部保留 5 个主操作，并用“本页目录”直达怎么用/索引/验收契约/验收示例/外部仿真/外站任务/证据等级/互动实验；同时链接作品中心、应用场景和数模电基础。
+- [学习档案 · 作品集](https://z-y-m-123.github.io/embodied-lab/#portfolio)：只读聚合本机进度、证据、笔记与下一步建议，包含独立课程《数模电基础》的已学/自测通过进度（只读 `iaV1.analog`）；导出仍沿用原格式并在末尾追加作品集摘要与独立课程进度。
 - [反馈与内容治理](https://z-y-m-123.github.io/embodied-lab/#feedback)：报错、提问与贡献说明；只使用 GitHub Issues 等外部渠道，不收集本机数据。
 
 这套架构层只做导航、汇总与验收说明，不改既有课程正文、题库、图纸、题目 ID、旧路由或 `joint-lab.v1` 旧字段。旧入口 `#studio`、`#map`、`#path`、`#tests`、`#notes` 等仍可直接打开。
