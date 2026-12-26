@@ -841,6 +841,7 @@ function archPracticeExtra(){
       +'<button type="button" class="archPractice-btn archPractice-btnPrimary" onclick="archPracticeJump(\'archPracticeIndex\')">浏览实验索引</button>'
       +'<button type="button" class="archPractice-btn" onclick="archPracticeJump(\'archPracticeHowto\')">怎么用</button>'
       +'<a class="archPractice-btn" href="#capstones">作品中心</a>'
+      +'<a class="archPractice-btn" href="#toolbox">工程计算器</a>'
       +'<a class="archPractice-btn" href="#map">应用场景</a>'
       +'<a class="archPractice-btn" href="#feedback">反馈 / 纠错</a>'
     +'</div>'

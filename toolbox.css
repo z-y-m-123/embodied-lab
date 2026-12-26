@@ -1,0 +1,19 @@
+.tbPage,.tbIndex{max-width:950px;margin-inline:auto;color:var(--type)}
+.tbLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin:18px 0;align-items:start}
+.tbCard{padding:clamp(14px,3vw,24px);border:1px solid var(--rim);background:var(--surface);border-radius:16px;margin-bottom:16px}
+.tbCard h2{margin:0 0 14px}
+.tbCard label{display:block;margin:12px 0 5px;font-weight:600}
+.tbCard input,.tbCard textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--rim);border-radius:8px;background:var(--paper);color:var(--type);font:inherit}
+.tbCard input+small{display:block;color:var(--quiet);margin:4px 0 10px}
+.tbCard .edBtn{margin-top:6px;white-space:normal}
+.tbMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tbMetrics>div{background:var(--soft);padding:12px;border-radius:10px;overflow-wrap:anywhere}
+.tbMetrics small{color:var(--quiet);font-size:.8rem}
+.tbMetrics b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.tbCard svg{display:block;width:100%;margin:15px 0;color:var(--link)}
+.tbBar{margin:12px 0;font-size:.88rem;color:var(--quiet)}
+.tbBar>div{margin-top:4px;border-radius:6px;background:var(--soft);height:12px;overflow:hidden}.tbBar i{display:block;background:var(--accent);height:100%;border-radius:6px}
+.tbFormula{background:var(--soft);padding:10px;border-radius:9px;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.tbWarn{font-size:.92rem;border-left:3px solid #d97706;padding-left:10px}
+.tbIndex .edLine{white-space:normal;flex-wrap:wrap;gap:8px}
+@media(max-width:680px){.tbLayout{grid-template-columns:minmax(0,1fr)}.tbMetrics b{font-size:1.04rem}}

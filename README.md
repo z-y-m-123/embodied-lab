@@ -1,5 +1,11 @@
 # 电子学社 · 从第一行代码到第一台机器人
 
+## 工程师工具箱
+
+[打开工程师工具箱](https://z-y-m-123.github.io/embodied-lab/#toolbox)。实践中心与资源中心均有入口，站内搜索及对应课程也可直接跳转。首批七种工具：LED 限流、RC 充电、TIM PWM 参数、ADC 量化、UART 带宽、相机积压、编码器轮速。每个工具给出输入范围、模型假设、公式和验证任务，可把预测及计算结果显式保存为技术笔记；网页计算不等于实物测量，不改变课程进度或旧题库。
+
+
+
 [在线网站](https://z-y-m-123.github.io/embodied-lab/) · [GitHub 仓库](https://github.com/z-y-m-123/embodied-lab) · [Apache-2.0 许可](LICENSE) · [开发交接与本地运行](AGENTS.md) · [网站入口源码](index.html) · [静态导出工具](tools/build_site.py)
 
 以下为 GitHub Pages 在线访问链接。

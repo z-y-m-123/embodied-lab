@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -913,3 +913,49 @@ assert.ok(portfolioWithAnalog.includes('已学 2 / 24 讲')&&portfolioWithAnalog
 assert.ok(run("archPortfolioExport().join('\\n')").includes('独立课程《数模电基础》：已学 2 / 24 讲，自测通过 1 / 24 讲'),'export appends analog progress');
 console.log('OK: analog course 24 lessons, links, read-only render, quiz/mark persistence and search/home entry');
 console.log('OK: analog review jumps from units, primer, electronics, STM32, plan and capstones');
+
+// Engineering toolbox is supplemental and does not create a second progress system.
+const tbBefore=saved;
+assert.match(showRoute('toolbox'),/工程师工具箱/);
+const tbIds=run('Object.keys(tbTools)');
+for(const id of tbIds){
+ const page=showRoute('toolbox/'+id);
+ assert.match(page,/计算与图形/);
+ assert.match(page,/模型假设与限制/);
+ assert.ok(run('edResults('+JSON.stringify(run('tbTools['+JSON.stringify(id)+'].name'))+')').includes('#toolbox/'+id));
+ const tool=run('tbTools['+JSON.stringify(id)+']');
+ for(const [link] of tool.links)assert.ok(indexed.includes(link)||['analog','trace','bench'].includes(link),link);
+ assert.equal(run('tbEvaluate('+JSON.stringify(id)+',[])'),null);
+ const defaults=JSON.stringify(tool.fields.map(f=>f.value));
+ assert.ok(run('tbEvaluate('+JSON.stringify(id)+','+defaults+')').rows.every(r=>Number.isFinite(r[1])));
+}
+assert.equal(saved,tbBefore);
+const calc=(id,v)=>run('tbEvaluate('+JSON.stringify(id)+','+JSON.stringify(v)+')');
+assert.equal(calc('pwm',[8,7,999,250]).rows[1][1],1000);
+assert.equal(calc('pwm',[8,7,999,1000]).wave,1);
+assert.equal(calc('pwm',[8,7,999,0]).wave,0);
+assert.equal(calc('pwm',[8,7.5,999,250]),null);
+assert.equal(calc('led',[3.3,1.8,330]).rows[0][1].toFixed(3),'4.545');
+assert.ok(Math.abs(calc('rc',[10,100,3.3,1000]).rows[2][1]-63.21205588)<1e-6);
+assert.equal(calc('adc',[3.3,12,3.3]).rows[1][1],4095);
+assert.equal(calc('adc',[3.3,12,-1]).rows[1][1],0);
+assert.equal(calc('uart',[115200,32,100]).rows[1][1],11520);
+assert.equal(calc('backlog',[30,50,10]).rows[1][1],100);
+assert.equal(calc('backlog',[15,50,10]).rows[1][1],0);
+assert.ok(calc('encoder',[2048,20,20,-100,65]).rows[1][1]<0);
+assert.match(showRoute('labs'),/#toolbox/);
+assert.match(showRoute('resources'),/#toolbox/);
+assert.match(showRoute('stm32/pwm'),/#toolbox\/pwm/);
+showRoute('toolbox/pwm');
+[8,7,999,250].forEach((v,i)=>element('#tbField'+i).value=String(v));
+element('#tbPrediction').value='预测占空比 25%';
+run("tbAnswer('pwm',0);tbSave('pwm')");
+const tbAfter=JSON.parse(saved),tbOld=JSON.parse(tbBefore);
+assert.deepEqual(tbAfter.course,tbOld.course);
+assert.deepEqual(tbAfter.iaV1,tbOld.iaV1);
+assert.ok(tbAfter.notes[0].body.includes('网页计算（未实测）'));
+assert.ok(tbAfter.notes[0].body.includes('1000 Hz'));
+assert.deepEqual(tbAfter.notes.slice(1),tbOld.notes);
+run('download()');
+exported.text().then(md=>assert.ok(md.includes('工程工具箱 · TIM 定时器 PWM 参数')));
+console.log('OK: seven engineering calculators, numeric boundaries, search, related routes, notes, no course mutation');

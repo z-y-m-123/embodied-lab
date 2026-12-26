@@ -651,7 +651,7 @@ function start(id){
  <article class="zArticle"><div class="zStrip"><a href="#start">第 ${t.g+1} 阶段　/　${two(t.i+1)}</a><a href="#start/review">练习记录 →</a></div><h1>${safe(t.title)}</h1>
  <p class="zLead">${safe(t.goal)}</p><div id="zProgress"></div>
  <div class="zShortcuts"><button onclick="zJump('zWork')">动手实验 ↓</button><button onclick="zJump('zPractice')">自测 ↓</button><button onclick="$('#zNotes').open=true;zJump('zNotes')">记笔记 ↓</button></div>
- ${archAnalogReviewStrip('start/'+id)}
+ ${archAnalogReviewStrip('start/'+id)}${tbRelated('start/'+id)}
  <p>${safe(t.why)}</p><p>${safe(t.how)}</p>
  <div class="zExample"><b>一起推一遍</b><p>${safe(t.example)}</p></div>
  <section id="zWork"><h2>${zPrograms[id]?'跟着程序走一遍':'在图上试一试'}</h2><ol>${t.tasks.map(s=>'<li>'+safe(s)+'</li>').join('')}</ol><div id="zBench"></div>${zExtras(id)}</section>

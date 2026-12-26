@@ -43,6 +43,12 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 - 状态：只读渲染不创建 `state.iaV1`、不 `save()`；仅 `archAnalogAnswer` / `archAnalogMarkDone` 显式动作写 `state.iaV1.analog = { done:{}, quiz:{} }`（保留 `iaV1` 其它字段），使用原 `save()`。quiz 全对时自动置 `done[id]=1`，`archAnalogMarkDone` 显式置完成；进度由 `done` 派生，不新增其它存储键。
 - 课程是独立于 14 章 120 节的 24 讲；不要把它接入 `edItems()`/`#unit/...` 编号或旧 `verify_course.py` 的课程链接集合。`analog-a.js`/`analog-d.js` 内容文本为纯文本（允许 `**加粗**` 与反引号 code），由引擎转义与格式化；不要在数据里写 HTML。
 
+## 工程师工具箱（#toolbox）
+
+- `toolbox.js` / `toolbox.css` 是独立的工程计算辅助页，`tbTools` 数据包含参数定义、公式、假设、练习、链接、测试及纯函数求解。`tbEvaluate` 做参数范围校验；`tbRelatedMap` 对应课程入口。
+- 显式保存才追加旧技术笔记；不写入课程成绩、不新增存储键。保留证据来源“网页计算（未实测）”。新增计算器同步更新测试、README 和目录描述。
+- 实践中心、资源中心、站内搜索可进入。无新增顶层导航、无外部依赖。
+
 ## GitHub Pages 发布
 
 - 在线地址：https://z-y-m-123.github.io/embodied-lab/
