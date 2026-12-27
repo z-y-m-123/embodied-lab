@@ -750,7 +750,7 @@ for(const name of ['plan','road','path','courses','capstones','labs','toolbox','
 const coursesNew=showRoute('courses');
 for(const text of ['先看学习地图','基础与专项入口','零基础预备课','数模电基础','STM32 实验','电子实操','制作实操','工程师工具箱','九大学科 · 按方向查阅','基础','硬件与系统','机器人与智能','技术栈总目录'])assert.ok(coursesNew.includes(text),'courses:'+text);
 const resourcesNew=showRoute('resources');
-for(const text of ['先看学习地图','跟着谁学','硬件茶谈','江协科技','稚晖君','立创开源硬件平台','爱上半导体','用外部视频的三条原则','CS50','Adafruit Learn','SparkFun Learn','roadmap.sh'])assert.ok(resourcesNew.includes(text),'resources:'+text);
+for(const text of ['先看学习地图','跟着谁学','硬件茶谈','江协科技','稚晖君','立创开源硬件平台','爱上半导体','用外部视频的三条原则','CS50','Adafruit Learn','SparkFun Learn','roadmap.sh','上电前自检','常见接线错误图鉴','忘了共地','LED 没限流或反接','只测一次就下结论'])assert.ok(resourcesNew.includes(text),'resources:'+text);
 assert.ok(resourcesNew.includes('search.bilibili.com')&&resourcesNew.includes('target="_blank"'),'external links open in new tab');
 
 for(const [path,marker] of [['plan','选一个目标'],['plan/robot','零基础 → 机器人全栈'],['plan/firmware','嵌入式软件 / 固件'],['plan/embodied','机器人系统集成 / 具身智能'],['plan/hardware','硬件设计与装配'],['plan/no-such-goal','选一个目标'],['capstones','全栈作品中心'],['capstones/light-board','灯键板全栈交付'],['capstones/rover-parking','移动机器人 · 视觉停车'],['capstones/arm-grasp','机械臂 · 视觉抓取'],['capstones/no-such-capstone','全栈作品中心'],['portfolio','学习档案 · 作品集'],['feedback','反馈与内容治理']]){

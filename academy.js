@@ -233,6 +233,16 @@ function resources(){
  <div class="edCreators">${creators.map(c=>'<article class="edCreator"><div class="edCreatorTop"><b>'+c[0]+'</b><a target="_blank" rel="noopener noreferrer" href="'+bili(c[1])+'">B 站搜索 ↗</a></div><p>'+c[2]+'</p><small>'+c[3]+'</small></article>').join('')}</div>
  <div class="edExtNote"><b>用外部视频的三条原则：</b>① 先看路线/练习，带着一个卡点去找；② 只补一个点，看完回本站验证，写一句“我原来错在哪”；③ 不把“看过视频”当完成，也不把外站仿真写成实测。</div>
  <h2>其他外部学习站</h2><div class="edExtSites">${extSites.map(s=>'<a class="edExtSite" target="_blank" rel="noopener noreferrer" href="'+s[2]+'"><b>'+s[0]+' ↗</b><span>'+s[1]+'</span><small>'+s[3]+'</small></a>').join('')}</div>
+ <h2>上电前自检 · 常见接线错误图鉴</h2><p class="edDim">先看现象，再查根因，最后用清单复核。以下是最常见的 6 类错误，按“先断电、再改线、再上电”的顺序检查；涉及市电、大电流或真实机械臂时，请在有经验的人指导下操作。</p>
+ <div class="edPitfalls">${[
+  ['忘了共地','串口乱码、ADC 读数乱跳、示波器看到“对但不对”的波形。','两块板/两个电源之间没有共同参考地；信号电压没有回路。','断电：把电源地与信号地一一对应连起来；上电后先测两个 GND 之间的电压，应接近 0 V。'],
+  ['LED 没限流或反接','不亮；或一亮就发烫、烧坏；换一颗又不亮。','少了限流电阻、方向接反，或把 5 V 直接灌进 3.3 V IO。','先算 (VCC−VF)/IF 选电阻；核对 A/K 与封装脚位；用二极管档确认方向和压降。'],
+  ['5 V 信号接 3.3 V IO','读数不稳定、偶发复位，严重时 IO 损坏。','没有确认电平兼容；以为“能亮就行”。','查手册的绝对最大额定值与输入门限；需要时用分压、电平转换或开漏 + 上拉。'],
+  ['电机直接接 IO','一启动就复位、串口掉线、IO 发烫。','IO 只能给逻辑信号，驱动电流和续流回路在驱动板上。','使用 H 桥/驱动模块并共地；先空载、限流测试；核对电机电压与电源余量。'],
+  ['按键输入悬空','不按也触发、按一次跳好几次。','输入没有确定电平（缺上拉/下拉），或机械抖动没处理。','先确定松开时是高还是低；加上拉/下拉；再比较软件延时、定时器采样与状态机消抖。'],
+  ['只测一次就下结论','“换块板就好了”“换个参数就正常了”，无法复现。','没有控制变量，也没写清环境、探头、量程与负载。','一次只改一个条件；记下板型、供电、测点和读数；用同一条件复测两次，再写结论。']
+ ].map(p=>'<article class="edPitfall"><div class="edPitfallTop"><b>'+p[0]+'</b><i>现象</i></div><p class="edPitfallSymptom">'+p[1]+'</p><div class="edPitfallRow"><i>根因</i><span>'+p[2]+'</span></div><div class="edPitfallRow"><i>检查</i><span>'+p[3]+'</span></div></article>').join('')}</div>
+ <div class="edExtNote"><b>上电前 60 秒：</b>① 电源与地是否共地、极性是否对？② 3.3 V IO 是否只接 3.3 V 逻辑？③ 电机/大电流是否走驱动并共地？④ 断电改线，上电先看电流与发热；⑤ 写清环境、测点、读数与“仿真 / 仿真外站 / 实测”。</div>
  <h2>安装与练习</h2><div class="edBox">${edList([['start/print','安装 GCC 并运行 C 程序','Windows · MSYS2'],['electronics/setup','安装嘉立创 EDA','从首张原理图开始'],['stm32/cube','配置 STM32 开发环境','CubeMX 与 CubeIDE'],['electronics/boot','配置 ESP-IDF','乐鑫开发环境'],['stm32/uno','Arduino IDE','上传第一份草图']])}</div>
  ${cnHub()}<h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],cnLanguage(mcuSources[k])]))}</div>
  <h2>项目资料</h2><div class="edBox">${edList([[repo,'课程源码与示例','GitHub · 公开仓库'],['capstones','全栈作品中心','灯键板、移动机器人与机械臂'] ,['road','学习路线图','九大学科知识树与任务清单']])}</div>

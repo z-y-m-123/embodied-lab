@@ -251,6 +251,15 @@
 .edExtSite b{font-size:.86rem;font-weight:700}
 .edExtSite span{color:var(--quiet);font-size:.79rem;line-height:1.65}
 .edExtSite small{color:var(--quiet);font-size:.7rem;opacity:.8}
+.edPitfalls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0 12px}
+.edPitfall{padding:12px 13px 11px;border:1px solid var(--rim);border-radius:13px;background:var(--surface);min-width:0}
+.edPitfallTop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.edPitfallTop b{font-size:.9rem;font-weight:700;color:var(--type)}
+.edPitfall i{flex:none;padding:1px 6px;border-radius:5px;background:var(--soft);color:var(--quiet);font-size:.66rem;font-style:normal;font-weight:650;line-height:1.7}
+.edPitfallSymptom{margin:0 0 7px;color:var(--quiet);font-size:.78rem;line-height:1.65}
+.edPitfallRow{display:flex;gap:5px;margin-top:4px;font-size:.76rem;line-height:1.65;color:var(--quiet)}
+.edPitfallRow i{flex:none;margin-top:1px;padding:0 4px;background:color-mix(in srgb,var(--learnAmber) 12%,var(--surface));color:var(--learnAmber)}
+.edPitfallRow span{min-width:0}
 
 /* ---------- 顶栏附加 ---------- */
 .archCap-mini{margin-top:16px;padding:18px 20px 15px;border:1px solid var(--rim);border-radius:18px;background:linear-gradient(150deg,color-mix(in srgb,var(--learnTeal) 6%,var(--surface)),var(--surface));box-shadow:0 5px 18px #16305a06}
@@ -318,6 +327,7 @@
  .learn-cta{padding:20px 18px}
  .edSpecialGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .edCreators,.edExtSites{grid-template-columns:1fr}
+ .edPitfalls{grid-template-columns:repeat(2,minmax(0,1fr))}
  .archRouteMapLink{margin-left:0;width:100%;text-align:right;padding-right:4px}
 }
 @media(max-width:560px){
@@ -330,6 +340,7 @@
  .edSpecialGrid{grid-template-columns:1fr}
  .learn-next .learn-btn{margin-left:0}
  .archCap-miniGrid{grid-template-columns:1fr}
+ .edPitfalls{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
  .learn-btn,.learn-entry,.edSpecial,.homeTools a{transition:none}
