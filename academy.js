@@ -99,14 +99,15 @@ function edBoard(){
  <g stroke="var(--accent)" stroke-width="3" stroke-linecap="round"><path d="M219 72v18m-9-9h18M30 154v10m-5-5h10"/></g><circle cx="239" cy="138" r="6" fill="#ff9e42"/></svg>`
 }
 
-const edLinks=[['courses','课程中心'],['road','学习路线'],['labs','实践中心'],['portfolio','学习档案'],['resources','资源中心']];
-const edRouteLinks=[
+const edLinks=[['learn','学习地图'],['courses','课程中心'],['labs','实践中心'],['capstones','作品中心'],['portfolio','学习档案'],['resources','资源中心']];
+const edMapLinks=[
+ ['learn','学习地图','四段旅程 · 全站模块 · 常见问题'],
  ['plan','按目标选路线','4 条目标路线：按你想做出的东西选'],
  ['road','按起点看路线图','3 条经验路线、学科全景与可拖拽路线图']
 ];
 function edHeader(){
  $('#edHead').innerHTML=`<div class="edHead"><a class="edBrand" href="#home">${edLogo}电子学社</a>
- <nav id="edNav" aria-label="主导航">${edLinks.map(([url,name],i)=>{if(!i)return `<div class="edFly"><a href="#courses">课程中心 ${edIcon('down')}</a><div class="edFlyout">${edAreas.map(([slug,title],k)=>'<a href="#courses/'+slug+'">'+edGlyph(k)+title+'</a>').join('')}<a class="edFlyoutMore" href="#analog"><span class="edFlyoutMoreTag">独立课程</span><span><b>数模电基础</b><small>模拟 + 数字 · 24 讲</small></span></a></div></div>`;if(url==='road')return `<div class="edFly edFly--routes"><a href="#plan">学习路线 ${edIcon('down')}</a><div class="edFlyout edFlyout--routes">${edRouteLinks.map(([u,t,d],k)=>`<a href="#${u}"><span class="edRouteMenuNum">0${k+1}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div></div>`;return '<a href="#'+url+'">'+name+'</a>'}).join('')}</nav>
+ <nav id="edNav" aria-label="主导航">${edLinks.map(([url,name],i)=>{if(url==='courses')return `<div class="edFly"><a href="#courses">课程中心 ${edIcon('down')}</a><div class="edFlyout">${edAreas.map(([slug,title],k)=>'<a href="#courses/'+slug+'">'+edGlyph(k)+title+'</a>').join('')}<a class="edFlyoutMore" href="#analog"><span class="edFlyoutMoreTag">独立课程</span><span><b>数模电基础</b><small>模拟 + 数字 · 24 讲</small></span></a><div class="edFlyoutExtra"><span>专项</span><a href="#stm32">STM32</a><a href="#electronics">电子实操</a><a href="#make">制作实操</a><a href="#toolbox">工具箱</a></div></div></div>`;if(url==='learn')return `<div class="edFly edFly--routes"><a href="#learn">学习地图 ${edIcon('down')}</a><div class="edFlyout edFlyout--routes">${edMapLinks.map(([u,t,d],k)=>`<a href="#${u}"><span class="edRouteMenuNum">0${k+1}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div></div>`;return '<a href="#'+url+'">'+name+'</a>'}).join('')}</nav>
  <div class="edTools"><button class="edSearch" aria-label="搜索课程" onclick="edOpen('find')">${edIcon('search')}<span>搜索课程</span><kbd>⌘ K</kbd></button>
  <button aria-label="外观设置" title="外观设置" onclick="edOpen('theme')">${edIcon('palette')}</button>
  <a class="edAccount" aria-label="学习档案 · 作品集" title="学习档案 · 作品集" href="#portfolio">${edIcon('user')}</a>
@@ -117,7 +118,12 @@ function edMenuToggle(force){
  btn.setAttribute('aria-expanded',String(yes));$('#edNav').classList.toggle('edOn',yes)
 }
 function edAreaGrid(){
- return '<div class="edGrid">'+edAreas.map(([slug,title,topics],i)=>'<a href="#courses/'+slug+'">'+edGlyph(i)+'<div><h3>'+title+'</h3><p>'+topics+'</p></div></a>').join('')+'</div>'
+ const groups=[
+  ['基础','先读懂代码、电路与数学',[0,1,2]],
+  ['硬件与系统','让芯片、实时任务和电机动起来',[3,4,6]],
+  ['机器人与智能','把结构、运动、感知与决策连起来',[5,7,8]]
+ ];
+ return '<div class="edAreaGroups">'+groups.map(([name,desc,idx])=>'<section class="edAreaGroup"><div class="edAreaGroupHead"><b>'+name+'</b><span>'+desc+'</span></div><div class="edGrid">'+idx.map(i=>{const [slug,title,topics]=edAreas[i];return '<a href="#courses/'+slug+'">'+edGlyph(i)+'<div><h3>'+title+'</h3><p>'+topics+'</p></div></a>'}).join('')+'</div></section>').join('')+'</div>'
 }
 function edTraces(){
  let left='M0 165H128L210 247H310L350 287H465L495 317H700';
@@ -131,28 +137,40 @@ function home(){
  const goalViews=archAllGoalViews(),lastId=state.course?.last;
  const hasProgress=Object.keys(learning?.read||{}).length+Object.keys(learning?.scores||{}).length+Object.keys(learning?.done||{}).length>0||zCount()>0;
  const cont=hasProgress&&lastId?getLesson(lastId):null;
+ let snap=null;try{snap=typeof archPortfolioSnapshot==='function'?archPortfolioSnapshot():null}catch(e){snap=null}
+ const zero=snap&&snap.zero?snap.zero:{done:0,total:24};
+ const courseS=snap&&snap.course?snap.course:{read:0,total:120};
+ const kit=snap&&snap.kit?snap.kit:{passed:0,total:31};
+ const caps=snap&&snap.views&&snap.views.caps?snap.views.caps:[];
+ const capDone=caps.reduce((n,c)=>n+((c.progress&&c.progress.done)||0),0),capTotal=caps.reduce((n,c)=>n+((c.progress&&c.progress.total)||0),0)||36;
+ const firstStart=(typeof zFirst==='function'&&zFirst())?'#start/'+zFirst().id:'#start';
+ const startHref=cont?'#unit/'+cont.id:firstStart;
+ const startLabel=cont?'继续上次学习':((zBook().last&&zCount()<zLessons.length)?'继续预备课':'从预备课开始');
  const goalCards=goalViews.map((g,i)=>`<a class="archHome-goal" href="#plan/${g.id}"><span class="archHome-goalTop"><span class="archHome-num">0${i+1}</span><span>${safe(g.tags[0]||'路线')}</span></span><b>${safe(g.title)}</b><small>${safe(g.short)}</small><span class="archHome-bar" aria-hidden="true"><i style="width:${g.progress.pct}%"></i></span><em>${g.progress.done} / ${g.progress.total} 项 · ${g.stages.length} 个阶段</em></a>`).join('');
- const stateChips=archStates.map(s=>`<a href="#plan/${s.goal}" title="${safe(s.desc)}">${safe(s.title)}<small>${safe(s.short)}</small></a>`).join('');
+ const resumeRow=cont?`<p class="homeResumeRow"><a class="homeResume" href="#unit/${cont.id}"><span>上次停在</span><b>${safe(cont.row[0])}</b><span>继续 →</span></a></p>`:'';
  app.innerHTML=`<div class="edHome"><section class="edHero">
  <div class="edArt">${edTraces()}${edBoard()}${edBot()}</div>
  <div class="edIntro"><h1>从第一行代码，<br class="edBreak">到<span>第一台机器人</span><em>。</em></h1>
  <p>从编程与电子电路出发，动手学习嵌入式系统、机器人与具身智能。</p>
- <div class="edActions"><a class="edBtn filled" href="#plan">${edIcon('way')}选择你的目标</a><a class="edBtn" href="#start/${zFirst().id}">${edIcon('book')}${zBook().last&&zCount()<zLessons.length?'继续预备课':'从预备课开始'}</a><a class="edBtn" href="#road">按起点看路线</a></div></div></section>
- <section class="edBlock archHome" aria-labelledby="archHomeTitle"><div class="edTitle"><h2 id="archHomeTitle">从这里开始</h2><a href="#plan">目标向导</a></div>
- <div class="archHome-panel"><div class="archHome-continue"><span class="archHome-kicker">继续 / 开始</span><b>${cont?safe(cont.row[0]):'先看看哪条路线适合你'}</b><p>${cont?'接着上次的技术栈课程往下学；也可以打开学习档案看完整进度。':'按目标或当前条件选一条路线：零基础全栈、嵌入式固件、机器人系统集成或硬件设计。'}</p><div class="archHome-actions">${cont?`<a class="edBtn filled" href="#unit/${cont.id}">继续上次学习</a>`:`<a class="edBtn filled" href="#plan">按目标选路线</a>`}<a class="edBtn" href="#portfolio">查看学习档案</a></div></div>
- <div class="archHome-goals">${goalCards}</div></div>
- <div class="archHome-states"><b>按当前条件：</b>${stateChips}</div>
- <div class="archHome-quick"><a href="#capstones"><b>全栈作品中心</b><span>用现有课程完成 3 条 Capstone 主线 →</span></a><a href="#labs"><b>实践中心</b><span>实验索引、验收契约与外部仿真 →</span></a><a href="#feedback"><b>反馈与纠错</b><span>发现问题？告诉我们 →</span></a></div>
- <div class="archHome-how"><div class="archHome-howHead"><b>怎么用这座站</b><small>不必按顺序读完九大学科：先选一条路线，再用实验和作品把知识变成能展示的成果。</small></div><div class="archHome-howGrid"><a href="#plan"><span>01</span><b>选目标或当前条件</b><small>零基础、嵌入式、机器人或硬件；不确定就选“我只有电脑 / 我有 F103”。</small></a><a href="#labs"><span>02</span><b>做实验与作品</b><small>用互动实验验证概念，再到作品中心把课程串成阶段交付；每步写清观察与边界。</small></a><a href="#portfolio"><span>03</span><b>留下证据与下一步</b><small>笔记、测试和复盘都可导出；档案按 E0–E3 汇总证据，并给出下一步建议。</small></a></div></div>
- <a class="archHome-analog" href="#analog"><span class="archHome-analogKicker">补基础 · 独立课程</span><span class="archHome-analogMain"><b>数模电基础：模拟 + 数字，24 讲</b><small>从电压、电流、二极管、MOS 管、运放到 ADC；再从门电路、触发器、状态机到接口与测量。每讲配自测和站内实操入口。</small></span><span class="archHome-analogGo">查看课程 →</span></a></section>
+ <div class="edActions"><a class="edBtn filled" href="#learn">${edIcon('way')}先看学习地图</a><a class="edBtn" href="#plan">按目标选路线</a><a class="edBtn" href="${startHref}">${edIcon('book')}${startLabel}</a></div>${resumeRow}</div></section>
+ <section class="edBlock homeStartSec" aria-labelledby="homeStartTitle"><div class="edTitle"><h2 id="homeStartTitle">先对号入座</h2><a href="#learn">学习地图 · 全站总览</a></div>
+ <p class="archHome-lede">这座站不是一堆并列的课。按你现在的状态选一个入口，先走起来；走错了随时换路线。</p>
+ <div class="learn-entryGrid"><a class="learn-entry learn-entry--blue" href="${firstStart}"><span class="learn-entryTag">A · 完全零基础</span><h3>先从预备课开始</h3><p>没写过代码、没碰过电路：预备课 24 课从第一行 C 和第一张电路图开始，不用先买板。</p><span class="learn-entryGo">从预备课第一课开始 →</span><small>之后走“零基础 → 机器人全栈”路线</small></a><a class="learn-entry learn-entry--teal" href="#road"><span class="learn-entryTag">B · 学过一点</span><h3>按起点定位缺口</h3><p>会一点 C、玩过 Arduino、用 AI 调通过项目：选最接近现在的起点，再按路线只补缺口。</p><span class="learn-entryGo">按起点看路线图 →</span><small>也可以直接按目标选路线</small></a><a class="learn-entry learn-entry--amber" href="#plan"><span class="learn-entryTag">C · 有目标 / 有基础</span><h3>按目标选一条路线</h3><p>想做小车、固件、具身智能还是硬件？四条路线写清阶段、交付物与作品；想直接查内容，去学习地图。</p><span class="learn-entryGo">按目标选路线 →</span><small>已学过不少？用学习地图定位你现在在哪</small></a></div></section>
+ <section class="edBlock homeJourneySec" aria-labelledby="homeJourneyTitle"><div class="edTitle"><h2 id="homeJourneyTitle">四段旅程</h2><a href="#learn-stages">每一段学什么、什么时候来 →</a></div>
+ <div class="homeJourney"><div class="homeJourneyStep homeJourneyStep--blue"><span class="homeJourneyNum">01</span><div class="homeJourneyBody"><b>打地基</b><small>先能读懂代码和电路</small><p><a href="#start">预备课 · 24 课 →</a><a href="#analog">数模电基础 · 24 讲 →</a></p><em>我的进度 预备课 ${zero.done}/${zero.total}</em></div></div><div class="homeJourneyStep homeJourneyStep--teal"><span class="homeJourneyNum">02</span><div class="homeJourneyBody"><b>学主干</b><small>九大学科，按路线查</small><p><a href="#plan">目标路线 →</a><a href="#courses">主课程 · 120 节 →</a></p><em>已读 ${courseS.read}/${courseS.total} 节</em></div></div><div class="homeJourneyStep homeJourneyStep--amber"><span class="homeJourneyNum">03</span><div class="homeJourneyBody"><b>练专项</b><small>动手、判断与计算</small><p><a href="#labs">实践中心 →</a><a href="#stm32">STM32 · 55 课 →</a></p><em>电子实操 ${kit.passed}/${kit.total}</em></div></div><div class="homeJourneyStep homeJourneyStep--violet"><span class="homeJourneyNum">04</span><div class="homeJourneyBody"><b>做作品</b><small>收成能展示的东西</small><p><a href="#capstones">3 条作品线 →</a><a href="#portfolio">学习档案 →</a></p><em>作品 ${capDone}/${capTotal} 项</em></div></div></div></section>
+ <section class="edBlock" aria-labelledby="homeGoalsTitle"><div class="edTitle"><h2 id="homeGoalsTitle">选一条目标路线</h2><a href="#plan">全部路线与当前条件 →</a></div>
+ <p class="archHome-lede">不用先研究九大学科。选一条最接近“你想做出什么”的路线；路线会告诉你先学什么、哪些可以跳过，进度自动从已有记录算出。</p>
+ <div class="homeGoalGrid">${goalCards}</div></section>
  <section class="edBlock"><div class="edTitle"><h2>探索学习方向</h2><a href="#courses">${edIcon('grid')}全部课程</a></div><p class="archHome-lede">九大学科是查阅目录，不是必须按顺序通关的关卡。路线会告诉你先学什么；已经会的可以跳过，只补缺口。</p>${edAreaGrid()}</section>
- <section class="edBlock"><div class="edTitle"><h2>动手试一试</h2><a href="#labs">进入实践中心</a></div><p class="archHome-lede">先预测，再改一个参数，观察结果。这里是网页模拟；做完后到实践中心对照“本机运行 / 外站仿真 / 实物实测”的证据边界。</p><div class="edGrid edFeatures">${features.map(([u,n,p,img])=>'<a href="#'+u+'"><div class="edScene" aria-hidden="true">'+img+'</div><h3>'+n+'</h3><p>'+p+'</p></a>').join('')}</div></section></div>`
+ <section class="edBlock"><div class="edTitle"><h2>动手试一试</h2><a href="#labs">进入实践中心</a></div><p class="archHome-lede">先预测，再改一个参数，观察结果。这里是网页模拟；做完后到实践中心对照“本机运行 / 外站仿真 / 实物实测”的证据边界。</p><div class="edGrid edFeatures">${features.map(([u,n,p,img])=>'<a href="#'+u+'"><div class="edScene" aria-hidden="true">'+img+'</div><h3>'+n+'</h3><p>'+p+'</p></a>').join('')}</div></section>
+ <section class="edBlock"><div class="edTitle"><h2>工具、资料与下一步</h2><a href="#resources">资源中心</a></div><div class="homeTools"><a href="#toolbox"><span>工程师工具箱</span><b>7 个工程计算器</b><small>先估算，再实测</small></a><a href="#capstones"><span>全栈作品中心</span><b>3 条作品主线</b><small>把记录收成作品卡</small></a><a href="#portfolio"><span>学习档案</span><b>进度、证据与下一步</b><small>只读本机，换设备前导出</small></a><a href="#resources"><span>资源中心</span><b>手册、安装与 B 站参考</b><small>带着卡点看，不替代练习</small></a></div><p class="homeFeedback">发现错漏，或者有想看的专题？<a href="#feedback">反馈与纠错 →</a></p></section></div>`
 }
+
 function edItems(){
  return [...Object.entries(guides).map(([id,g])=>['guide/'+id,g.title,g.label,g.intro]),...zLessons.map(t=>['start/'+t.id,t.title,'零基础预备课',t.goal]),...list.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0],t.id+' '+t.row[1]]),...kitRows.map(t=>['electronics/'+t[0],t[1],'电子实操',t[5]]),...fLessons.map(t=>['stm32/'+t.id,t.title,'STM32 实验',t.goal]),...smRows.map(t=>['stm32/'+t[0],t[1],'STM32 与 Arduino',t[3]]),...swIds.map(id=>['studio/'+id,swCases[id].title,'工程排错',swCases[id].goal]),...mkLessons.map(t=>['make/'+t.id,t.title,mkTracks[t.area],t.goal+(t.area==='circuit'?' Expert电子实验室':'')])]
 }
 function edResults(query){
- const q=query.trim().toLowerCase(),pool=[...edAreas.map(t=>['courses/'+t[0],t[1],'学习方向',t[2]]),...edItems(),...tbSearchItems(),...(typeof archAnalogSearchItems==='function'?archAnalogSearchItems():[]),['stm32','看图学 STM32','图解','波形 电路 引脚 图解 概念'],['resources','STM32 中文资料','中文教程','示例 中文版 HAL 外设'],['pinout','STM32 引脚速查图','工具','STM32F103C8T6 48 脚 配脚 pinout GPIO PWM '+pinRows.map(r=>r.slice(0,2).join(' ')).join(' ')],...edLinks.map(t=>[...t,'栏目','']),['path','零基础实践主线','学习路线','STM32 实时系统 RTOS PCB'],['inside','拆解 PB0','芯片内部',''],['bench','闭环仿真','实验室','小车'],['tests','测验与复习','个人中心','错题'],['map','应用场景与实践','实践中心','机械臂 飞行器 云台 四足机器人 移动机器人 场景验收'],['notes','技术笔记','个人中心','导出'],['trace','逐帧实验','实验室','延迟 积压'],['plan','目标路线向导','学习路线','按目标 按条件 零基础 嵌入式 机器人 硬件'],['capstones','全栈作品中心','作品','Capstone 灯键板 移动机器人 机械臂'],['portfolio','学习档案 · 作品集','个人中心','进度 证据 作品 复盘 导出'],['feedback','反馈与内容治理','帮助','报错 纠错 提问 贡献 GitHub Issue'],['labs','实践中心 · 实验索引','实验','实验索引 验收契约 外部仿真 Wokwi CircuitJS']];
+ const q=query.trim().toLowerCase(),pool=[['learn','学习地图','开始 · 全站总览','从哪开始 四段旅程 打地基 学主干 练专项 做作品 全站地图 常见问题 路线 推荐走法'],...edAreas.map(t=>['courses/'+t[0],t[1],'学习方向',t[2]]),...edItems(),...tbSearchItems(),...(typeof archAnalogSearchItems==='function'?archAnalogSearchItems():[]),['stm32','看图学 STM32','图解','波形 电路 引脚 图解 概念'],['resources','STM32 中文资料','中文教程','示例 中文版 HAL 外设'],['pinout','STM32 引脚速查图','工具','STM32F103C8T6 48 脚 配脚 pinout GPIO PWM '+pinRows.map(r=>r.slice(0,2).join(' ')).join(' ')],...edLinks.map(t=>[...t,'栏目','']),['path','零基础实践主线','学习路线','STM32 实时系统 RTOS PCB'],['inside','拆解 PB0','芯片内部',''],['bench','闭环仿真','实验室','小车'],['tests','测验与复习','个人中心','错题'],['map','应用场景与实践','实践中心','机械臂 飞行器 云台 四足机器人 移动机器人 场景验收'],['notes','技术笔记','个人中心','导出'],['trace','逐帧实验','实验室','延迟 积压'],['plan','目标路线向导','学习路线','按目标 按条件 零基础 嵌入式 机器人 硬件'],['capstones','全栈作品中心','作品','Capstone 灯键板 移动机器人 机械臂'],['portfolio','学习档案 · 作品集','个人中心','进度 证据 作品 复盘 导出'],['feedback','反馈与内容治理','帮助','报错 纠错 提问 贡献 GitHub Issue'],['labs','实践中心 · 实验索引','实验','实验索引 验收契约 外部仿真 Wokwi CircuitJS']];
  const rank=t=>t[1].toLowerCase().includes(q)?0:1;
  const hits=q?pool.filter(t=>q.split(/\s+/).every(w=>t.join(' ').toLowerCase().includes(w))).sort((a,b)=>rank(a)-rank(b)):pool.slice(0,edAreas.length);
  return '<p class="edDim">'+(q?'找到 '+hits.length+' 项':'按方向浏览')+'</p>'+hits.map(([url,n,tag])=>'<a class="edLine" href="#'+url+'"><b>'+safe(n)+'</b><small>'+safe(tag)+'</small></a>').join('')+(hits.length?'':'<p>可以试试「按键」「PWM」或「ROS」。</p>')
@@ -163,26 +181,64 @@ function edPanel(n,desc,body){
 function edList(rows){
  return rows.map(([url,n,info])=>'<a class="edLine" href="'+(url.startsWith('https:')?url+'" target="_blank" rel="noopener noreferrer':'#'+url)+'"><b>'+safe(n)+'</b><small>'+safe(info||'')+'</small></a>').join('')
 }
+function edSpecialGrid(){
+ const items=[
+  ['#start','零基础预备课','24 课 · 打地基','没写过代码、没碰过电路：从第一行 C 与第一张电路图开始，不用先买板。'],
+  ['#analog','数模电基础','24 讲 · 按需补','独立课程：电压电流、器件、运放、数字时序与接口；不混入 120 节编号。'],
+  ['#path','零基础实践主线','7 个环节 · 完整项目链','想把 C、电路、STM32 与小车一口气串起来，按这条实践主线走一遍。'],
+  ['#stm32','STM32 实验','55 课 · 配脚到联调','嵌入式专项：先看波形，再配脚、外设、RTOS 与联调；含 Arduino 对照。'],
+  ['#electronics','电子实操','31 项 · 接线到通信','画图、读数、示波器、电源、驱动、按键、总线与采集，一项一项做。'],
+  ['#make','制作实操','14 项 · EDA / SolidWorks','从原理图、PCB、打样到结构装配，把图纸变成能装起来的东西。'],
+  ['#toolbox','工程师工具箱','7 个 · 工程计算器','LED 限流、RC、PWM、ADC、串口带宽、相机积压、轮速：先算再测。'],
+  ['#plan','按目标选路线','4 条 · 阶段 + 交付物','不想自己排先后？让路线告诉你先学哪门、何时做实验、最后交什么。']
+ ];
+ return '<div class="edSpecialGrid">'+items.map(([href,title,tag,desc])=>'<a class="edSpecial" href="'+href+'"><span class="edSpecialTag">'+tag+'</span><b>'+title+' →</b><p>'+desc+'</p></a>').join('')+'</div>';
+}
 function courses(id){
  const i=edAreas.findIndex(t=>t[0]===id);
  if(i<0){
-  edPanel('课程中心','不确定从哪里开始？先学 C 语言和电路预备课，再按兴趣选择方向。',`<div class="edActions"><a class="edBtn filled" href="#path">零基础实践主线</a><a class="edBtn" href="#start">零基础预备课</a><a class="edBtn" href="#analog">数模电基础 · 24 讲</a><button class="edBtn" onclick="edOpen('find')">${edIcon('search')}搜索课程</button></div>${edAreaGrid()}<h2>技术栈总目录</h2><div class="options">${['全部',...levels].map((n,i)=>'<button onclick="catalog('+(i-1)+')">'+n+'</button>').join('')}</div><div id="catalog"></div>`);catalog(-1);return
+  edPanel('课程中心','课程目录：按需查，不必从头刷到尾。先看学习地图选一条路线，再来这里查当前阶段要学的章节。',`<div class="edActions"><a class="edBtn filled" href="#learn">先看学习地图</a><a class="edBtn" href="#plan">按目标选路线</a><a class="edBtn" href="#start">零基础预备课</a><a class="edBtn" href="#analog">数模电基础 · 24 讲</a><button class="edBtn" onclick="edOpen('find')">${edIcon('search')}搜索课程</button></div><p class="edDim edCourseNote">课程分三层：<b>基础前置</b>（预备课 / 数模电）→ <b>技术栈主干</b>（九大学科 14 章 120 节）→ <b>专项训练</b>（STM32 / 电子实操 / 制作 / 工具箱）。<b>路线负责排先后，目录负责查内容。</b></p><h2>基础与专项入口</h2>${edSpecialGrid()}<h2>九大学科 · 按方向查阅</h2><p class="edDim edCourseNote">九大学科是查阅目录，不是必须按 01→14 刷完的任务清单。想按目标学，用 <a href="#plan">按目标选路线</a>；想按已有基础定位，用 <a href="#road">按起点看路线图</a>。</p>${edAreaGrid()}<h2>技术栈总目录</h2><p class="edDim edCourseNote">目录用于查阅与定位：先学路线当前阶段需要的章节，其余按需回来查。展开某一章可看节次与测验入口。</p><div class="options">${['全部',...levels].map((n,i)=>'<button onclick="catalog('+(i-1)+')">'+n+'</button>').join('')}</div><div id="catalog"></div>`);catalog(-1);return
  }
  const [,title,,desc,first,links,chs,lab,sub,labName]=edAreas[i],items=edItems();
  const entries=[...new Set([first,...links.split(' ')])].map(k=>k==='stm32'?['stm32','STM32 与 Arduino 专题','配脚、时钟、驱动与 PCB']:items.find(t=>t[0]===k));
  const more=chs?chs.split(' ').map(j=>chapter(Number(j)-1)).flat().filter(t=>!entries.some(e=>e[0]==='unit/'+t.id)):[];
- edPanel(title,desc,`<div class="edActions"><a href="#${first}" class="edBtn filled">从第一课开始</a><a href="#${lab}" class="edBtn">${labName}</a>${id==='mcu'?'<a href="#stm32" class="edBtn">STM32 全部课程</a><a href="#pinout" class="edBtn">引脚速查图</a>':''}<a href="#courses">所有方向</a></div>${mkTracks[id]?mkIndex(id):''}<h2>分层知识树</h2>${pathTree(id)}<details><summary>原有目录 · ${sub}</summary><div class="edBox">${edList(entries)}</div>${more.length?'<h2>更多相关课程</h2><div class="edBox">'+edList(more.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0]]))+'</div>':''}</details>`)
+ edPanel(title,desc,`<div class="edActions"><a href="#${first}" class="edBtn filled">从第一课开始</a><a href="#${lab}" class="edBtn">${labName}</a>${id==='mcu'?'<a href="#stm32" class="edBtn">STM32 全部课程</a><a href="#pinout" class="edBtn">引脚速查图</a>':''}<a href="#learn" class="edBtn">学习地图</a><a href="#courses">所有方向</a></div>${mkTracks[id]?mkIndex(id):''}<h2>分层知识树</h2>${pathTree(id)}<details><summary>原有目录 · ${sub}</summary><div class="edBox">${edList(entries)}</div>${more.length?'<h2>更多相关课程</h2><div class="edBox">'+edList(more.map(t=>['unit/'+t.id,t.row[0],chapters[t.i][0]]))+'</div>':''}</details>`)
 }
+
 function me(){
  const read=list.filter(t=>learning.read[t.id]).length;
  edPanel('个人中心','进度和笔记保存在当前浏览器。换设备前请导出学习记录。',`<div class="edActions"><a class="edBtn filled" href="#portfolio">打开学习档案 · 作品集</a><button class="edBtn" onclick="download()">导出学习记录</button><button class="edBtn" onclick="edOpen('theme')">外观设置</button></div><div class="edBox">${edList([
  ['portfolio','学习档案 · 作品集','路线进度、证据分组与下一步建议'],['start/'+zFirst().id,'零基础预备课',zCount()+' / '+zLessons.length+' 课已通过'],['unit/'+prevLesson().id,'继续学习 · '+prevLesson().row[0],read+' / '+list.length+' 节已读'],['tests','测验与复习',misses().length+' 道技术栈错题'],['start/review','预备课复习',zLessons.filter(t=>zWeak(t.id)).length+' 课有错题'],['studio','工程排错',swCount()+' / '+swIds.length*2+' 项通过'],['notes','技术笔记',state.notes.length+' 篇'],['map','应用场景与阶段项目','五条实践路线']])}</div>`)
 }
 function resources(){
- edPanel('资源中心','从官方资料开始，按教程完成工具安装和第一次验证。',`<div class="edActions"><a class="edBtn filled" href="#make">嘉立创 EDA、SolidWorks 与波特律动实操</a></div><h2>安装与练习</h2><div class="edBox">${edList([['start/print','安装 GCC 并运行 C 程序','Windows · MSYS2'],['electronics/setup','安装嘉立创 EDA','从首张原理图开始'],['stm32/cube','配置 STM32 开发环境','CubeMX 与 CubeIDE'],['electronics/boot','配置 ESP-IDF','乐鑫开发环境'],['stm32/uno','Arduino IDE','上传第一份草图']])}</div>
- ${cnHub()}<h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],cnLanguage(mcuSources[k])]))}</div><h2>项目资料</h2><div class="edBox">${edList([[repo,'课程源码与示例','GitHub · 公开仓库'],['road','学习路线图','九大学科知识树与任务清单'],['plan','目标路线向导','按目标或当前条件选路线'],['capstones','全栈作品中心','灯键板、移动机器人与机械臂']])}</div>
+ const bili=q=>'https://search.bilibili.com/all?keyword='+encodeURIComponent(q);
+ const creators=[
+  ['硬件茶谈','硬件茶谈','硬件与电子电路的可视化科普：把电流、器件和电源讲成图。','配合主课程第 3 章与数模电的电路、电源、器件部分看；看完回到电子实操留一次读数。'],
+  ['江协科技','江协科技 STM32','STM32 入门与工程创建的系统视频，适合对着配置步骤跟做。','卡在 CubeMX/工程创建时对照；看完按本站 STM32 课自己配一次脚并留证据。'],
+  ['野火 / 正点原子','野火 STM32 教程','成体系的 STM32 教程与开发板资料，适合需要长时间跟学时。','当作主线视频参考；本站路线只取“当前阶段”的几课，不必整季追完。'],
+  ['稚晖君','稚晖君 机器人','硬核项目与机器人系统演示，适合建立“项目可以做到什么程度”的想象。','当作项目灵感与系统视角；回到本站把 Capstone 阶段拆成可交付的小步。'],
+  ['立创开源硬件平台','立创开源硬件平台','真实开源硬件项目与 PCB 案例，适合看别人如何做板、选料与复刻。','与制作实操、硬件路线配合；先看再画，核对原理图、封装与 BOM。'],
+  ['工科男孙老师','工科男孙老师 嵌入式','嵌入式与 C 语言基础讲解，适合把预备课里的代码和指针弄明白。','当作预备课的补充讲解；看完一定回到本站小实验运行并写预测。'],
+  ['爱上半导体','爱上半导体','半导体、芯片与器件原理科普，适合建立器件直觉。','配合数模电的二极管、MOS、运放部分按需看，不替代自测与计算。']
+ ];
+ const extSites=[
+  ['CS50（哈佛）','英文公开课：计算思维与 C 语言，适合想补计算机基础的同学。','https://cs50.harvard.edu/x/','cs50.harvard.edu'],
+  ['Adafruit Learn','国外开源硬件教程：接线图、代码与故障排查清楚，适合电子实操对照。','https://learn.adafruit.com/','learn.adafruit.com'],
+  ['SparkFun Learn','电子基础与传感器教程，先修/材料/接线/排错的结构值得参考。','https://learn.sparkfun.com/','learn.sparkfun.com'],
+  ['roadmap.sh','用一张图看技能先后顺序，和本站“按起点看路线图”的思路相同。','https://roadmap.sh/','roadmap.sh']
+ ];
+ return edPanel('资源中心','先看地图选路线，再用官方手册与外部内容补卡点；外部内容只作补充，不替代本站的练习与证据。',`<div class="edActions"><a class="edBtn filled" href="#learn">先看学习地图</a><a class="edBtn" href="#plan">按目标选路线</a><a class="edBtn" href="#make">嘉立创 EDA、SolidWorks 与波特律动实操</a></div>
+ <h2>先看地图，再找资料</h2><div class="edBox">${edList([['learn','学习地图','四段旅程与全站模块：不知道从哪开始，先看这里'],['plan','按目标选路线','按你想做出的东西选 4 条路线'],['road','按起点看路线图','按已有基础定位缺口'],['portfolio','学习档案 · 作品集','看进度、证据与下一步']])}</div>
+ <h2>跟着谁学：B 站与外部课程</h2><p class="edDim">外部内容会更新、改名或下架；下面按“适合补哪一块”整理方向，链接是 B 站搜索而不是特定视频背书。先带着本站的一个具体卡点去看，看完回到本站动手与记录。</p>
+ <div class="edCreators">${creators.map(c=>'<article class="edCreator"><div class="edCreatorTop"><b>'+c[0]+'</b><a target="_blank" rel="noopener noreferrer" href="'+bili(c[1])+'">B 站搜索 ↗</a></div><p>'+c[2]+'</p><small>'+c[3]+'</small></article>').join('')}</div>
+ <div class="edExtNote"><b>用外部视频的三条原则：</b>① 先看路线/练习，带着一个卡点去找；② 只补一个点，看完回本站验证，写一句“我原来错在哪”；③ 不把“看过视频”当完成，也不把外站仿真写成实测。</div>
+ <h2>其他外部学习站</h2><div class="edExtSites">${extSites.map(s=>'<a class="edExtSite" target="_blank" rel="noopener noreferrer" href="'+s[2]+'"><b>'+s[0]+' ↗</b><span>'+s[1]+'</span><small>'+s[3]+'</small></a>').join('')}</div>
+ <h2>安装与练习</h2><div class="edBox">${edList([['start/print','安装 GCC 并运行 C 程序','Windows · MSYS2'],['electronics/setup','安装嘉立创 EDA','从首张原理图开始'],['stm32/cube','配置 STM32 开发环境','CubeMX 与 CubeIDE'],['electronics/boot','配置 ESP-IDF','乐鑫开发环境'],['stm32/uno','Arduino IDE','上传第一份草图']])}</div>
+ ${cnHub()}<h2>手册与配套教程</h2><div class="edBox">${edList(['board','ds','ref','hal','timer','jx','eda','quick','ide','mx'].map(k=>[mcuSources[k],mcuLabels[k],cnLanguage(mcuSources[k])]))}</div>
+ <h2>项目资料</h2><div class="edBox">${edList([[repo,'课程源码与示例','GitHub · 公开仓库'],['capstones','全栈作品中心','灯键板、移动机器人与机械臂'] ,['road','学习路线图','九大学科知识树与任务清单']])}</div>
  <h2>工具箱与反馈</h2><div class="edBox">${edList([['toolbox','工程师工具箱','七种工程计算与预测练习'],...archTools.map(t=>[t.url,t.name,t.tag]),['labs','实践中心','实验索引、验收契约与仿真入口'],['feedback','反馈与内容治理','报错、提问与贡献']])}</div>`)
 }
+
 function edRoad(){
  const i=routes[learning.path]?Number(learning.path):0;
  app.innerHTML=`<section class="edPanel rmPage">
@@ -246,7 +302,7 @@ function edMount(){
 function edNavigate(name){
  roadDispose();
  edClose();
- const section=({toolbox:'labs',make:'courses',pinout:'courses',path:'plan',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',analog:'courses',plan:'plan',road:'plan',inside:'labs',trace:'labs',loop:'plan',practice:'labs',map:'labs',quiz:'plan',studio:'labs',capstones:'labs',bench:'labs',drive:'labs',lab:'labs',test:'portfolio',tests:'portfolio',notes:'portfolio',me:'portfolio',portfolio:'portfolio',feedback:'resources',labs:'labs'})[name]||name;
+ const section=({learn:'learn',toolbox:'labs',make:'courses',pinout:'courses',path:'learn',guide:'courses',start:'courses',unit:'courses',stm32:'courses',electronics:'courses',analog:'courses',plan:'learn',road:'learn',inside:'labs',trace:'labs',loop:'learn',practice:'labs',map:'labs',quiz:'learn',studio:'labs',capstones:'capstones',bench:'labs',drive:'labs',lab:'labs',test:'portfolio',tests:'portfolio',notes:'portfolio',me:'portfolio',portfolio:'portfolio',feedback:'resources',labs:'labs'})[name]||name;
  document.querySelectorAll('#edHead a').forEach(a=>{
   const inFlyout=a.closest&&a.closest('.edFlyout');
   a.classList.toggle('edActive',!inFlyout&&a.hash==='#'+section);

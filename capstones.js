@@ -660,7 +660,7 @@ function archCapIndex(){
  const totalDeliverables=caps.reduce((n,c)=>n+((c.deliverables||[]).length),0);
  return '<section class="archCap-page archCap-index" id="archCapPage">'
   +'<header class="archCap-hero">'
-  +'<div class="archCap-heroTop"><p class="archCap-kicker">CAPSTONE · 作品主线</p>'+archCapQuick([['#plan','target','按目标选路线'],['#labs','flask','实践中心'],['#road','route','按起点看路线图'],['#portfolio','archive','学习档案']])+'</div>'
+  +'<div class="archCap-heroTop"><p class="archCap-kicker">CAPSTONE · 作品主线</p>'+archCapQuick([['#learn','map','学习地图'],['#plan','target','按目标选路线'],['#labs','flask','实践中心'],['#road','route','按起点看路线图'],['#portfolio','archive','学习档案']])+'</div>'
   +'<div class="archCap-heroGrid">'
   +'<div class="archCap-heroMain">'
   +'<h1>全栈作品中心 <span class="archCap-h1en">Capstone</span></h1>'
@@ -677,6 +677,13 @@ function archCapIndex(){
   +'</div>'
   +'</header>'
   +'<p class="archCap-order"><b>建议从哪开始：</b>没有项目经验，先做《灯键板全栈交付》；想练系统集成，做《移动机器人 · 视觉停车》；想做视觉与机械臂，做《机械臂 · 视觉抓取》。已有项目经历可以直接选后两条。</p>'
+  +'<section class="archCap-mini" aria-labelledby="archCapMiniTitle"><div class="archCap-miniHead"><div><p class="archCap-kicker">作品之前 · 先做小步</p><h2 id="archCapMiniTitle">5 个 30 分钟小作品</h2></div><p class="archCap-miniNote">第一次做作品，不必直接上大工程：这 5 个小练习都复用现有课程、实操和工具，不新增进度；做完再选一条 Capstone 主线。</p></div><div class="archCap-miniGrid">'+[
+   ['呼吸灯','让 LED 渐亮渐暗：先算频率与占空比，再改一个参数看亮度变化。',[['#electronics/pwm','电子实操 · PWM'],['#stm32/pwm','STM32 · PWM'],['#toolbox','工具箱 · PWM']]],
+   ['按键消抖','按一次只翻转一次：比较不消抖、软件延时和定时器采样。',[['#electronics/key','电子实操 · 按键'],['#analog/d5','数模电 · 触发器'],['#stm32/exti','STM32 · 外部中断']]],
+   ['串口回声','发什么回什么：先定波特率、帧格式与校验，再看一次抓包。',[['#electronics/uart','电子实操 · UART'],['#stm32/uart','STM32 · 串口'],['#analog/d9','数模电 · 串行接口']]],
+   ['轮速读数','手转轮子一圈，算清编码器计数与 RPM 的关系，再对照仿真。',[['#stm32/encoder','STM32 · 编码器'],['#electronics/speed','电子实操 · 轮速'],['#toolbox','工具箱 · 轮速']]],
+   ['视觉停车入门','先预测延迟对停车的影响，再只改一个参数，观察小车能否停准。',[['#bench','闭环仿真'],['#unit/1-5','主课程 · 让小车停在目标前'],['#map','应用场景 · 移动机器人']]]
+  ].map(([t,d,ls])=>'<article class="archCap-miniCard"><h3>'+archCapEsc(t)+'</h3><p>'+archCapEsc(d)+'</p><div class="archCap-miniLinks">'+ls.map(l=>'<a href="'+l[0]+'">'+archCapEsc(l[1])+' →</a>').join('')+'</div></article>').join('')+'</div><p class="archCap-miniFoot">每个小作品留一句预测、一次结果和一条边界就够了；它们不是额外项目，而是通往三条作品主线的热身。</p></section>'
   +'<section class="archCap-section" aria-labelledby="archCapListTitle">'
   +'<div class="archCap-sectionHead"><div><p class="archCap-kicker">三条主线</p><h2 id="archCapListTitle">挑一个作品，从第一项开始</h2></div><p class="archCap-sectionNote">没有实物也能完成能完成的部分；场景验收是自评记录，仿真与回放不能写成实测。</p></div>'
   +'<div class="archCap-grid">'+caps.map(archCapCard).join('')+'</div>'
@@ -708,7 +715,7 @@ function archCapDetail(raw){
  const delivHtml=deliverables.map(function(d,i){return '<li><span class="archCap-delivNum">'+archCapPad(i+1)+'</span><span>'+archCapEsc(d)+'</span></li>'}).join('');
  return '<section class="archCap-page archCap-detail archCap-tone--'+tone+'" id="archCapPage">'
   +'<header class="archCap-hero archCap-detailHero">'
-  +'<div class="archCap-heroTop"><a class="archCap-back" href="#capstones">'+archCapIcon('back')+'<span>全部 Capstone</span></a>'+archCapQuick([['#plan/'+goalId,'target','关联目标路线'],['#portfolio','archive','学习档案'],['#labs','flask','实践中心']])+'</div>'
+  +'<div class="archCap-heroTop"><a class="archCap-back" href="#capstones">'+archCapIcon('back')+'<span>全部 Capstone</span></a>'+archCapQuick([['#plan/'+goalId,'target','关联目标路线'],['#portfolio','archive','学习档案'],['#labs','flask','实践中心'],['#learn','map','学习地图']])+'</div>'
   +'<div class="archCap-heroGrid">'
   +'<div class="archCap-heroMain">'
   +'<p class="archCap-kicker">CAPSTONE · 作品 '+archCapPad(idx+1)+' / '+archCapPad(total)+'</p>'

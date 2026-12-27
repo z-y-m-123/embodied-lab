@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','learn.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -725,18 +725,34 @@ assert.equal(run('archEvidenceLevels.length'),4);
 const archBadRefs=run(`(()=>{const bad=[];const check=(where,raw)=>{const r=archRef(raw);if(!r.href||!r.label||r.label===raw.id||r.label===raw.kind)bad.push(where+':'+raw.kind+':'+raw.id)};archGoals.forEach(g=>g.stages.forEach((s,i)=>s.items.forEach(x=>check('goal:'+g.id+':'+i,x))));archCapstones.forEach(c=>(c.steps||[]).forEach((s,i)=>s.items.forEach(x=>check('cap:'+c.id+':'+i,x))));archCapstones.forEach(c=>(c.resources||[]).forEach((a,i)=>a.forEach(x=>check('capres:'+c.id+':'+i,x))));return bad})()`);
 assert.deepEqual([...archBadRefs],[],'every architecture reference resolves to an existing content label');
 const archHome=showRoute('home');
-for(const text of ['从这里开始','选择你的目标','全栈作品中心','学习档案','实践中心','探索学习方向','怎么用这座站','选目标或当前条件','做实验与作品','留下证据与下一步'])assert.ok(archHome.includes(text),text);
-for(const href of ['#plan','#capstones','#labs','#portfolio','#feedback'])assert.ok(archHome.includes('href="'+href+'"'),href);
-assert.equal(run('edLinks.map(x=>x[0]).join()'),'courses,road,labs,portfolio,resources');
+for(const text of ['先看学习地图','先对号入座','完全零基础','按起点定位缺口','按目标选一条路线','四段旅程','打地基','学主干','练专项','做作品','全栈作品中心','学习档案','实践中心','探索学习方向','工程师工具箱','反馈与纠错'])assert.ok(archHome.includes(text),text);
+for(const href of ['#learn','#plan','#capstones','#labs','#portfolio','#feedback','#start','#analog','#road','#courses','#toolbox'])assert.ok(archHome.includes('href="'+href+'"'),href);
+assert.equal(run('edLinks.map(x=>x[0]).join()'),'learn,courses,labs,capstones,portfolio,resources');
 run('edHeader()');
 const navHead=element('#edHead').innerHTML;
 assert.ok(navHead.includes('edFlyout--routes'),'learning route dropdown rendered');
-for(const t of ['按目标选路线','按起点看路线图'])assert.ok(navHead.includes(t),'route menu '+t);
+for(const t of ['学习地图','按目标选路线','按起点看路线图'])assert.ok(navHead.includes(t),'map menu '+t);
 const routeMenu=(navHead.match(/<div class="edFlyout edFlyout--routes">([\s\S]*?)<\/div><\/div>/)||[])[1]||'';
-assert.equal((routeMenu.match(/href="#/g)||[]).length,2,'learning route menu keeps exactly two entries');
+assert.equal((routeMenu.match(/href="#/g)||[]).length,3,'map menu holds the map plus two route views');
+assert.ok(routeMenu.includes('href="#learn"')&&routeMenu.includes('href="#plan"')&&routeMenu.includes('href="#road"'),'map menu entries');
 assert.ok(!routeMenu.includes('href="#path"')&&!routeMenu.includes('href="#map"'),'path/map are no longer learning-route menu entries');
-assert.ok(navHead.includes('href="#plan"'),'route menu points to target plan');
+assert.ok(navHead.includes('href="#learn"'),'map is the top-level learning entry');
+assert.ok(navHead.includes('href="#capstones"'),'capstones is now a top-level entry');
 assert.match(navHead,/class="edAccount"[^>]*href="#portfolio"/,'account icon goes to portfolio');
+// Learning map: one canonical overview of the four-stage journey, module map, routes and FAQ.
+const learnPage=showRoute('learn');
+for(const text of ['先看全貌','再选一条路','你是哪一种','四段旅程','全站地图','推荐走法','本周一练','五条学习原则','常见问题','跟着谁学','预备课','数模电基础','STM32 实验','电子实操','制作实操','五级排错','应用场景','工程师工具箱','全栈作品中心','学习档案','资源中心','零基础实践主线'])assert.ok(learnPage.includes(text),'learn:'+text);
+for(const href of ['#start','#analog','#courses','#plan','#road','#path','#tests','#notes','#labs','#electronics','#stm32','#make','#studio','#map','#toolbox','#capstones','#portfolio','#resources','#feedback','#plan/robot','#plan/firmware','#plan/embodied','#plan/hardware'])assert.ok(learnPage.includes('href="'+href+'"'),'learn link '+href);
+assert.ok(learnPage.includes('id="learn-stages"')&&learnPage.includes('id="learn-map"')&&learnPage.includes('id="learn-routes"')&&learnPage.includes('id="learn-weekly"')&&learnPage.includes('id="learn-faq"'),'learn anchors');
+assert.ok(learnPage.includes('本周挑战')&&learnPage.includes('边界：'),'weekly challenge has a boundary');
+assert.ok(run("edResults('学习地图')").includes('#learn'),'search finds learning map');
+for(const name of ['plan','road','path','courses','capstones','labs','toolbox','portfolio','resources'])run("edNavigate('"+name+"')");
+const coursesNew=showRoute('courses');
+for(const text of ['先看学习地图','基础与专项入口','零基础预备课','数模电基础','STM32 实验','电子实操','制作实操','工程师工具箱','九大学科 · 按方向查阅','基础','硬件与系统','机器人与智能','技术栈总目录'])assert.ok(coursesNew.includes(text),'courses:'+text);
+const resourcesNew=showRoute('resources');
+for(const text of ['先看学习地图','跟着谁学','硬件茶谈','江协科技','稚晖君','立创开源硬件平台','爱上半导体','用外部视频的三条原则','CS50','Adafruit Learn','SparkFun Learn','roadmap.sh'])assert.ok(resourcesNew.includes(text),'resources:'+text);
+assert.ok(resourcesNew.includes('search.bilibili.com')&&resourcesNew.includes('target="_blank"'),'external links open in new tab');
+
 for(const [path,marker] of [['plan','选一个目标'],['plan/robot','零基础 → 机器人全栈'],['plan/firmware','嵌入式软件 / 固件'],['plan/embodied','机器人系统集成 / 具身智能'],['plan/hardware','硬件设计与装配'],['plan/no-such-goal','选一个目标'],['capstones','全栈作品中心'],['capstones/light-board','灯键板全栈交付'],['capstones/rover-parking','移动机器人 · 视觉停车'],['capstones/arm-grasp','机械臂 · 视觉抓取'],['capstones/no-such-capstone','全栈作品中心'],['portfolio','学习档案 · 作品集'],['feedback','反馈与内容治理']]){
  const page=showRoute(path); assert.ok(page.includes(marker),path+':'+marker); assert.ok(page.length>500,path);
 }
@@ -751,6 +767,7 @@ for(const c of ['light-board','rover-parking','arm-grasp']){
 }
 const capIndex2=showRoute('capstones');
 assert.ok(capIndex2.includes('archCap-order')&&capIndex2.includes('建议从哪开始'),'capstone order guidance');
+assert.ok(capIndex2.includes('archCap-mini')&&capIndex2.includes('5 个 30 分钟小作品')&&capIndex2.includes('呼吸灯')&&capIndex2.includes('视觉停车入门'),'capstone warm-up mini projects');
 const capLight2=showRoute('capstones/light-board');
 assert.ok(capLight2.includes('archCap-origin')&&capLight2.includes('作品从哪来')&&capLight2.includes('href="#make"')&&capLight2.includes('href="#studio"'),'capstone provenance links');
 assert.ok(showRoute('capstones/rover-parking').includes('href="#map"'),'rover capstone links to scenario');

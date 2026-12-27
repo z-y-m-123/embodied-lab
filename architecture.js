@@ -199,5 +199,5 @@ function archAllGoalViews(){return archGoals.map(archGoalView)}
 function archAllCapstoneViews(){return archCapstones.map(archCapstoneView)}
 function archRouteTabs(active){
  const tabs=[['plan','按目标选路线','4 条目标路线 · 按想做出的东西'],['road','按起点看路线图','3 条经验路线 · 学科全景 · 路线图']];
- return '<nav class="archRouteTabs" aria-label="学习路线视角"><span class="archRouteTabsLabel">学习路线</span>'+tabs.map(([id,label,note])=>'<a class="archRouteTab'+(active===id?' is-on':'')+'" href="#'+id+'"'+(active===id?' aria-current="page"':'')+'><b>'+label+'</b><small>'+note+'</small></a>').join('')+'</nav>';
+ return '<nav class="archRouteTabs" aria-label="学习路线视角"><span class="archRouteTabsLabel">学习路线</span>'+tabs.map(([id,label,note])=>'<a class="archRouteTab'+(active===id?' is-on':'')+'" href="#'+id+'"'+(active===id?' aria-current="page"':'')+'><b>'+label+'</b><small>'+note+'</small></a>').join('')+'<a class="archRouteMapLink" href="#learn">← 回学习地图</a></nav>';
 }

@@ -731,6 +731,7 @@ function archPortfolioPage(){
     +'<p class="archPortfolio-lead">把散在各模块的进度收成一页：路线走到哪、做过哪些实践、证据到哪一级。只聚合本机 <code>joint-lab.v1</code> 记录，不是平台认证；换设备或清浏览器前请先导出。</p>'
     +'<div class="archPortfolio-actions" role="group" aria-label="档案操作">'
     +'<a class="edBtn filled" href="'+contHref+'" title="'+archPortfolioEsc(contTip)+'">'+contLabel+'</a>'
+    +'<a class="edBtn" href="#learn">学习地图</a>'
     +'<a class="edBtn" href="#plan">选择目标</a>'
     +'<a class="edBtn" href="#labs">实践中心</a>'
     +'<button type="button" class="edBtn" onclick="download()">导出学习记录</button>'
