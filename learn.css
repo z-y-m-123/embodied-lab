@@ -345,3 +345,73 @@
 @media(prefers-reduced-motion:reduce){
  .learn-btn,.learn-entry,.edSpecial,.homeTools a{transition:none}
 }
+
+/* ---------- 2026-12 学习路线改版：首页主课卡片、本站三件事、资料主课清单 ---------- */
+.homeTracks{margin-top:26px}
+.homeTrackGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.homeTrack{--tone:var(--learnBlue);display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:16px 17px 13px;border:1px solid var(--rim);border-radius:17px;background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 7%,var(--surface)),var(--surface) 58%);color:var(--type);text-decoration:none;box-shadow:0 4px 16px #16305a06;transition:border-color .16s,box-shadow .16s,transform .16s}
+.homeTrack:hover{border-color:var(--link);box-shadow:0 10px 26px #16305a0e;transform:translateY(-2px)}
+.homeTrack--blue{--tone:#2563eb}.homeTrack--teal{--tone:#0f8a78}.homeTrack--violet{--tone:#7c3aed}.homeTrack--amber{--tone:#b45309}
+:root[data-dark=yes] .homeTrack--blue{--tone:#8bb8ff}:root[data-dark=yes] .homeTrack--teal{--tone:#63e2bd}:root[data-dark=yes] .homeTrack--violet{--tone:#c4a5ff}:root[data-dark=yes] .homeTrack--amber{--tone:#f3c26b}
+.homeTrackTag{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--tone) 12%,var(--surface));color:color-mix(in srgb,var(--tone) 82%,var(--type));font-size:.7rem;font-weight:650;line-height:1.7}
+.homeTrack h3{margin:2px 0 0;font-size:1.12rem;font-weight:750;line-height:1.4;color:var(--type)}
+.homeTrack>p{margin:0;color:var(--quiet);font-size:.84rem;line-height:1.65}
+.homeTrackMain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:4px!important}
+.homeTrackMain b{flex:none;margin-right:2px;color:var(--quiet);font-size:.7rem;font-weight:650}
+.homeTrackMain span{padding:1px 7px;border:1px solid var(--rim);border-radius:6px;background:var(--surface);color:var(--type);font-size:.72rem;line-height:1.65}
+.homeTrackGo{margin-top:5px;color:var(--link);font-size:.82rem;font-weight:650}
+.homeRole{margin-top:30px}
+.homeRoleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.homeRoleCard{min-width:0;padding:15px 15px 13px;border:1px solid var(--rim);border-radius:15px;background:var(--surface)}
+.homeRoleCard>span{display:grid;place-items:center;width:27px;height:27px;margin-bottom:6px;border-radius:8px;background:var(--soft);color:var(--link);font:700 .64rem/1 ui-monospace,Consolas,monospace}
+.homeRoleCard>b{display:block;margin-bottom:2px;font-size:.94rem;font-weight:700;color:var(--type)}
+.homeRoleCard p{margin:0 0 7px;color:var(--quiet);font-size:.82rem;line-height:1.75}
+.homeRoleCard a{margin-right:8px;color:var(--link);font-size:.78rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.homeRoleCard a:hover{text-decoration:underline}
+.homeWhy{margin-top:26px}
+.homeWhyBox{padding:19px 22px;border:1px solid var(--rim);border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--learnBlue) 6%,var(--surface)),var(--surface) 65%)}
+.homeWhyKicker{margin:0 0 3px;color:var(--link);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.homeWhy h3{margin:0 0 5px;font-size:1.12rem;font-weight:750;line-height:1.4;color:var(--type)}
+.homeWhy p{margin:0 0 9px;max-width:60em;color:var(--quiet);font-size:.84rem;line-height:1.8}
+.homeWhy p b{color:var(--type);font-weight:650}
+.homeWhyActions{display:flex;flex-wrap:wrap;gap:6px}
+.homeWhyActions .pathBtn{background:var(--surface)}
+.archLegacyNote{margin:12px 0 16px;padding:9px 13px;border:1px dashed var(--rim);border-radius:11px;background:var(--soft);color:var(--quiet);font-size:.8rem;line-height:1.75}
+.archLegacyNote a{color:var(--link);font-weight:650}
+
+/* 资料中心：主课清单 + 开源社区 */
+.resTracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:8px 0 12px}
+.resTrack{--tone:var(--learnBlue);min-width:0;padding:14px 15px 10px;border:1px solid var(--rim);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 5%,var(--surface)),var(--surface) 55%)}
+.resTrack--blue{--tone:#2563eb}.resTrack--teal{--tone:#0f8a78}.resTrack--violet{--tone:#7c3aed}.resTrack--amber{--tone:#b45309}
+:root[data-dark=yes] .resTrack--blue{--tone:#8bb8ff}:root[data-dark=yes] .resTrack--teal{--tone:#63e2bd}:root[data-dark=yes] .resTrack--violet{--tone:#c4a5ff}:root[data-dark=yes] .resTrack--amber{--tone:#f3c26b}
+.resTrackHead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding-bottom:7px;border-bottom:1px dashed var(--rim);margin-bottom:2px}
+.resTrackNum{color:var(--quiet);font:650 .7rem/1.5 ui-monospace,Consolas,monospace}
+.resTrackHead h3{margin:0;font-size:1rem;font-weight:750;line-height:1.45}
+.resTrackHead h3 a{color:var(--type);text-decoration:none}
+.resTrackHead h3 a:hover{color:var(--link)}
+.resTrackHead small{margin-left:auto;color:var(--quiet);font-size:.7rem}
+.resCourseList{list-style:none;margin:0;padding:0}
+.resCourseList li{border-bottom:1px solid color-mix(in srgb,var(--rim) 55%,transparent)}
+.resCourseList li:last-child{border-bottom:0}
+.resCourse{display:block;padding:7px 0;color:var(--type);text-decoration:none}
+.resCourse:hover b{color:var(--link)}
+.resCourse b{display:block;font-size:.86rem;font-weight:700;line-height:1.55}
+.resCourse b span{color:var(--link);font-size:.78em}
+.resCourse>span{display:block;color:var(--quiet);font-size:.71rem;line-height:1.6}
+.resCourse small{display:block;color:var(--quiet);font-size:.76rem;line-height:1.65}
+.resSites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 12px}
+.resSite{display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 13px;border:1px solid var(--rim);border-radius:12px;background:var(--surface);color:var(--type);text-decoration:none}
+.resSite:hover{border-color:var(--link);filter:none}
+.resSite b{font-size:.86rem;font-weight:700}
+.resSite span{color:var(--quiet);font-size:.78rem;line-height:1.65}
+.resSite small{color:var(--quiet);font-size:.69rem;opacity:.8}
+
+@media(max-width:980px){
+ .homeRoleGrid{grid-template-columns:1fr}
+ .resTracks{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .homeTrackGrid{grid-template-columns:1fr}
+ .resSites{grid-template-columns:1fr}
+ .homeWhyBox{padding:16px 15px}
+}

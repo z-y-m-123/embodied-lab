@@ -860,7 +860,7 @@ function archPracticeExtra(){
   +'</header>'
   +'<nav class="archPractice-toc" aria-label="实践中心本页目录"><span class="archPractice-tocLabel">本页目录</span>'+[
     ['archPracticeHowto','怎么用'],['archPracticeIndex','实验索引'],['archPracticeContracts','验收契约'],['archPracticeExamples','验收示例'],['archPracticeTools','外部仿真'],['archPracticeTasks','外站任务'],['archPracticeLegend','证据等级'],['archPracticeOld','互动实验']
-  ].map(([id,label])=>'<button type="button" class="archPractice-tocLink" onclick="archPracticeJump(\''+id+'\')">'+label+'</button>').join('')+'<a class="archPractice-tocLink" href="#learn">学习地图 ↗</a><a class="archPractice-tocLink archPractice-tocLink--out" href="#analog">先补数模电基础 ↗</a></nav>'
+  ].map(([id,label])=>'<button type="button" class="archPractice-tocLink" onclick="archPracticeJump(\''+id+'\')">'+label+'</button>').join('')+'<a class="archPractice-tocLink" href="#plan">学习路线 ↗</a><a class="archPractice-tocLink archPractice-tocLink--out" href="#analog">先补数模电基础 ↗</a></nav>'
   +archPracticeHowtoHTML()
   +'<section class="archPractice-sec" id="archPracticeIndex" aria-labelledby="archPracticeIndexTitle">'
    +'<div class="archPractice-secHead"><div><div class="archPractice-eyebrow">实验索引 / 案例墙</div><h2 id="archPracticeIndexTitle">找一个现在就能做的实验</h2></div>'

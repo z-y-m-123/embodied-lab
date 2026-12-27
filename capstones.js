@@ -660,7 +660,7 @@ function archCapIndex(){
  const totalDeliverables=caps.reduce((n,c)=>n+((c.deliverables||[]).length),0);
  return '<section class="archCap-page archCap-index" id="archCapPage">'
   +'<header class="archCap-hero">'
-  +'<div class="archCap-heroTop"><p class="archCap-kicker">CAPSTONE · 作品主线</p>'+archCapQuick([['#learn','map','学习地图'],['#plan','target','按目标选路线'],['#labs','flask','实践中心'],['#road','route','按起点看路线图'],['#portfolio','archive','学习档案']])+'</div>'
+  +'<div class="archCap-heroTop"><p class="archCap-kicker">CAPSTONE · 作品主线</p>'+archCapQuick([['#resources','map','主课清单'],['#plan','target','按目标选路线'],['#labs','flask','实践中心'],['#road','route','按起点看路线图'],['#portfolio','archive','学习档案']])+'</div>'
   +'<div class="archCap-heroGrid">'
   +'<div class="archCap-heroMain">'
   +'<h1>全栈作品中心 <span class="archCap-h1en">Capstone</span></h1>'
@@ -715,7 +715,7 @@ function archCapDetail(raw){
  const delivHtml=deliverables.map(function(d,i){return '<li><span class="archCap-delivNum">'+archCapPad(i+1)+'</span><span>'+archCapEsc(d)+'</span></li>'}).join('');
  return '<section class="archCap-page archCap-detail archCap-tone--'+tone+'" id="archCapPage">'
   +'<header class="archCap-hero archCap-detailHero">'
-  +'<div class="archCap-heroTop"><a class="archCap-back" href="#capstones">'+archCapIcon('back')+'<span>全部 Capstone</span></a>'+archCapQuick([['#plan/'+goalId,'target','关联目标路线'],['#portfolio','archive','学习档案'],['#labs','flask','实践中心'],['#learn','map','学习地图']])+'</div>'
+  +'<div class="archCap-heroTop"><a class="archCap-back" href="#capstones">'+archCapIcon('back')+'<span>全部 Capstone</span></a>'+archCapQuick([['#plan/'+goalId,'target','关联目标路线'],['#portfolio','archive','学习档案'],['#labs','flask','实践中心'],['#resources','map','主课清单']])+'</div>'
   +'<div class="archCap-heroGrid">'
   +'<div class="archCap-heroMain">'
   +'<p class="archCap-kicker">CAPSTONE · 作品 '+archCapPad(idx+1)+' / '+archCapPad(total)+'</p>'
