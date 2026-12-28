@@ -230,6 +230,6 @@ function archPlanDetail(track){
 function archPlanPage(param){
  const id=String(param==null?'':param).replace(/^\/+|\/+$/g,'');
  const html=!id?archPlanOverview():(archPlanById(id)?archPlanDetail(archPlanById(id)):archPlanOverview());
- try{if(typeof app!=='undefined'&&app)app.innerHTML=html}catch(e){}
+ try{if(typeof app!=='undefined'&&app)app.innerHTML=html+sysEntry()}catch(e){}
  return html;
 }

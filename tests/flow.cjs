@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-course.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -331,7 +331,7 @@ assert.equal(new Set(areas.map(a=>a[0])).size,9);
 const showRoute=path=>{
  run("location.hash="+JSON.stringify('#'+path)+";render()");
  const markup=element('#app').innerHTML;
- assert.doesNotMatch(markup,/undefined|\[object Object\]/,path);
+ assert.doesNotMatch(markup.replaceAll('undefined reference','未定义引用'),/undefined|\[object Object\]/,path);
  return markup;
 };
 const homePage=showRoute('home');
@@ -1026,3 +1026,85 @@ assert.match(stepAfter.notes[0].body,/网页事件模型（未实测）/);
 run('download()');
 exported.text().then(md=>assert.ok(md.includes('单步调试 · GPIO')));
 console.log('OK: four step debuggers, eight scenarios, all states, graphics, search, deep links, notes and unchanged scores');
+
+// System labs: every individual model, endpoint, deep link, UI, source and note compatibility.
+const sysBefore=saved;
+const sysIds=run('sysLessons.map(l=>l.id)');
+assert.equal(sysIds.length,48);
+assert.equal(new Set(sysIds).size,sysIds.length);
+assert.equal(run('sysLessons.every(l=>sysOrder[l.group].split(" ").includes(l.id))'),true);
+assert.match(showRoute('system'),/48 个独立实验/);
+assert.match(showRoute('system/sources'),/官方中文/);
+assert.match(showRoute('system/toString'),/系统课程实验册/);
+for(const g of run('sysGroups.map(g=>g[0])'))assert.match(showRoute('system/'+g),/实验序列/);
+for(const id of sysIds){
+ const quoted=JSON.stringify(id),l=run('sysById['+quoted+']');
+ const page=showRoute('system/'+id);
+ assert.match(page,/先理解原理/);assert.match(page,/验收标准/);assert.match(page,/理解自测/);assert.match(page,/代码或命令/);
+ assert.match(element('#sysResult').innerHTML,/sysGraphic/);
+ assert.ok(run('edResults('+JSON.stringify(l.title)+')').includes('#system/'+id),id);
+ assert.ok(l.refs.every(k=>run('Object.hasOwn(sysRefs,'+JSON.stringify(k)+')')),id);
+ assert.equal(run('sysCompute('+quoted+',[])'),null);
+ // All min / default / max corner combinations, including 0 and faults.
+ for(let mask=0;mask<(1<<l.fields.length);mask++){
+  let v=l.fields.map((f,j)=>mask&(1<<j)?f.max:f.min);
+  const r=run('sysCompute('+quoted+','+JSON.stringify(v)+')');
+  assert.ok(r&&r.rows.length&&r.flow.length,id);
+  assert.ok(r.rows.every(row=>typeof row[1]!=='number'||Number.isFinite(row[1])),id);
+  assert.ok(!/NaN|Infinity/.test(JSON.stringify(r.visual)),id);
+  v.forEach((x,j)=>run('sysChange('+j+','+x+')'));
+  assert.match(element('#sysResult').innerHTML,/sysGraphic/);
+ }
+ run('sysReset();sysAnswer('+l.quiz[2]+')');
+ assert.match(element('#sysAnswer').textContent,/正确/);
+}
+assert.equal(saved,sysBefore);
+const model=(id,v)=>run('sysCompute('+JSON.stringify(id)+','+JSON.stringify(v)+')');
+assert.equal(model('integer',[250,10]).rows[1][1],4);
+assert.equal(model('pointer',[2,3]).rows[1][1],6);
+assert.equal(model('ring',[3,1]).rows[2][1],9);
+assert.equal(model('struct',[0,4]).rows[1][1],12);
+assert.equal(model('struct',[1,4]).rows[1][1],8);
+assert.equal(model('qos',[0,1]).rows[2][1],'否');
+assert.equal(model('qos',[1,0]).rows[2][1],'是');
+assert.equal(model('tf',[90,2]).rows[1][1],4);
+assert.equal(model('ik',[2.5,0]).rows[1][1],'超出工作空间');
+assert.equal(model('fk',[30,60]).rows[2][1],1.5);
+assert.equal(model('trajectory',[2,1]).rows[1][1],3);
+assert.equal(model('grid',[3,3]).rows[0][1],12);
+assert.equal(model('camera',[.2,1]).rows[0][1],440);
+assert.equal(model('iou',[25,.5]).rows[1][1],.6);
+assert.equal(model('metrics',[80,20]).rows[2][1],.8);
+assert.equal(model('policy',[50,100]).rows[1][1],35);
+assert.match(showRoute('labs'),/#system/);
+assert.match(showRoute('resources'),/#system\/sources/);
+assert.match(showRoute('courses/robot'),/#system\/robot/);
+assert.match(showRoute('stepper/rtos'),/FreeRTOS · 任务调度中文页/);
+showRoute('system/ik');
+element('#sysPrediction').value='不可达目标应被拒绝';
+run('sysChange(0,2.5);sysChange(1,0);sysSave()');
+const sysAfter=JSON.parse(saved),oldSys=JSON.parse(sysBefore);
+assert.deepEqual(sysAfter.course,oldSys.course);
+assert.deepEqual(sysAfter.iaV1,oldSys.iaV1);
+assert.deepEqual(sysAfter.notes.slice(1),oldSys.notes);
+assert.match(sysAfter.notes[0].body,/非硬件实测/);
+assert.match(sysAfter.notes[0].body,/超出工作空间/);
+run('download()');
+exported.text().then(md=>assert.ok(md.includes('系统实验 · 逆运动学')));
+
+// Execute every standalone Python/C lesson snippet (not ROS/board/shell instructions).
+const os=require('node:os'),tmpSys=fs.mkdtempSync(path.join(os.tmpdir(),'system-snippets-'));
+let pyCount=0,cCount=0;
+try{
+ for(const l of run('sysLessons')){
+  if(l.code.startsWith('#include')){
+   const src=path.join(tmpSys,l.id+'.c'),exe=path.join(tmpSys,l.id);fs.writeFileSync(src,l.code);
+   execFileSync('cc',['-std=c11','-Wall','-Wextra','-Werror',src,'-o',exe],{timeout:5000});
+   execFileSync(exe,[],{timeout:5000});cCount++;
+  }else if(!['git','process','permissions','pipe','build','cross','boot','device','network','pubsub','qos','tf','service','params','urdf','bag'].includes(l.id)){
+   execFileSync('python3',['-c',l.code],{timeout:5000});pyCount++;
+  }
+ }
+}finally{fs.rmSync(tmpSys,{recursive:true,force:true})}
+assert.ok(pyCount>=25&&cCount>=4);
+console.log('OK: '+sysIds.length+' system labs, render and all corners, source index, stable old scores and notes, executed '+pyCount+' Python and '+cCount+' C snippets');

@@ -82,3 +82,7 @@ cc -std=c11 -Wall -Wextra -Werror examples/led_queue.c -o /tmp/led_queue
 ## 代码单步调试台（#stepper）
 
 `stepper.js` / `stepper.css` 独立事件轨迹。四个稳定案例 ID（gpio、exti、dma、rtos）不属于旧题库。纯函数 `stepTrace(id,variant)` 输出快照，`stepGraphic` 与状态表均由同一事件渲染。实际时序与完整初始化在模型之外。新增案例要同步更新搜索、相关课程、回归与 README；仅显式笔记保存写入原存储。
+
+## 系统课程实验册（#system）
+
+`system-data.js` 是课程与模型数据；`system-course.js` / `system-course.css` 是渲染、图形、交互、搜索和笔记。稳定独立 ID：`sysL(group,id,...)`；`sysOrder` 明确组内先修顺序，新增必须同步顺序、覆盖说明与测试。模型的数值表、曲线、图示使用同一个纯函数计算，校验单位和边界；参考资料在 `sysRefs` 中集中维护，并标注官方中文/上游翻译、英文原文、社区教程。旧题库及完成状态不变；只在显式保存时追加现有笔记，注明网页模型非实测。新增图形使用现有渲染 schema 或增加可测试类型。示例区区分可独立执行的代码与需要 ROS、板卡、IDE 的指令。

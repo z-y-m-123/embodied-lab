@@ -1,0 +1,47 @@
+.sysCourse{max-width:1080px;margin:0 auto;padding:clamp(14px,3vw,28px);line-height:1.65}
+.sysCourse h1{font-size:clamp(1.65rem,3.5vw,2.3rem);letter-spacing:-.025em;margin:14px 0 8px}
+.sysCourse h2{font-size:1.18rem;margin:27px 0 9px}
+.sysCourse p{margin:7px 0 12px}
+.sysCourse small,.sysCourse .sysPre{opacity:.82}
+.sysEntry{border:1px solid #94a3b86b;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 0}
+.sysEntry h2{margin:0;font-size:1.1rem}.sysEntry p{margin:4px 0}
+.sysEntryActions,.sysNext,.sysChoices{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.sysGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.sysGroups article{border:1px solid #94a3b86b;border-radius:12px;padding:14px}
+.sysGroups h2{margin:0 0 8px}
+.sysSequence{border-left:3px solid #0f766e;padding:4px 10px;font-size:.94rem}
+.sysOutline{padding-left:25px}.sysOutline li{padding:12px 4px;border-bottom:1px solid #94a3b850}
+.sysOutline li>div{display:inline-flex;flex-direction:column;max-width:75%;vertical-align:middle}.sysOutline li>a{float:right}
+.sysLocalNav{margin:10px 0;border:1px solid #94a3b85c;padding:10px;border-radius:8px}
+.sysLocalNav summary,.sysTrace summary{cursor:pointer;font-weight:600}
+.sysWorkbench{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(0,1.45fr);gap:16px;align-items:start}
+.sysInputs,#sysResult{min-width:0;border:1px solid #94a3b86b;border-radius:12px;padding:14px}
+.sysInputs label{display:block;margin-bottom:17px;font-weight:600}
+.sysInputs input[type=range]{display:block;width:100%;margin:7px 0;accent-color:#0f766e}
+.sysInputs output{font-family:ui-monospace,monospace;color:inherit;background:#0f766e22;border-radius:5px;padding:2px 6px}
+.sysInputs small{font-weight:normal;display:block}
+.sysInputs textarea{box-sizing:border-box;width:100%;min-height:80px;padding:8px}
+.sysMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+.sysMetrics>div{border:1px solid #94a3b850;border-radius:9px;padding:9px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.sysMetrics strong{font-size:1.12rem;font-family:ui-monospace,monospace;line-height:1.35}
+.sysMetrics span{font-size:.8rem;opacity:.8}
+.sysGraphic{border:1px solid #94a3b850;border-radius:9px;margin:13px 0;padding:8px;overflow:hidden}
+.sysGraphic svg{max-width:100%;display:block;width:100%;height:auto;max-height:320px}
+.sysLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;justify-content:center}
+.sysLegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.sysCells{display:flex;flex-wrap:wrap;gap:5px}
+.sysCells>div{display:flex;flex-direction:column;align-items:center;border:1px solid #94a3b870;border-radius:5px;padding:5px;min-width:29px}
+.sysHighlight{background:#fef3c7;color:#713f12}
+.sysBars>div{display:grid;grid-template-columns:minmax(60px,1fr) minmax(60px,1.4fr) auto;gap:6px;align-items:center;margin:9px 0;font-size:.85rem}
+.sysBar{height:10px;background:#94a3b834;border-radius:6px;overflow:hidden}.sysBar i{display:block;height:100%;background:#0f766e;border-radius:6px}
+.sysGrid{display:grid;gap:3px;max-width:290px;margin:auto}
+.sysTile{aspect-ratio:1;display:grid;place-items:center;border:1px solid #94a3b850;border-radius:2px;color:#123}
+.sysTile-wall{background:#475569;color:#fff}.sysTile-path{background:#84ccae}.sysTile-seen{background:#cbe0fc}
+.sysTile-S,.sysTile-G{background:#0f766e;color:white}
+.sysTrace ol{margin:5px 0;max-height:180px;overflow:auto;padding-left:27px;font-size:.88rem}
+.sysCodeHead{display:flex;gap:12px;align-items:center}.sysCode{background:#172335;color:#edf5ff;padding:13px;border-radius:9px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.sysCode code{color:inherit;background:none;font-size:.88rem}
+.sysCheck{border-left:3px solid #0f766e;padding:10px 14px;background:#0f766e0b}
+.sysRefs{padding-left:22px}.sysRefs li{margin:7px 0}.sysRefs span{display:block;font-size:.82rem;opacity:.8}
+.sysNext{justify-content:space-between;border-top:1px solid #94a3b85c;padding-top:15px}
+@media(max-width:700px){.sysGroups,.sysWorkbench{grid-template-columns:1fr}.sysOutline li>div{max-width:65%}.sysCourse{padding:12px}.sysGraphic svg{max-height:290px}}
