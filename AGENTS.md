@@ -78,3 +78,7 @@ python3 examples/f103_replay.py
 cc -std=c11 -Wall -Wextra -Werror examples/led_queue.c -o /tmp/led_queue
 /tmp/led_queue
 ```
+
+## 代码单步调试台（#stepper）
+
+`stepper.js` / `stepper.css` 独立事件轨迹。四个稳定案例 ID（gpio、exti、dma、rtos）不属于旧题库。纯函数 `stepTrace(id,variant)` 输出快照，`stepGraphic` 与状态表均由同一事件渲染。实际时序与完整初始化在模型之外。新增案例要同步更新搜索、相关课程、回归与 README；仅显式笔记保存写入原存储。

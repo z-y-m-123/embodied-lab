@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -982,3 +982,47 @@ assert.deepEqual(tbAfter.notes.slice(1),tbOld.notes);
 run('download()');
 exported.text().then(md=>assert.ok(md.includes('工程工具箱 · TIM 定时器 PWM 参数')));
 console.log('OK: seven engineering calculators, numeric boundaries, search, related routes, notes, no course mutation');
+
+// Step debugger is an illustrative event model, not a second course tracker.
+const stepSaved=saved;
+assert.match(showRoute('stepper'),/代码单步调试台/);
+for(const id of run('Object.keys(stepCases)')){
+ assert.match(showRoute('stepper/'+id),/CubeIDE 验证/);
+ assert.match(element('#stepView').innerHTML,/当前状态/);
+ const title=run('stepCases['+JSON.stringify(id)+'].name');
+ assert.ok(run('edResults('+JSON.stringify(title)+')').includes('#stepper/'+id));
+ for(const variant of [0,1]){
+  run('stepVariant('+JSON.stringify(variant)+')');
+  const trace=run('stepCurrent.trace');
+  assert.ok(trace.length>=5);
+  for(let i=0;i<trace.length;i++){run('stepMove('+i+')');assert.match(element('#stepView').innerHTML,/stepDiagram/);}
+  run('stepMove(-1)');assert.equal(run('stepCurrent.index'),trace.length-1);
+  run('stepMove(0)');assert.equal(run('stepCurrent.index'),0);
+ }
+}
+assert.equal(saved,stepSaved);
+assert.equal(run("stepTrace('gpio',1).at(-1).state.ODR"),'0x00000002');
+assert.equal(run("stepTrace('gpio',0)[3].state.LED"),'亮');
+assert.equal(run("stepTrace('exti',0).at(-1).state.hits"),1);
+assert.equal(run("stepTrace('exti',1).at(-1).state.hits"),2);
+assert.equal(run("stepTrace('dma',0).filter(e=>e.actor==='外设 → DMA')[3].state.CNDTR"),4);
+assert.equal(run("stepTrace('dma',1).at(-1).state.覆盖风险"),2);
+assert.equal(run("stepTrace('rtos',0).at(-1).state.日志累计"),'6 ms');
+assert.equal(run("stepTrace('rtos',1).at(-1).state.日志累计"),'0 ms');
+assert.match(showRoute('labs'),/#stepper/);
+assert.match(showRoute('resources'),/#stepper/);
+assert.match(showRoute('stm32/blink'),/#stepper\/gpio/);
+assert.match(showRoute('stm32/irq'),/#stepper\/exti/);
+assert.match(showRoute('stm32/dma'),/#stepper\/dma/);
+showRoute('stepper/gpio');
+element('#stepPrediction').value='PB0 复位时 PB1 不变';
+run('stepVariant("1");stepMove(4);stepAnswer(0);stepSave()');
+assert.match(element('#stepAnswer').textContent,/正确/);
+const stepAfter=JSON.parse(saved),stepOld=JSON.parse(stepSaved);
+assert.deepEqual(stepAfter.course,stepOld.course);
+assert.deepEqual(stepAfter.iaV1,stepOld.iaV1);
+assert.deepEqual(stepAfter.notes.slice(1),stepOld.notes);
+assert.match(stepAfter.notes[0].body,/网页事件模型（未实测）/);
+run('download()');
+exported.text().then(md=>assert.ok(md.includes('单步调试 · GPIO')));
+console.log('OK: four step debuggers, eight scenarios, all states, graphics, search, deep links, notes and unchanged scores');

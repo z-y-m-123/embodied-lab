@@ -327,5 +327,6 @@ function guide(id){
  ${benchJournal(id)}<section id="ptQuiz"></section><div class="ptRow"><button class="edBtn" onclick="labSave('${id}',this)">保存实验与答题笔记</button><a href="#notes">我的笔记</a></div>
  ${cnOriginal(smGuidePicture[id],source)}
  <div class="ptRow"><a href="#courses/mcu">嵌入式知识树</a><a class="edBtn filled" href="#${g.next[0]}">下一节 · ${g.next[1]}</a></div></article>`;
+ if(id==='rtos')app.insertAdjacentHTML('beforeend',stepRelated('guide/rtos'));
  labPaint(id);labQuiz(id);if(benchCode[id])benchTab(id,0)
 }

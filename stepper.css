@@ -1,0 +1,39 @@
+.stepShell{max-width:1120px;margin:auto}
+.stepShell h1{margin:16px 0 8px}
+.stepShell h2{font-size:1.05rem;margin:18px 0 8px}
+.stepShell h2 small{font-weight:normal;font-size:.75rem}
+.stepCards,.stepGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stepCards a,.stepCell,.stepEvent{border:1px solid #94a3b866;border-radius:10px;padding:14px}
+.stepCards a{text-decoration:none;color:inherit}
+.stepCards a:hover{border-color:#0d9488}
+.stepCards a p{margin:5px 0}
+.stepSelect{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+.stepControls,.stepChoices,.stepTimeline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.stepShell button:disabled{opacity:.45;cursor:not-allowed}
+.stepSeek{display:flex;align-items:center;gap:10px}
+.stepSeek input{flex:1;min-width:80px}
+.stepCode{list-style:none;padding:0;margin:0;background:#172335;border-radius:10px;overflow:auto;color:#e2e8f0}
+.stepCode li button{width:100%;display:flex;gap:10px;text-align:left;background:transparent;color:inherit;border:0;border-radius:0;padding:10px 8px;white-space:pre;justify-content:flex-start;font-weight:normal}
+.stepCode code{color:inherit;background:none;font-size:.82rem;white-space:pre}
+.stepCode span{color:#94a3b8}
+.stepCode li.stepActive{background:#215b55;border-left:4px solid #5eead4}
+.stepState{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stepCell{display:flex;flex-direction:column;gap:5px;min-height:76px;padding:10px;overflow-wrap:anywhere}
+.stepCell small{opacity:.8}
+.stepCell strong{font-family:ui-monospace,monospace;font-size:.94rem}
+.stepChanged{background:#fef3c7;color:#713f12;border-color:#d97706}
+.stepEvent{margin-top:14px;border-left:4px solid #0d9488}
+.stepEvent h3,.stepEvent p{margin:5px 0}
+.stepTimeline button{min-width:36px;padding:7px 9px}
+.stepTimeline .stepSelected{background:#0f766e;color:white}
+.stepShell textarea{display:block;width:100%;min-height:76px;margin:8px 0;box-sizing:border-box}
+.stepLimit{border-top:1px solid #94a3b866;padding-top:10px;font-size:.85rem}
+@media(max-width:680px){.stepCards,.stepGrid{grid-template-columns:1fr}.stepControls button{font-size:.85rem}.stepState{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stepDiagram{margin:14px 0;padding:14px;border:1px solid #94a3b866;border-radius:10px}
+.stepBits,.stepTicks,.stepWire{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:10px 0}
+.stepBits span,.stepTicks span{display:flex;flex-direction:column;align-items:center;border:1px solid #94a3b866;border-radius:5px;padding:6px;min-width:30px}
+.stepBits .stepOn,.stepCtrl{background:#0f766e;color:#fff}
+.stepLog{background:#42567b;color:#fff}
+.stepLed{border-radius:50%;width:18px;height:18px;background:#7c8186;border:2px solid #64748b}
+.stepLed.stepLit{background:#ef4444;box-shadow:0 0 9px #ef4444}
+.stepNode{color:#0f766e;border:1px solid currentColor;border-radius:6px;padding:6px}

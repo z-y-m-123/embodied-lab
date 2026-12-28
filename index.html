@@ -71,6 +71,7 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <link rel="stylesheet" href="feedback.css">
  <link rel="stylesheet" href="analog.css">
  <link rel="stylesheet" href="toolbox.css">
+ <link rel="stylesheet" href="stepper.css">
  <link rel="stylesheet" href="learn.css">
 </head><body>
 <header id="edHead"></header>
@@ -174,6 +175,7 @@ nav{gap:clamp(14px,2.2vw,34px)}nav a{white-space:nowrap}
 <script src="analog-d.js"></script>
  <script src="analog.js"></script>
  <script src="toolbox.js"></script>
+ <script src="stepper.js"></script>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
 const drawings={
@@ -2560,7 +2562,7 @@ app.innerHTML=`<section class="train"><div class="lessonhead"><span class="eyebr
 function advance(){round.idx++;persistRound();if(round.idx<round.ids.length)return showRound();
 let count=round.results.filter(Boolean).length;
 app.innerHTML=`<section class="train"><div class="eyebrow">本次结果</div><h1>答对 ${count} / ${round.ids.length} 题</h1>${suggestions(round.ids.map(getLesson))}<div class="actions"><a class="btn primary" href="#tests">测验目录</a>${misses().length?'<button class="btn" onclick="location.hash=\'test/retry\';if(round.mode===\'retry\')test(\'retry\',true)">重练错题</button>':''}<button class="btn" onclick="download()">导出学习记录</button></div>${round.ids.map((id,k)=>'<a class="review" href="#unit/'+id+'">'+getLesson(id).row[0]+'<span class="tag '+(round.results[k]?'teal':'warn')+'">'+(round.results[k]?'答对':'待复习')+'</span></a>').join('')}</section>`;scrollTo(0,0)}
-function labs(){app.innerHTML=`<section class="train">${archPracticeExtra()}${zWelcome()}${swBanner()}${smBanner()}${kitBanner()}<div class="quizgrid"><a href="#trace"><strong>单线程逐帧实验</strong>定位排队、延迟和超龄拒绝</a><a href="#practice"><strong>基础实训</strong>排队、时效、标定与选板</a><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
+function labs(){app.innerHTML=`<section class="train">${archPracticeExtra()}${stepEntry()}${zWelcome()}${swBanner()}${smBanner()}${kitBanner()}<div class="quizgrid"><a href="#trace"><strong>单线程逐帧实验</strong>定位排队、延迟和超龄拒绝</a><a href="#practice"><strong>基础实训</strong>排队、时效、标定与选板</a><a href="#bench"><strong>闭环仿真 · 1 米停车</strong>采样、推理与断连对照</a><a href="#test/loop"><strong>闭环小测</strong>跨层诊断与复盘</a><a href="#drive"><strong>差速底盘</strong>轮速、角速度与轨迹</a><a href="#lab"><strong>帧积压与机械臂</strong>吞吐量、位置与逆解</a></div><h2>各章随堂实验</h2><div class="quizgrid">${chapters.map((c,i)=>'<a href="#unit/'+(i+1)+'-1"><strong>'+chapterHeading(i)+'</strong><small>'+(demos[i]?demos[i][0]:'一条图像消息的两个订阅者')+'</small></a>').join('')}</div></section>`}
 const levels=['入门必修','项目选修','科研进阶'];
 const levelOf=t=>t.row[9]??(['9-5','12-3','12-4'].includes(t.id)?2:t.j>=2?1:0);
 const jump=(id,label)=>'<a href="#unit/'+id+'">'+(label||getLesson(id).row[0])+'</a>';
@@ -2765,7 +2767,7 @@ function fieldLink(id){
  if(i<0)i=['13-3','14-5','10-5','13-5'].indexOf(id);
  return i<0?'':`<a href="#practice/${i}">实训 · ${fieldTasks[i][0]}</a>`}
 
-function render(){let [name,param]=location.hash.slice(1).split('/');let f={learn:archPlanPage,toolbox,make,pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson,plan:archPlanPage,capstones:archCapstonePage,portfolio:archPortfolioPage,feedback:archFeedbackPage,analog:archAnalogPage};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
+function render(){let [name,param]=location.hash.slice(1).split('/');let f={learn:archPlanPage,toolbox,stepper,make,pinout,path:pathMain,guide,courses,road:edRoad,resources,me,loop:edLoop,start,studio,inside,stm32,electronics,trace:traceLab,practice,home,bench,map,lab,notes,quiz:take,drive:driveView,tests,test,labs,unit:lesson,plan:archPlanPage,capstones:archCapstonePage,portfolio:archPortfolioPage,feedback:archFeedbackPage,analog:archAnalogPage};if(!Object.hasOwn(f,name))name='home';edNavigate(name);f[name](param);scrollTo(0,0)}
 
 edMount();$('#export').onclick=download;window.onhashchange=render;render()
 </script></body></html>
