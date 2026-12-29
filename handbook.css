@@ -1,0 +1,107 @@
+/* Shared, theme-aware encyclopedia and reference pages */
+.bk{color:var(--type);line-height:1.7}
+.bk a,.bkFold a{text-decoration:none}
+.bk a:hover,.bkFold a:hover,.bk button:hover{color:var(--link);text-decoration:underline;text-underline-offset:5px}
+.bk a:focus-visible,.bk button:focus-visible,.bkFold summary:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+.bk h1,.bk h2,.bk h3,.bk p{margin:0;line-height:1.5}
+.bk p{color:var(--quiet);line-height:1.85}
+.bkShell{width:min(90%,1120px);margin:auto}
+.bkBanner{background:linear-gradient(112deg,var(--surface) 8%,var(--soft));border-bottom:1px solid var(--rim);overflow:hidden}
+.bkBanner .bkShell{display:grid;grid-template-columns:56% 44%;align-items:center}
+.bkCopy{padding:clamp(38px,4.5vw,62px) 0;position:relative;z-index:1}
+.bkCopy h1{font-size:clamp(2.1rem,3.4vw,3.12rem);letter-spacing:-.04em;line-height:1.35}
+.bkCopy h1 span{color:var(--link)}
+.bkCopy p{margin:10px 0 23px;font-size:1.06rem}
+.bkSearch,.bkTools label{display:flex;align-items:center;background:var(--surface);border:1px solid var(--rim);border-radius:14px;padding:6px 7px 6px 18px;gap:12px;color:var(--quiet)}
+.bkSearch{max-width:545px;box-shadow:0 6px 20px #14378e0a,0 2px 4px #14378e07;border-color:var(--trace)}
+.bkSearch:focus-within,.bkTools label:focus-within{outline:2px solid var(--link)}
+.bkSearch input,.bkTools input{font:inherit;color:var(--type);border:0;background:transparent;outline:0;min-width:0;width:100%;padding:0;margin:0;box-shadow:none}
+.bkSearch button{flex:none;background:var(--accent);color:white;padding:8px 24px;border-radius:9px;font-weight:600;line-height:1.65}
+.bkSearch button:hover{color:white;text-decoration:none;filter:brightness(.92)}
+.bkShort,.bkFoot,.bkTopics{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:.92rem}
+.bkShort a,.bkShort button,.bkFoot a{font-weight:550;color:var(--link)}
+.bkArt{position:relative;height:100%;min-height:268px}
+.bkArt::before{content:'';position:absolute;inset:0 -28%;background:radial-gradient(var(--trace) 1.2px,transparent 1.3px) 0 0/18px 18px;mask-image:radial-gradient(ellipse,#000 25%,transparent 72%)}
+.bkArt .edBoard{width:54%;left:0;top:55%}
+.bkArt .edBot{width:58%;right:-3%;top:48%}
+.bkHeading{display:flex;justify-content:space-between;align-items:center;margin:36px 0 18px}
+.bkHeading h2{font-size:1.42rem}
+.bkHeading a{font-size:.94rem}
+.bkGrid,.bkTasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bkTile,.bkTasks a{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rim);border-radius:16px;padding:22px;transition:border-color .18s,box-shadow .18s}
+.bkTile:hover,.bkTasks a:hover{border-color:var(--trace);box-shadow:0 8px 24px #10203e08}
+.bkMain{display:flex;align-items:center;gap:13px;color:var(--type)}
+.bkMain h3{font-size:1.15rem}
+.bkMain span{margin-left:auto;font-size:1.1rem;color:var(--quiet)}
+.bk .edGlyph{height:44px;width:44px;border-radius:12px}
+.bkTile p{font-size:.92rem;margin:13px 0 17px;flex:1}
+.bkTopics{gap:8px 15px;margin-top:0}
+.bkTopics a{font-size:.88rem;font-weight:550}
+.bkTile .bkTopics{border-top:1px solid var(--rim);padding-top:13px}
+.bkTasks a{gap:5px;color:var(--type)}
+.bkTasks span,.bkCount,.bkEnds{font-size:.9rem;color:var(--quiet)}
+.bkFoot{padding:14px 0;margin-bottom:24px}
+.bkPage{max-width:960px;margin:36px auto 60px;overflow-wrap:anywhere}
+.bkPage h1{font-size:clamp(1.8rem,3vw,2.35rem);margin:14px 0 10px;line-height:1.38}
+.bkPage h2{font-size:1.3rem;margin:26px 0 10px}
+.bkTools{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:26px 0 10px}
+.bkTools select{font:inherit;color:var(--type);background:var(--surface);border:1px solid var(--rim);border-radius:10px;padding:10px;max-width:100%}
+.bkList,.bkGuide,.bkExample,.bkFold{background:var(--surface);border:1px solid var(--rim);border-radius:14px;padding:0 20px;margin:12px 0 20px}
+.bkList a,.bkGuide>div{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:18px;padding:16px 0;border-bottom:1px solid var(--rim)}
+.bkList a:last-child,.bkGuide>div:last-child{border:0}
+.bkList a{color:var(--type)}
+.bkList b{font-weight:600}
+.bkList span{font-size:.8rem;border-radius:6px;color:var(--link);background:var(--soft);padding:3px 9px;white-space:nowrap}
+.bkList small,.bkGuide p{font-size:.9rem;color:var(--quiet)}
+.bkMore{display:block;margin:10px auto 28px;padding:10px 24px;border:1px solid var(--rim);border-radius:12px;color:var(--link);background:var(--surface)}
+.bkFold{margin:12px auto}
+.bkFold>summary{cursor:pointer;padding:16px 0;font-size:1rem;font-weight:600;color:var(--type)}
+.bkFold[open]{padding-bottom:18px}
+.bkFold .bkFoot{margin:0}
+.bkArticle{max-width:780px;font-size:var(--base)}
+.bkArticle p{color:var(--type)}
+.bkExample{padding:22px 26px;margin-top:22px}
+.bkExample h2{margin:0 0 10px}
+.bkExample label,.bkEnds{display:flex;justify-content:space-between;align-items:center}
+.bkExample label{font-weight:650;margin:16px 0 4px}
+.bkExample output,.bkEnds button{color:var(--link)}
+.bkExample input{width:100%;accent-color:var(--accent);margin:0;height:26px}
+#bkReadout{border-radius:12px;padding:16px;margin-top:16px;text-align:center;background:var(--soft);color:var(--link);font-variant-numeric:tabular-nums}
+#bkReadout svg{display:block;max-width:100%;width:350px;margin:0 auto 12px}
+.bkPractice{margin-bottom:0;max-width:1120px}
+.bkPractice .bkTasks,.bkGuide{margin-top:25px}
+@media(max-width:1040px){
+ .bkGrid,.bkTasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bkArt .edBoard{display:none}.bkArt .edBot{width:min(90%,262px);right:2%}
+ .bkBanner .bkShell{grid-template-columns:65% 35%}
+}
+@media(max-width:710px){
+ .bkBanner .bkShell{display:block;position:relative}
+ .bkArt{position:absolute;inset:12px 0 auto auto;width:22%;min-height:0;height:82px}
+ .bkArt .edBot{width:100%;max-width:86px;right:-4%}
+ .bkCopy{padding:30px 0 24px}
+ .bkCopy h1{font-size:clamp(1.4rem,6.6vw,2rem)}
+ .bkCopy p{font-size:.91rem;max-width:77%;margin:8px 0 15px}
+ .bkShort{gap:8px 14px;font-size:.85rem;margin-top:14px}
+ .bkSearch{padding:5px 5px 5px 11px;gap:7px}
+ .bkSearch input{font-size:1rem}
+ .bkSearch input::placeholder{font-size:.82rem}
+ .bkSearch button{padding:7px 16px}
+ .bkHeading{margin:23px 0 14px}.bkHeading h2{font-size:1.2rem}
+ .bkGrid,.bkTasks{grid-template-columns:1fr;gap:12px}
+ .bkTile,.bkTasks a{padding:16px 18px}
+ .bk .edGlyph{width:35px;height:35px;border-radius:10px}
+ .bkMain h3{font-size:1.06rem}
+ .bkTile p{margin:8px 0 10px;font-size:.87rem}
+ .bkTile .bkTopics{padding-top:9px;gap:6px 14px}
+ .bkTopics a{padding:3px 0}
+ .bkPage{margin-top:20px;margin-bottom:30px}
+ .bkTools{grid-template-columns:1fr 1fr}
+ .bkTools label{grid-column:1/-1;padding:10px 12px}
+ .bkList,.bkGuide,.bkFold{padding-inline:14px}
+ .bkGuide>div,.bkList a{grid-template-columns:auto 1fr;gap:4px 12px;padding:13px 0}
+ .bkGuide>div>a,.bkList small{grid-column:2;font-size:.85rem}
+ .bkExample{padding:17px}
+ .bkArticle .edLine small{max-width:none;text-align:left}
+}
+

@@ -192,19 +192,7 @@ function archPlanExt(c,label){
 function archPlanCourseCard(c){
  return '<a class="pathCourse" href="'+archPlanEsc(c.href)+'" target="_blank" rel="noopener noreferrer"><span class="pathCoursePlatform">'+archPlanEsc(c.platform)+'</span><b>'+archPlanEsc(c.name)+'</b><small>'+archPlanEsc(c.by)+'</small><p>'+archPlanEsc(c.why)+'</p><span class="pathCourseGo">打开主课 ↗</span></a>';
 }
-function archPlanOverview(){
- const picks=[['我是零基础','#plan/robot','从 C、电路到 STM32 和一辆小车'],['我会一点 C / 玩过 Arduino','#plan/firmware','把外设、RTOS 与灯键板做扎实'],['我会编程 / 做过 AI','#plan/embodied','ROS 2、运动学、视觉与机械臂'],['我喜欢画板 / 做结构','#plan/hardware','原理图、PCB、焊接与装配']];
- const cards=archPlanTracks.map(t=>'<article class="pathCard pathCard--'+t.tone+'"><div class="pathCardTop"><span class="pathCardNum">'+t.num+'</span><span class="pathCardTag">'+archPlanEsc(t.tag)+'</span></div><h3><a href="#plan/'+t.id+'">'+archPlanEsc(t.title)+'</a></h3><p class="pathCardShort">'+archPlanEsc(t.short)+'</p><p class="pathCardWho">'+archPlanEsc(t.who)+'</p><div class="pathCardCourses"><b>主课</b>'+t.courses.slice(0,3).map(c=>'<span>'+archPlanEsc(c.name.replace(/《|》/g,' '))+'</span>').join('')+'</div><div class="pathCardWork"><b>作品</b><a href="#capstones/'+t.capstone+'">'+archPlanEsc(t.capTitle)+' →</a></div><div class="pathCardFoot"><span>'+archPlanEsc(t.hours.replace(/^约 /,''))+'</span><a class="pathBtn pathBtnSmall pathBtnPrimary" href="#plan/'+t.id+'">看阶段与主课 →</a></div></article>').join('');
- return '<section class="pathRoot pathIndex" id="archPlanPage" aria-labelledby="pathTitle">'
-  +'<div class="pathHero"><div class="pathHeroMain"><p class="pathCrumb"><a href="#home">电子学社</a><span>/</span>学习路线</p><p class="pathKicker">学习路线 · 主课 + 项目</p><h1 id="pathTitle">选一条路线，<br class="pathBr">跟着好课做出来。</h1>'
-  +'<p class="pathLead">系统课，直接跟 <b>B 站公认课程 / 优秀开源教程</b>；本站把每门主课对到阶段上，只告你三件事：<b>先看哪门课 → 再做哪个小任务 → 交什么</b>。不在这里塞零散题目和看不懂的知识点。</p>'
-  +'<div class="pathActions"><a class="pathBtn pathBtnPrimary" href="#plan/robot">从零基础路线开始 →</a><a class="pathBtn" href="#capstones">先看三条作品</a><a class="pathBtn" href="#resources">主课与资料清单</a><a class="pathBtn" href="#system/field-course">原创系统工程实训</a><a class="pathBtn" href="#system/universities">国际大学公开课</a></div></div>'
-  +'<aside class="pathHeroAside"><div class="pathRule"><span>01</span><div><b>主课只跟一门</b><small>每阶段指定一门主课 + 范围；想换口味再用备选，不要同时开三门。</small></div></div><div class="pathRule"><span>02</span><div><b>每阶段只做三件事</b><small>先看主课 → 做一个小任务 → 交一个能检查的结果。没有隐藏题目。</small></div></div><div class="pathRule"><span>03</span><div><b>本站也有独立课程</b><small>可从本站原创实训系统学习；历史题库仍可按需查漏。</small></div></div></aside></div>'
-  +'<section class="pathSec" aria-labelledby="pathPickTitle"><div class="pathSecHead"><div><p class="pathKicker">按基础快速选</p><h2 id="pathPickTitle">你现在最接近哪一种？</h2></div><p class="pathSecNote">不用纠结“选错”：每条路线都可以随时换；先看阶段一，不合适再退回来。</p></div><div class="pathPickGrid">'+picks.map(p=>'<a class="pathPick" href="'+p[1]+'"><b>'+p[0]+' →</b><small>'+p[2]+'</small></a>').join('')+'</div></section>'
-  +'<section class="pathSec" aria-labelledby="pathListTitle"><div class="pathSecHead"><div><p class="pathKicker">四条目标路线</p><h2 id="pathListTitle">每条路线，一张主课表</h2></div><p class="pathSecNote">主课都是公开可查的课程/开源教程；链接失效时按课程名重新搜索最新合集即可。</p></div><div class="pathGrid">'+cards+'</div>'
-  +'<p class="pathOptNote">本站的预备课、数模电基础、120 节题库与 129 个实验条目仍然保留，但已降为<b>可选补充</b>：只在你卡住、想查某个知识点或想多练时用。<a href="#courses">打开本站补充课程库 →</a> <a href="#labs">实践中心 →</a></p></section>'
-  +'</section>';
-}
+function archPlanOverview(){return bookOverview()}
 function archPlanDetail(track){
  const other=archPlanTracks.filter(t=>t.id!==track.id);
  const shared=track.id==='firmware'||track.id==='hardware';
@@ -230,6 +218,6 @@ function archPlanDetail(track){
 function archPlanPage(param){
  const id=String(param==null?'':param).replace(/^\/+|\/+$/g,'');
  const html=!id?archPlanOverview():(archPlanById(id)?archPlanDetail(archPlanById(id)):archPlanOverview());
- try{if(typeof app!=='undefined'&&app)app.innerHTML=html+sysEntry()}catch(e){}
+ app.innerHTML=html;
  return html;
 }

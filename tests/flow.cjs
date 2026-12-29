@@ -16,7 +16,7 @@ function element(selector){
  return nodes.get(selector)
 }
 const context=vm.createContext({document:{querySelector:element,querySelectorAll:()=>[],createElement:element},
-   location:{hash:'#home'},window:{},scrollTo(){},setTimeout(){},
+   URLSearchParams,history:{replaceState(a,b,url){context.location.hash=url}},location:{hash:'#home'},window:{},scrollTo(){},setTimeout(){},
    localStorage:{getItem(k){assert.equal(k,'joint-lab.v1');return saved},setItem(k,v){assert.equal(k,'joint-lab.v1');saved=v}},
    URL:class extends URL{static createObjectURL(blob){exported=blob;return 'blob:test'}}, Blob});
 const run=code=>vm.runInContext(code,context);
@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-advanced.js','linux-workshop-files.js','linux-workshop-data.js','field-files.js','field-models.js','field-data.js','system-course.js','linux-workshop.js','field-course.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-advanced.js','linux-workshop-files.js','linux-workshop-data.js','field-files.js','field-models.js','field-data.js','system-course.js','linux-workshop.js','field-course.js','handbook.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -335,7 +335,7 @@ const showRoute=path=>{
  return markup;
 };
 const homePage=showRoute('home');
-assert.match(homePage,/四条路线，按顺序学/);
+assert.match(homePage,/电子与机器人/);
 const coursesPageAll=showRoute('courses');
 for(const [slug,name,,,first,links,,lab] of areas){
  assert.ok(coursesPageAll.includes('href="#courses/'+slug+'"'));
@@ -726,21 +726,22 @@ assert.equal(run('archEvidenceLevels.length'),4);
 const archBadRefs=run(`(()=>{const bad=[];const check=(where,raw)=>{const r=archRef(raw);if(!r.href||!r.label||r.label===raw.id||r.label===raw.kind)bad.push(where+':'+raw.kind+':'+raw.id)};archGoals.forEach(g=>g.stages.forEach((s,i)=>s.items.forEach(x=>check('goal:'+g.id+':'+i,x))));archCapstones.forEach(c=>(c.steps||[]).forEach((s,i)=>s.items.forEach(x=>check('cap:'+c.id+':'+i,x))));archCapstones.forEach(c=>(c.resources||[]).forEach((a,i)=>a.forEach(x=>check('capres:'+c.id+':'+i,x))));return bad})()`);
 assert.deepEqual([...archBadRefs],[],'every architecture reference resolves to an existing content label');
 const archHome=showRoute('home');
-for(const text of ['选一条学习路线','四条路线，按顺序学','先学原理','做一个小任务','交一个结果','学习、实训、验证','怎么证明你学会了','翁恺','江协科技','项目作品','学习档案','实践中心','工程师工具箱','反馈与纠错','B站 / 开源主课清单'])assert.ok(archHome.includes(text),'home:'+text);
-for(const href of ['#plan','#plan/robot','#plan/firmware','#plan/embodied','#plan/hardware','#capstones','#labs','#portfolio','#feedback','#start','#analog','#courses','#toolbox','#resources'])assert.ok(archHome.includes('href="'+href+'"'),'home link '+href);
-assert.equal(run('edLinks.map(x=>x[0]).join()'),'plan,capstones,labs,resources');
+for(const text of ['知识库','学习顺序','按领域查阅','零基础第一课','动手实践','工程师工具箱','技术笔记'])assert.ok(archHome.includes(text),'home:'+text);
+assert.doesNotMatch(archHome,/四条路线|选一条路线|#plan\//);
+for(const href of ['#plan','#labs','#start/print','#analog','#courses','#toolbox','#system/field-course'])assert.ok(archHome.includes('href="'+href+'"'),'home link '+href);
+assert.equal(run('edLinks.map(x=>x[0]).join()'),'courses,labs,capstones,resources');
 run('edHeader()');
 const navHead=element('#edHead').innerHTML;
-for(const t of ['学习路线','项目作品','实践中心','资料'])assert.ok(navHead.includes('>'+t+'</a>'),'nav '+t);
+for(const t of ['知识库','项目作品','实践中心','资料'])assert.ok(navHead.includes('>'+t+'</a>'),'nav '+t);
 const navInner=(navHead.match(/<nav id="edNav"[^>]*>([\s\S]*?)<\/nav>/)||[])[1]||'';
 assert.equal((navInner.match(/<a /g)||[]).length,4,'top nav has exactly four links');
-for(const u of ['#plan','#capstones','#labs','#resources'])assert.ok(navInner.includes('href="'+u+'"'),'top nav '+u);
-assert.ok(!navInner.includes('href="#courses"')&&!navInner.includes('href="#learn"'),'course library and old map are demoted from top nav');
+for(const u of ['#courses','#capstones','#labs','#resources'])assert.ok(navInner.includes('href="'+u+'"'),'top nav '+u);
+assert.ok(!navInner.includes('href="#plan"')&&!navInner.includes('href="#learn"'),'no competing route lists');
 assert.match(navHead,/class="edAccount"[^>]*href="#portfolio"/,'account icon goes to portfolio');
 for(const name of ['plan','road','path','learn','courses','capstones','labs','toolbox','portfolio','resources','feedback'])run("edNavigate('"+name+"')");
 // Old #learn URL now opens the new learning-route overview.
 const learnRedirect=showRoute('learn');
-assert.ok(learnRedirect.includes('选一条路线')&&learnRedirect.includes('主课 + 项目'),'old #learn URL opens the new route overview');
+assert.ok(learnRedirect.includes('学习顺序')&&learnRedirect.includes('旧版路线'),'old #learn URL opens the new route overview');
 assert.equal(run('archPlanTracks.length'),4);
 assert.deepEqual(JSON.parse(run('JSON.stringify(archPlanTracks.map(t=>t.id))')),['robot','firmware','embodied','hardware']);
 for(const t of JSON.parse(run('JSON.stringify(archPlanTracks.map(t=>({id:t.id,stages:t.stages.length,courses:t.courses.length,cap:t.capstone})))'))){
@@ -748,8 +749,9 @@ for(const t of JSON.parse(run('JSON.stringify(archPlanTracks.map(t=>({id:t.id,st
 }
 // Plan overview: main-course cards, no internal question lists.
 const planOverview=showRoute('plan');
-for(const text of ['选一条路线','跟着好课做出来','按基础快速选','四条目标路线','每条路线，一张主课表','翁恺','江协科技','硬件茶谈','鱼香ROS','主课','作品','本站补充课程库'])assert.ok(planOverview.includes(text),'plan:'+text);
-for(const href of ['#plan/robot','#plan/firmware','#plan/embodied','#plan/hardware','#capstones/rover-parking','#capstones/light-board','#capstones/arm-grasp','#capstones/arm-grasp','#resources','#courses'])assert.ok(planOverview.includes('href="'+href+'"'),'plan link '+href);
+assert.match(planOverview,/学习顺序/);
+assert.doesNotMatch(planOverview,/四条目标路线|选一条路线/);
+for(const href of ['#plan/robot','#plan/firmware','#plan/embodied','#plan/hardware','#road','#capstones','#resources','#courses'])assert.ok(planOverview.includes('href="'+href+'"'),'plan link '+href);
 for(const bad of ['archPlan-statesFold','archPlan-stageFold','archPlan-guides','archPlan-startFold','href="#test/','#unit/'])assert.ok(!planOverview.includes(bad),'plan overview has no old internal list '+bad);
 // Route detail: every stage is exactly "watch main course -> do task -> deliver"; external main courses are 1:1 links.
 for(const [g,texts] of [
@@ -767,7 +769,7 @@ for(const [g,texts] of [
  for(const bad of ['archPlan-stageFold','archPlan-guides','href="#test/','答对','错题','章节自测'])assert.ok(!page.includes(bad),'plan/'+g+' has no quiz/guide clutter: '+bad);
 }
 assert.ok(showRoute('plan/robot').includes('href="https://www.bilibili.com/video/BV1th411z7sn"')&&showRoute('plan/robot').includes('target="_blank"'),'main courses open externally in a new tab');
-assert.ok(showRoute('plan/no-such-goal').includes('选一条路线'),'unknown plan id falls back to overview');
+assert.ok(showRoute('plan/no-such-goal').includes('学习顺序'),'unknown plan id falls back to overview');
 // Capstones remain the project layer.
 for(const c of ['light-board','rover-parking','arm-grasp']){
  const page=showRoute('capstones/'+c);
@@ -794,18 +796,52 @@ assert.ok(roadPage2.includes('旧版')&&roadPage2.includes('href="#plan"')&&road
 assert.ok(showRoute('labs').includes('href="#capstones"')&&showRoute('labs').includes('href="#map"'),'practice links to works and scenarios');
 assert.ok(showRoute('map').includes('场景路线')&&!showRoute('map').includes('项目路线'),'old map uses scenario vocabulary');
 assert.ok(showRoute('labs').includes('五级排错')&&!showRoute('labs').includes('五级项目'),'studio ladder uses troubleshooting vocabulary');
-// Course center is now an optional supplementary library, not the main path.
+// The entire catalog and original learning sequence are independently accessible.
 const coursesNew=showRoute('courses');
-for(const text of ['本站补充课程库','回学习路线（推荐）','原创系统课程','本站补充入口（可选）','零基础预备课','数模电基础','STM32 实验','电子实操','制作实操','工程师工具箱','九大学科 · 按方向查阅','基础','硬件与系统','机器人与智能','技术栈总目录','历史题库不要求重刷'])assert.ok(coursesNew.includes(text),'courses:'+text);
-assert.ok(!coursesNew.includes('先看学习地图'),'course center no longer promotes the removed learn map');
+for(const text of ['知识库','全部类型','全部领域','零基础预备课','数模电基础','STM32 实验','电子实操','制作实操','工程师工具箱','技术栈总目录'])assert.ok(coursesNew.includes(text),'courses:'+text);
+const bookRows=run('bookIndex()');
+assert.equal(new Set(bookRows.map(r=>r.url)).size,bookRows.length);
+assert.equal(bookRows.length,run('edItems().length+sysLessons.length+archAnalogSearchItems().length-1+Object.keys(bookTopics).length'));
+assert.ok(bookRows.every(r=>r.kind&&r.area&&r.title));
+for(const f of run('bookFields')){
+ assert.ok(archHome.includes('#book/'+f.id)&&planOverview.includes(f.order));
+ assert.ok(bookRows.some(r=>r.url===f.start));
+ const page=showRoute('book/'+f.id);
+ for(const k of f.topics){
+  assert.ok(archHome.includes('#entry/'+k)&&page.includes('#entry/'+k));
+  const entry=showRoute('entry/'+k);
+  assert.match(entry,/查看解析/);
+  const t=run("bookTopics['"+k+"']");
+  for(const link of t.links)assert.ok(bookRows.some(r=>r.url===link)&&entry.includes('#'+link));
+  for(const n of [t.min,t.max,t.value]){
+    run("bookSlide('"+k+"',"+n+")");
+    assert.doesNotMatch(element('#bkReadout').innerHTML,/NaN|undefined|Infinity/);
+  }
+ }
+}
+assert.match(showRoute('find/PWM'),/entry\/pwm/);
+assert.match(showRoute('find/ROS%202'),/entry\/qos/);
+assert.match(showRoute('find/'+encodeURIComponent('画面延迟')),/entry\/queue/);
+assert.match(showRoute('find/'+encodeURIComponent('串口乱码')),/entry\/uart/);
+assert.doesNotMatch(showRoute('find/%3Cimg%3E'),/<img>/);
+assert.doesNotMatch(showRoute('lookup/area=chip&kind=速查&q=%22%3E%3Cimg%3E'),/<img>/);
+showRoute('courses');
+run("bookUpdate('area','host'); bookUpdate('kind','速查'); bookUpdate('q','qos')");
+assert.match(element('#bkResults').innerHTML,/entry\/qos/);
+assert.match(showRoute(run('location.hash.slice(1)')),/entry\/qos/);
+assert.match(showRoute('entry/constructor'),/全部领域/);
+assert.match(run("bookTopics.pwm.solve(25)"),/250 µs/);
+assert.match(run("bookTopics.queue.solve(50)"),/100 帧/);
+assert.match(run("bookTopics.rtos.solve(3)"),/超期 1 ms/);
+console.log('OK: '+bookRows.length+' indexed resources, 24 quick references, domain filters, deep links and simulations');
 // Resources: 1:1 main-course list + open-source sites + wiring atlas.
 const resourcesNew=showRoute('resources');
-for(const text of ['主课清单：每条路线看哪几门','与学习路线 1:1 对应','翁恺','江协科技','鱼香ROS','林沛群','硬件茶谈','嘉立创 EDA','开源社区与工具','立创开源硬件平台','PythonRobotics','Modern Robotics','Hugging Face LeRobot','用外部主课的三条原则','上电前自检','常见接线错误图鉴','忘了共地','LED 没限流或反接','只测一次就下结论'])assert.ok(resourcesNew.includes(text),'resources:'+text);
+for(const text of ['中文视频与开源教程','大学公开课','翁恺','江协科技','鱼香ROS','林沛群','硬件茶谈','嘉立创 EDA','开源社区与工具','立创开源硬件平台','PythonRobotics','Modern Robotics','Hugging Face LeRobot','上电前自检','常见接线错误图鉴','忘了共地','LED 没限流或反接','只测一次就下结论'])assert.ok(resourcesNew.includes(text),'resources:'+text);
 assert.ok(resourcesNew.includes('search.bilibili.com')&&resourcesNew.includes('target="_blank"'),'external links open in new tab');
 assert.ok(resourcesNew.includes('#feedback')&&resourcesNew.includes('#toolbox'));
 for(const [q,marker] of [['学习路线','#plan'],['主课','#plan'],['江协','#plan'],['作品','#capstones'],['学习档案','#portfolio'],['反馈与内容治理','#feedback'],['实践中心','#labs']])assert.ok(run("edResults('"+q+"')").includes(marker),'search '+q);
 assert.ok(run("edResults('学习路线')").includes('#plan'),'search finds learning route');
-for(const [path,marker] of [['plan','选一条路线'],['plan/robot','零基础 → 机器人全栈'],['plan/firmware','嵌入式软件 / 固件'],['plan/embodied','机器人系统集成 / 具身智能'],['plan/hardware','硬件设计与装配'],['plan/no-such-goal','选一条路线'],['capstones','全栈作品中心'],['capstones/light-board','灯键板全栈交付'],['capstones/rover-parking','移动机器人 · 视觉停车'],['capstones/arm-grasp','机械臂 · 视觉抓取'],['capstones/no-such-capstone','全栈作品中心'],['portfolio','学习档案 · 作品集'],['feedback','反馈'],['analog','数模电基础'],['analog/a1','电压、电流与功率'],['stm32','STM32 从入门到联调'],['make/fit','装配'],['tests','测验与复习'],['notes','技术笔记']]){
+for(const [path,marker] of [['plan','学习顺序'],['plan/robot','零基础 → 机器人全栈'],['plan/firmware','嵌入式软件 / 固件'],['plan/embodied','机器人系统集成 / 具身智能'],['plan/hardware','硬件设计与装配'],['plan/no-such-goal','学习顺序'],['capstones','全栈作品中心'],['capstones/light-board','灯键板全栈交付'],['capstones/rover-parking','移动机器人 · 视觉停车'],['capstones/arm-grasp','机械臂 · 视觉抓取'],['capstones/no-such-capstone','全栈作品中心'],['portfolio','学习档案 · 作品集'],['feedback','反馈'],['analog','数模电基础'],['analog/a1','电压、电流与功率'],['stm32','STM32 从入门到联调'],['make/fit','装配'],['tests','测验与复习'],['notes','技术笔记']]){
  const page=showRoute(path); assert.ok(page.includes(marker),path+':'+marker); assert.ok(page.length>500,path);
 }
 const labsArch=showRoute('labs');
