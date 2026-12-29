@@ -803,6 +803,12 @@ const bookRows=run('bookIndex()');
 assert.equal(new Set(bookRows.map(r=>r.url)).size,bookRows.length);
 assert.equal(bookRows.length,run('edItems().length+sysLessons.length+archAnalogSearchItems().length-1+Object.keys(bookTopics).length'));
 assert.ok(bookRows.every(r=>r.kind&&r.area&&r.title));
+for(const view of [archHome,showRoute('book/board')])assert.match(view,/<a href="#make\/model"[^>]*>SOLIDWORKS<\/a>/);
+assert.match(planOverview,/PCB → SOLIDWORKS/);
+for(const q of ['SOLIDWORKS','soliworks','SolidWorks 入门']){
+ const hits=run('bookFind(bookIndex(),'+JSON.stringify(q)+')');
+ assert.deepEqual(Array.from(hits.slice(0,6),r=>r.url),['make/model','make/sketch','make/holes','make/mates','make/fit','make/drawing']);
+}
 for(const f of run('bookFields')){
  assert.ok(archHome.includes('#book/'+f.id)&&planOverview.includes(f.order));
  assert.ok(bookRows.some(r=>r.url===f.start));

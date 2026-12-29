@@ -1,7 +1,7 @@
 // Reading the handbook never writes progress. IDs link to existing lessons.
 const bookFields=[
  ['code','编程与数学',0,'用传感器读数练习存储、换算和查错。','变量与单位 → 数组和指针 → 数据结构 → 工程调试','start/print','打印第一行 C 代码','code math','array bits sample memory'],
- ['board','电路与硬件',2,'看懂原理图，学会测量，再画出自己的小板。','回路 → 电压和电流 → 测量 → 原理图与 PCB','start/path','接通一盏灯的回路','circuit mechanics','led divider rc pcb'],
+ ['board','电路与硬件',2,'学会测量电路、设计 PCB，再给电路板配一块底板。','回路 → 电压和电流 → 测量 → 原理图与 PCB → SOLIDWORKS 建模与装配','start/path','接通一盏灯的回路','circuit mechanics','led divider rc pcb'],
  ['chip','嵌入式系统',3,'从引脚到调度，理解 STM32 如何工作。','GPIO → 定时器与采样 → 总线 → 实时调度','start/pin','识别引脚和电平','mcu','pwm adc uart rtos'],
  ['host','Linux 与 ROS 2',4,'跟踪一帧消息，从设备读数到节点间通信。','命令行 → 进程与设备 → 话题 → 时间与回放','system/linux-setup','准备 Linux 练习环境','linux','linux queue qos tf'],
  ['motion','机器人与控制',7,'把目标位置变成电机动作，再用反馈修正。','坐标与运动学 → 反馈控制 → 定位 → 规划','system/frames','辨认机器人坐标系','control robot','encoder pid odom plan'],
@@ -128,6 +128,7 @@ function bookIndex(){
 const bookNorm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s·_－-]+/g,'');
 // Recognize common learner questions without sending them to a service.
 const bookIntents=[
+ [/^(怎么学|如何学)?(solidworks|soliworks)(入门|基础|教程|怎么学)?$/,mkLessons.filter(t=>t.area==='mechanics').map(t=>'make/'+t.id)],
  [/小车.*(走偏|跑偏|不走直线)|左右轮.*不一致/,['entry/odom','studio/wheel','system/field-odom']],
  [/(图像|画面|相机|视频).*(慢|延迟|卡|积压)|推理.*(卡顿|积压)/,['entry/queue','system/field-poll','studio/age']],
  [/(串口|uart).*(乱码|丢包|丢帧)/,['entry/uart','stm32/uart','system/linux-uart']],
@@ -156,6 +157,9 @@ function bookFind(rows,q,area='',kind=''){
  return rows.filter(r=>(!area||r.area===area)&&(!kind||r.kind===kind))
   .map(r=>[r,bookRank(r,q,intent)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||(q?Number(b[0].kind==='速查')-Number(a[0].kind==='速查'):0)).map(x=>x[0]);
 }
+function bookMechanicalLink(f){
+ return f.id==='board'?'<a href="#make/model" title="从拆读开源装配开始学习机械设计">SOLIDWORKS</a>':'';
+}
 function bookLinks(f){
  return f.topics.map(k=>'<a href="#entry/'+k+'">'+bookTopics[k].short+'</a>').join('');
 }
@@ -182,7 +186,7 @@ function bookHome(){
  <div class="bkShort"><a href="#start/print">零基础第一课 →</a><a href="#plan">学习顺序</a>${last?'<a href="#unit/'+last.id+'">继续阅读</a>':'<a href="#pinout">STM32 引脚图</a>'}</div>
  </div><div class="bkArt">${edBoard()}${edBot()}</div></div></section>
  <div class="bkShell"><div class="bkHeading"><h2>按领域查阅</h2><a href="#courses">全部条目 →</a></div>
- <div class="bkGrid">${bookFields.map(f=>`<section class="bkTile"><a class="bkMain" href="#book/${f.id}">${edGlyph(f.icon)}<h3>${f.name}</h3><span>↗</span></a><p>${f.desc}</p><div class="bkTopics">${bookLinks(f)}</div></section>`).join('')}</div>
+ <div class="bkGrid">${bookFields.map(f=>`<section class="bkTile"><a class="bkMain" href="#book/${f.id}">${edGlyph(f.icon)}<h3>${f.name}</h3><span>↗</span></a><p>${f.desc}</p><div class="bkTopics">${bookLinks(f)}${bookMechanicalLink(f)}</div></section>`).join('')}</div>
  <div class="bkHeading"><h2>动手实践</h2><a href="#labs">全部实验 →</a></div>
  <div class="bkTasks">${[['guide/loopback','测一段 PWM 波形','示波器与输入捕获'],['system/field-course','让巡检车在墙前停下','从数据采集到闭环验收'],['system/field-poll','排查画面越跑越慢','Linux 队列与数据时效']].map(([u,n,d])=>'<a href="#'+u+'"><b>'+n+' →</b><span>'+d+'</span></a>').join('')}</div>
  <div class="bkFoot"><a href="#analog">数模电基础</a><a href="#toolbox">工程师工具箱</a><a href="#system/universities">大学公开课</a><a href="#tests">测验与复习</a><a href="#notes">技术笔记</a></div>
@@ -204,7 +208,7 @@ function bookCatalog(area='',q='',kind='',limit=28){
  bookView={area:f?.id||'',q,kind,limit:Math.min(1000,Math.max(28,Math.trunc(limit)||28)),rows:bookIndex()};
  app.innerHTML=`<section class="bk bkPage"><a href="#home">电子学社</a>${f?' / <a href="#courses">知识库</a>':''}
  <h1>${f?f.name:'知识库'}</h1>
- ${f?`<p>${f.order}</p><div class="bkShort"><a href="#${f.start}">${f.first} →</a>${f.areas.map(k=>'<a href="#courses/'+k+'">'+edAreas.find(a=>a[0]===k)[1]+'知识树</a>').join('')}</div>`:''}
+ ${f?`<p>${f.order}</p><div class="bkShort"><a href="#${f.start}">${f.first} →</a>${bookMechanicalLink(f)}${f.areas.map(k=>'<a href="#courses/'+k+'">'+edAreas.find(a=>a[0]===k)[1]+'知识树</a>').join('')}</div>`:''}
  <div class="bkTools"><label>${edIcon('search')}<input aria-label="查找条目" id="bkQuery" type="search" maxlength="100" value="${sysEsc(q)}" placeholder="查找条目或输入故障现象" oninput="bookUpdate('q',this.value)"></label>
  <select aria-label="领域" onchange="bookUpdate('area',this.value)"><option value="">全部领域</option>${bookFields.map(g=>'<option value="'+g.id+'" '+(g===f?'selected':'')+'>'+g.name+'</option>').join('')}</select>
  <select aria-label="类型" onchange="bookUpdate('kind',this.value)"><option value="">全部类型</option>${['速查','基础','章节','实操','实验','排错'].map(k=>'<option '+(kind===k?'selected':'')+'>'+k+'</option>').join('')}</select></div>
