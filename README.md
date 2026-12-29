@@ -614,9 +614,9 @@ flowchart TD
 
 [系统课程实验册](https://z-y-m-123.github.io/embodied-lab/#system) | [中文资料与官方原文](https://z-y-m-123.github.io/embodied-lab/#system/sources)
 
-独立于原 120 节、STM32、数模电与制作课程的新专项。当前五个按序学习的模块共 94 课（编程 14、Linux 31、ROS 2 15、机器人学 18、感知/具身智能 16），含初版 48 课、32 节进阶工程实训、14 节 Linux 逐步实训。每节有前置、原理、可修改参数的教学模型与图、电脑/实物操作、代码或命令、验收、常见误区、自测解析和参考资料。学习不规定天数；做完专项按交付物汇总。中文索引区分官方原文、项目官网中文、上游部分翻译、作者教材及第三方社区翻译。课程和实验模型不等同真机或 ROS/RMW 仿真器；尚未覆盖的知识点在入口目录明示。主页、学习路线、实践中心、旧课程补充页与搜索可进入。新 ID 从旧课程题库存储隔离；只在用户明确保存时追加旧技术笔记，导出保持兼容。
+独立于原 120 节、STM32、数模电与制作课程的新专项。当前五个按序学习的模块共 102 课（编程 16、Linux 32、ROS 2 16、机器人学 20、感知/具身智能 18），含初版 48 课、32 节进阶工程实训、14 节 Linux 逐步实训、8 节原创跨层工程实训。每节有前置、原理、可修改参数的教学模型与图、电脑/实物操作、代码或命令、验收、常见误区、自测解析和参考资料。学习不规定天数；做完专项按交付物汇总。中文索引区分官方原文、项目官网中文、上游部分翻译、作者教材及第三方社区翻译。课程和实验模型不等同真机或 ROS/RMW 仿真器；尚未覆盖的知识点在入口目录明示。主页、学习路线、实践中心、旧课程补充页与搜索可进入。新 ID 从旧课程题库存储隔离；只在用户明确保存时追加旧技术笔记，导出保持兼容。
 
-测试：`node tests/flow.cjs` 覆盖 94 节默认值及参数端点组合、图形、路由、检索、资料、自测、旧笔记与分数；运行独立 Python 标准库、C11、C++17 示例。ROS、目标板、PyTorch 和板上测量必须在对应环境验收，不以网页计算代替。
+测试：`node tests/flow.cjs` 覆盖 102 节默认值及参数端点组合、图形、路由、检索、资料、自测、旧笔记与分数；运行独立 Python 标准库、C11、C++17 示例。ROS、目标板、PyTorch 和板上测量必须在对应环境验收，不以网页计算代替。
 
 进阶入口：[Linux 与 BSP](https://z-y-m-123.github.io/embodied-lab/#system/linux)、[中文与原版参考资料](https://z-y-m-123.github.io/embodied-lab/#system/sources)。Linux 参考[百问网](https://linux.100ask.net/)的基础、应用、驱动、项目、移植路线；每课独立 ID，保留旧记录，并要求预测、操作、证据及失败测试。模型只是教学抽象，内核、ROS 与硬件验证需在匹配环境完成。
 
@@ -625,3 +625,7 @@ flowchart TD
 [实训目录](https://z-y-m-123.github.io/embodied-lab/#system/linux-workshop) / [第一课](https://z-y-m-123.github.io/embodied-lab/#system/linux-setup) / [下载源码](https://z-y-m-123.github.io/embodied-lab/linux-workshop.zip)。14 课、56 个步骤、42 道配解析理解题；Ubuntu 独立 VM 环境，用户态 C 工程、GDB 与 strace、PTY、交叉编译、Kbuild、misc 字符设备、内核读写、失败回归、DTS 和 Buildroot/QEMU。源码在 examples/linux/，运行 python3 tools/sync_linux_files.py 更新网页源文件视图。
 
 验证：python3 tests/linux_workshop.py 在临时目录编译及运行用户态 C/PTY、短读、EOF、帧截断和超时；构建用户态 device_test，不误对未知设备运行。打包测试逐字节核对 13 份源码。内核模块源码、GDB、strace、ARM 交叉编译、dtc、QEMU 和驱动实测需相应安装环境，本轮不冒充实测。
+
+### 原创跨层工程实训与国际大学公开课
+[项目目录](https://z-y-m-123.github.io/embodied-lab/#system/field-course) · [大学公开课](https://z-y-m-123.github.io/embodied-lab/#system/universities) · [源码 ZIP](https://z-y-m-123.github.io/embodied-lab/inspection-workshop.zip)。8 节、32 步、24 题；独立原创协议、C 守护器、Linux IPC、ROS 2 教学包、差速里程计、闭环仿真、合成数据训练与故障回归。大学公开资源为参考，不导入视频、讲义、代码或作业。
+源文件 examples/inspection/；修改后运行 python3 tools/sync_inspection_files.py。python3 tests/inspection.py 编译运行 C++17/C11，实际 Python IPC、模拟器、训练和 ZIP；Node 测试比对 8 组共 2000 tick 与 3 组真实 CPU 训练的 JS/Python 数值。ROS 包只验证语法/结构，未安装 ROS 运行；无真实电机控制、实物或安全认证。

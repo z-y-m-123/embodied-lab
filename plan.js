@@ -111,7 +111,7 @@ const archPlanTracks=[
     backup:{name:'鱼香ROS《动手学 ROS2》· 第 1 章',href:'https://fishros.com/d2lros2',note:'安装卡住或需要文字版步骤时对照。'},
     todo:['在 Ubuntu / WSL2（或 Docker）安装 ROS 2 Humble，跑通 talker 与 listener。','用 ros2 topic echo 记录一段话题数据，画出节点与话题关系。'],
     deliver:'一段 ros2 topic echo 输出 + 节点/话题关系图 + 安装踩坑记录。',
-    opt:[['#system/linux-workshop','从环境安装到真实字符设备 · 逐步实训'],['#system/linux','Linux 应用与嵌入式进阶 · 百问网对照'],['#system/ros','ROS 2 系统课程实验册'],['#stm32/idle','本站 STM32 串口空闲中断（可选）']]},
+    opt:[['#system/linux-workshop','从环境安装到真实字符设备 · 逐步实训'],['#system/linux','Linux 应用与嵌入式进阶 · 百问网对照'],['#system/ros','ROS 2 系统课程实验册'],['#system/field-course','原创跨技术栈工程实训'],['#stm32/idle','本站 STM32 串口空闲中断（可选）']]},
    {title:'ROS 2 通信与机器人建模',goal:'能用 URDF 描述一个机器人，并在 RViz/Gazebo 里看到它。',prereq:'跑通过节点/话题/服务。',
     watch:{name:'鱼香ROS《动手学 ROS2》· 通信 / URDF / 仿真章节',where:'开源在线书',href:'https://fishros.com/d2lros2',range:'按在线书目录：通信机制 → 机器人建模 URDF → Gazebo 仿真',hint:'先跑通两轮小车 URDF 即可；机械臂 URDF 可留到作品阶段。'},
     backup:{name:'古月居《ROS2 入门 21 讲》· 建模/仿真相关讲',href:'https://www.bilibili.com/video/BV16B4y1Q7jQ',note:'需要视频演示时对照。'},
@@ -198,8 +198,8 @@ function archPlanOverview(){
  return '<section class="pathRoot pathIndex" id="archPlanPage" aria-labelledby="pathTitle">'
   +'<div class="pathHero"><div class="pathHeroMain"><p class="pathCrumb"><a href="#home">电子学社</a><span>/</span>学习路线</p><p class="pathKicker">学习路线 · 主课 + 项目</p><h1 id="pathTitle">选一条路线，<br class="pathBr">跟着好课做出来。</h1>'
   +'<p class="pathLead">系统课，直接跟 <b>B 站公认课程 / 优秀开源教程</b>；本站把每门主课对到阶段上，只告你三件事：<b>先看哪门课 → 再做哪个小任务 → 交什么</b>。不在这里塞零散题目和看不懂的知识点。</p>'
-  +'<div class="pathActions"><a class="pathBtn pathBtnPrimary" href="#plan/robot">从零基础路线开始 →</a><a class="pathBtn" href="#capstones">先看三条作品</a><a class="pathBtn" href="#resources">主课与资料清单</a></div></div>'
-  +'<aside class="pathHeroAside"><div class="pathRule"><span>01</span><div><b>主课只跟一门</b><small>每阶段指定一门主课 + 范围；想换口味再用备选，不要同时开三门。</small></div></div><div class="pathRule"><span>02</span><div><b>每阶段只做三件事</b><small>先看主课 → 做一个小任务 → 交一个能检查的结果。没有隐藏题目。</small></div></div><div class="pathRule"><span>03</span><div><b>本站内容是可选的</b><small>预备课、数模电、120 节题库是查漏/速查用；不在主课表里，不看也不影响跟路线。</small></div></div></aside></div>'
+  +'<div class="pathActions"><a class="pathBtn pathBtnPrimary" href="#plan/robot">从零基础路线开始 →</a><a class="pathBtn" href="#capstones">先看三条作品</a><a class="pathBtn" href="#resources">主课与资料清单</a><a class="pathBtn" href="#system/field-course">原创系统工程实训</a><a class="pathBtn" href="#system/universities">国际大学公开课</a></div></div>'
+  +'<aside class="pathHeroAside"><div class="pathRule"><span>01</span><div><b>主课只跟一门</b><small>每阶段指定一门主课 + 范围；想换口味再用备选，不要同时开三门。</small></div></div><div class="pathRule"><span>02</span><div><b>每阶段只做三件事</b><small>先看主课 → 做一个小任务 → 交一个能检查的结果。没有隐藏题目。</small></div></div><div class="pathRule"><span>03</span><div><b>本站也有独立课程</b><small>可从本站原创实训系统学习；历史题库仍可按需查漏。</small></div></div></aside></div>'
   +'<section class="pathSec" aria-labelledby="pathPickTitle"><div class="pathSecHead"><div><p class="pathKicker">按基础快速选</p><h2 id="pathPickTitle">你现在最接近哪一种？</h2></div><p class="pathSecNote">不用纠结“选错”：每条路线都可以随时换；先看阶段一，不合适再退回来。</p></div><div class="pathPickGrid">'+picks.map(p=>'<a class="pathPick" href="'+p[1]+'"><b>'+p[0]+' →</b><small>'+p[2]+'</small></a>').join('')+'</div></section>'
   +'<section class="pathSec" aria-labelledby="pathListTitle"><div class="pathSecHead"><div><p class="pathKicker">四条目标路线</p><h2 id="pathListTitle">每条路线，一张主课表</h2></div><p class="pathSecNote">主课都是公开可查的课程/开源教程；链接失效时按课程名重新搜索最新合集即可。</p></div><div class="pathGrid">'+cards+'</div>'
   +'<p class="pathOptNote">本站的预备课、数模电基础、120 节题库与 129 个实验条目仍然保留，但已降为<b>可选补充</b>：只在你卡住、想查某个知识点或想多练时用。<a href="#courses">打开本站补充课程库 →</a> <a href="#labs">实践中心 →</a></p></section>'

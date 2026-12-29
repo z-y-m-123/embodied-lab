@@ -38,4 +38,12 @@ linux_paths = ["README.md", "user/Makefile", "user/fd_demo.c", "user/frame.h",
 with ZipFile(out / "linux-workshop.zip", "w", ZIP_DEFLATED) as bundle:
     for rel in linux_paths:
         bundle.write(root / "examples" / "linux" / rel, rel)
-print(f"{len(assets)} site files + Linux workshop code ZIP exported to {out}")
+subprocess.run([sys.executable, str(root / "tools/sync_inspection_files.py"), "--check"], check=True)
+field_paths = ["README.md","packet.cpp","guard.c","telemetry.py","odometry.py","pipeline.py","learn.py",
+               "ros2/edusoc_inspection/package.xml","ros2/edusoc_inspection/setup.py","ros2/edusoc_inspection/setup.cfg",
+               "ros2/edusoc_inspection/resource/edusoc_inspection","ros2/edusoc_inspection/edusoc_inspection/__init__.py",
+               "ros2/edusoc_inspection/edusoc_inspection/nodes.py"]
+with ZipFile(out / "inspection-workshop.zip", "w", ZIP_DEFLATED) as bundle:
+    for rel in field_paths:
+        bundle.write(root / "examples" / "inspection" / rel, rel)
+print(f"{len(assets)} site files + 2 allowlisted code ZIPs exported to {out}")

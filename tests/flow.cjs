@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-advanced.js','linux-workshop-files.js','linux-workshop-data.js','system-course.js','linux-workshop.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-advanced.js','linux-workshop-files.js','linux-workshop-data.js','field-files.js','field-models.js','field-data.js','system-course.js','linux-workshop.js','field-course.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -335,7 +335,7 @@ const showRoute=path=>{
  return markup;
 };
 const homePage=showRoute('home');
-assert.match(homePage,/四条路线，跟着主课做/);
+assert.match(homePage,/四条路线，按顺序学/);
 const coursesPageAll=showRoute('courses');
 for(const [slug,name,,,first,links,,lab] of areas){
  assert.ok(coursesPageAll.includes('href="#courses/'+slug+'"'));
@@ -726,7 +726,7 @@ assert.equal(run('archEvidenceLevels.length'),4);
 const archBadRefs=run(`(()=>{const bad=[];const check=(where,raw)=>{const r=archRef(raw);if(!r.href||!r.label||r.label===raw.id||r.label===raw.kind)bad.push(where+':'+raw.kind+':'+raw.id)};archGoals.forEach(g=>g.stages.forEach((s,i)=>s.items.forEach(x=>check('goal:'+g.id+':'+i,x))));archCapstones.forEach(c=>(c.steps||[]).forEach((s,i)=>s.items.forEach(x=>check('cap:'+c.id+':'+i,x))));archCapstones.forEach(c=>(c.resources||[]).forEach((a,i)=>a.forEach(x=>check('capres:'+c.id+':'+i,x))));return bad})()`);
 assert.deepEqual([...archBadRefs],[],'every architecture reference resolves to an existing content label');
 const archHome=showRoute('home');
-for(const text of ['选一条学习路线','四条路线，跟着主课做','先看主课','做一个小任务','交一个结果','本站只做三件事','为什么没有海量题目','翁恺','江协科技','项目作品','学习档案','实践中心','工程师工具箱','反馈与纠错','B站 / 开源主课清单'])assert.ok(archHome.includes(text),'home:'+text);
+for(const text of ['选一条学习路线','四条路线，按顺序学','先学原理','做一个小任务','交一个结果','学习、实训、验证','怎么证明你学会了','翁恺','江协科技','项目作品','学习档案','实践中心','工程师工具箱','反馈与纠错','B站 / 开源主课清单'])assert.ok(archHome.includes(text),'home:'+text);
 for(const href of ['#plan','#plan/robot','#plan/firmware','#plan/embodied','#plan/hardware','#capstones','#labs','#portfolio','#feedback','#start','#analog','#courses','#toolbox','#resources'])assert.ok(archHome.includes('href="'+href+'"'),'home link '+href);
 assert.equal(run('edLinks.map(x=>x[0]).join()'),'plan,capstones,labs,resources');
 run('edHeader()');
@@ -796,7 +796,7 @@ assert.ok(showRoute('map').includes('场景路线')&&!showRoute('map').includes(
 assert.ok(showRoute('labs').includes('五级排错')&&!showRoute('labs').includes('五级项目'),'studio ladder uses troubleshooting vocabulary');
 // Course center is now an optional supplementary library, not the main path.
 const coursesNew=showRoute('courses');
-for(const text of ['本站补充课程库','回学习路线（推荐）','主课请跟','本站补充入口（可选）','零基础预备课','数模电基础','STM32 实验','电子实操','制作实操','工程师工具箱','九大学科 · 按方向查阅','基础','硬件与系统','机器人与智能','技术栈总目录','可选补充'])assert.ok(coursesNew.includes(text),'courses:'+text);
+for(const text of ['本站补充课程库','回学习路线（推荐）','原创系统课程','本站补充入口（可选）','零基础预备课','数模电基础','STM32 实验','电子实操','制作实操','工程师工具箱','九大学科 · 按方向查阅','基础','硬件与系统','机器人与智能','技术栈总目录','历史题库不要求重刷'])assert.ok(coursesNew.includes(text),'courses:'+text);
 assert.ok(!coursesNew.includes('先看学习地图'),'course center no longer promotes the removed learn map');
 // Resources: 1:1 main-course list + open-source sites + wiring atlas.
 const resourcesNew=showRoute('resources');
@@ -1030,12 +1030,12 @@ console.log('OK: four step debuggers, eight scenarios, all states, graphics, sea
 // System labs: every individual model, endpoint, deep link, UI, source and note compatibility.
 const sysBefore=saved;
 const sysIds=run('sysLessons.map(l=>l.id)');
-assert.equal(sysIds.length,94);
+assert.equal(sysIds.length,102);
 assert.equal(run("sysLessons.filter(l=>l.level==='advanced').length"),32);
 assert.equal(new Set(sysIds).size,sysIds.length);
 assert.equal(run("lwLessons.length"),14);
 assert.equal(run('sysLessons.every(l=>sysOrder[l.group].split(" ").includes(l.id))'),true);
-assert.match(showRoute('system'),/94 个独立实验/);
+assert.match(showRoute('system'),/102 个独立实验/);
 assert.match(showRoute('system/sources'),/官方中文/);
 assert.match(showRoute('system/toString'),/系统课程实验册/);
 for(const g of run('sysGroups.map(g=>g[0])'))assert.match(showRoute('system/'+g),/实验序列/);
@@ -1146,6 +1146,57 @@ assert.match(lwAfter.notes[0].body,/EMSGSIZE/);
 assert.match(lwAfter.notes[0].body,/未自动验证/);
 run('download()');exported.text().then(md=>assert.ok(md.includes('Linux 实训')));
 console.log('OK: 14 Linux guided labs, 56 steps, 42 quiz questions, replay, retry, explicit notes and legacy progress');
+// Original integrated engineering project: all links, replay, quiz and source parity.
+const fieldBefore=saved;
+assert.equal(run('fieldLessons.length'),8);
+assert.equal(run("fieldLessons.every(l=>l.workshop.steps.length===4&&l.workshop.quiz.length===3&&l.workshop.files.every(f=>Object.hasOwn(fieldFiles,f))&&l.workshop.passLinks.every(id=>Object.hasOwn(sysById,id)))"),true);
+assert.match(showRoute('system/universities'),/Cornell/);
+assert.match(element('#app').innerHTML,/YouTube/);
+assert.match(element('#app').innerHTML,/ROS 1/);
+assert.match(showRoute('system/field-course'),/inspection-workshop.zip/);
+assert.match(element('#app').innerHTML,/#system\/field-regression/);
+assert.match(showRoute('home'),/#system\/field-course/);
+for(const id of run('fieldLessons.map(l=>l.id)')){
+ const page=showRoute('system/'+id);
+ assert.match(page,/inspection-workshop.zip/);
+ assert.match(page,/#system\/field-course/);
+ assert.match(element('#lwTrace').innerHTML,/步骤 1 \/ /);
+ run('lwTraceStep(1)');assert.match(element('#lwTrace').innerHTML,/步骤 2 \/ /);
+ const l=run('sysById['+JSON.stringify(id)+']');
+ l.workshop.quiz.forEach((q,i)=>run('lwAnswer('+i+','+q[2]+')'));
+ assert.match(element('#lwScore').textContent,/正确 3\/3/);
+ run('lwRetry()');assert.match(element('#lwScore').textContent,/尚未作答/);
+}
+assert.equal(saved,fieldBefore);
+const vectors=JSON.parse(execFileSync('python3',[path.join(root,'tests/inspection.py'),'--vectors'],{encoding:'utf8',maxBuffer:3e6}));
+for(const v of vectors.sims){
+ const r=run('fieldSim('+JSON.stringify(v.cfg)+')');
+ assert.ok(Math.abs(r.x-v.x)<1e-10);
+ for(const k of ['maxQ','maxAge','stale','dropped','blocked','contact'])assert.equal(r[k],v[k],k);
+ for(let i=0;i<r.trace.length;i++)r.trace[i].forEach((x,j)=>{
+  const y=v.trace[i][j]; if(typeof x==='number')assert.ok(Math.abs(x-y)<1e-10);else assert.equal(x,y);
+ });
+}
+for(const v of vectors.trained){
+ const r=run('fieldTrain(...'+JSON.stringify(v.params)+')');
+ r.w.forEach((x,i)=>assert.ok(Math.abs(x-v.w[i])<1e-10));
+ for(const k of ['tp','tn','fp','fn','recall','precision'])assert.equal(r[k],v.r[k],k);
+}
+assert.equal(run("fieldPacket(7,120,850,-100,0).b.map(x=>x.toString(16).padStart(2,'0')).join('')"),vectors.hex);
+assert.equal(run('fieldPacket(7,120,850,-100,1).valid'),false);
+assert.equal(run('fieldGuard(10,4294967286,120,1,200).cmd'),200);
+assert.equal(run('fieldGuard(221,100,120,1,200).cmd'),0);
+showRoute('system/field-regression');
+element('#sysPrediction').value='FIFO 过期命令拒绝，任务未到位';
+element('#lwEvidence').value='本机 Python 模型运行，非硬件实测';
+run('sysChange(0,1);lwAnswer(0,1);lwSave()');
+const fieldAfter=JSON.parse(saved),fieldOld=JSON.parse(fieldBefore);
+assert.deepEqual(fieldAfter.course,fieldOld.course);
+assert.deepEqual(fieldAfter.iaV1,fieldOld.iaV1);
+assert.deepEqual(fieldAfter.notes.slice(1),fieldOld.notes);
+assert.match(fieldAfter.notes[0].title,/原创工程实训/);
+assert.match(fieldAfter.notes[0].body,/拒绝/);
+console.log('OK: 8 original engineering labs, 32 steps, 24 questions, university links, 2000 Python/JS simulation ticks + model-training parity, notes and legacy compatibility');
 // Execute every standalone Python/C lesson snippet (not ROS/board/shell instructions).
 const os=require('node:os'),tmpSys=fs.mkdtempSync(path.join(os.tmpdir(),'system-snippets-'));
 let pyCount=0,cCount=0,cppCount=0;

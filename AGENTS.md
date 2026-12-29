@@ -91,3 +91,6 @@ cc -std=c11 -Wall -Wextra -Werror examples/led_queue.c -o /tmp/led_queue
 
 ## Linux 逐步实训（#system/linux-workshop）
 linux-workshop-data.js 定义独立稳定 lesson ID、5 阶段、详细步骤、模型及 3 题；linux-workshop.js 管理逐步渲染、模型事件重放、自测临时状态和显式技术笔记。examples/linux/ 是源码唯一维护位置，修改后运行 python3 tools/sync_linux_files.py；生成的 linux-workshop-files.js 供页面查看源码。tools/build_site.py 只额外公开显式白名单中的 13 个实验文件 ZIP，其他 examples 仍不公开。tests/linux_workshop.py 运行真实用户态程序及验证打包；内核构建/加载仅在匹配内核的隔离 VM 检查。禁止将网页模型当硬件实测，禁止改旧题目或进度。
+
+## 远端公开课与原创巡检工程（#system/universities、#system/field-course）
+field-data.js 登记稳定 ID 和来源；field-models.js 与 examples/inspection/ 的 Python/C/C++ 独立模型保持数值一致。field-course.js 管理目录和大学参考页；linux-workshop.js 复用逐步教程 UI，按 workshop.track 区分课程及笔记，不写旧进度。examples/inspection/ 是代码维护位置，更新后执行 python3 tools/sync_inspection_files.py；build_site.py 只发布显式白名单 ZIP。测试 tests/inspection.py 与 tests/flow.cjs；ROS 示例仅隔离命名空间并显示状态，不向真实控制话题发送指令。大学公开课仅链接，站内项目与测试独立创作。

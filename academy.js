@@ -133,14 +133,14 @@ function home(){
  app.innerHTML=`<div class="edHome"><section class="edHero">
  <div class="edArt">${edTraces()}${edBoard()}${edBot()}</div>
  <div class="edIntro"><h1>从第一行代码，<br class="edBreak">到<span>第一台机器人</span><em>。</em></h1>
- <p>系统课跟公认好课，本站负责：选路线、动手、做作品。</p>
- <div class="edActions"><a class="edBtn filled" href="#plan">${edIcon('way')}选一条学习路线</a><a class="edBtn" href="#capstones">看三条作品</a><a class="edBtn" href="#resources">B站 / 开源主课清单</a></div></div></section>
- <section class="edBlock homeTracks" aria-labelledby="homeTracksTitle"><div class="edTitle"><h2 id="homeTracksTitle">四条路线，跟着主课做</h2><a href="#plan">看全部路线 →</a></div>
- <p class="archHome-lede">不用自己从原有 129 个实验、120 节题库和新增系统实验中盲目挑选。选一条路线：每个阶段只做三件事——<b>先看主课 → 做一个小任务 → 交一个结果</b>。路线页不再塞零散题目和看不懂的知识点。</p>
+ <p>学习完整技术栈，运行原创实验，做出可验证的工程作品。</p>
+ <div class="edActions"><a class="edBtn filled" href="#plan">${edIcon('way')}选一条学习路线</a><a class="edBtn" href="#capstones">看三条作品</a><a class="edBtn" href="#resources">B站 / 开源主课清单</a><a class="edBtn" href="#system/universities">大学公开课</a></div></div></section>
+ <section class="edBlock homeTracks" aria-labelledby="homeTracksTitle"><div class="edTitle"><h2 id="homeTracksTitle">四条路线，按顺序学</h2><a href="#plan">看全部路线 →</a></div>
+ <p class="archHome-lede">不用自己从原有 129 个实验、120 节题库和新增系统实验中盲目挑选。选一条路线：每个阶段只做三件事——<b>先学原理 → 做一个小任务 → 交一个结果</b>。路线页不再塞零散题目和看不懂的知识点。</p>
  <div class="homeTrackGrid">${trackCards}</div></section>
- <section class="edBlock homeRole" aria-labelledby="homeRoleTitle"><div class="edTitle"><h2 id="homeRoleTitle">本站只做三件事</h2></div>
- <div class="homeRoleGrid"><div class="homeRoleCard"><span>01</span><b>排路线，指定主课</b><p>把 B 站 / 开源社区公认的系统课按阶段排好；每阶段只看一门主课的一个范围，不懂就先退一阶段。</p><a href="#plan">看四条路线 →</a></div><div class="homeRoleCard"><span>02</span><b>给工具和练习</b><p>工程师工具箱、上电前接线图鉴、实践中心的动手实验：先估算、再验证；不要求先刷题。</p><a href="#system">系统课程实验册 →</a><a href="#toolbox">工具箱 →</a> <a href="#resources">接线图鉴 →</a> <a href="#labs">实践中心 →</a></div><div class="homeRoleCard"><span>03</span><b>收成作品与记录</b><p>每条路线对应一件作品；把阶段交付、实测与复盘收成作品卡。学习档案只读汇总本机进度。</p><a href="#capstones">项目作品 →</a> <a href="#portfolio">学习档案 →</a></div></div></section>
- <section class="edBlock homeWhy"><div class="homeWhyBox"><div><p class="homeWhyKicker">为什么没有海量题目？</p><h3>不重复造轮子，只把好课和作品接起来。</h3><p>系统知识跟完整主课学；本站不把知识点切成碎题。预备课、数模电、120 节题库、原有 129 个实验条目与新增系统实验均保留，但它们是<b>可选补充</b>——只有查漏或想多练时再用，不会出现在路线的主课表里。</p><div class="homeWhyActions"><a class="pathBtn pathBtnSmall" href="#courses">本站补充课程库 →</a><a class="pathBtn pathBtnSmall" href="#start">预备课（可选）</a><a class="pathBtn pathBtnSmall" href="#analog">数模电基础（可选）</a><a class="pathBtn pathBtnSmall" href="#feedback">反馈与纠错</a></div></div></div></section>
+ <section class="edBlock homeRole" aria-labelledby="homeRoleTitle"><div class="edTitle"><h2 id="homeRoleTitle">学习、实训、验证</h2></div>
+ <div class="homeRoleGrid"><div class="homeRoleCard"><span>01</span><b>选择课程与路线</b><p>中文与国际大学公开课可作参考；本站提供独立讲解与专项目录。</p><a href="#plan">看四条路线 →</a> <a href="#system/universities">国际公开课 →</a></div><div class="homeRoleCard"><span>02</span><b>原创课程和工程实验</b><p>从自己的源码、交互模型、失败实验理解技术；先预测、再验证。</p><a href="#system">系统课程实验册 →</a> <a href="#system/field-course">原创工程实训 →</a><a href="#toolbox">工程师工具箱 →</a> <a href="#resources">接线图鉴 →</a> <a href="#labs">实践中心 →</a></div><div class="homeRoleCard"><span>03</span><b>收成作品与记录</b><p>每条路线对应一件作品；把阶段交付、实测与复盘收成作品卡。学习档案只读汇总本机进度。</p><a href="#capstones">项目作品 →</a> <a href="#portfolio">学习档案 →</a></div></div></section>
+ <section class="edBlock homeWhy"><div class="homeWhyBox"><div><p class="homeWhyKicker">怎么证明你学会了？</p><h3>外部参考是辅助，本站实验是自己的工程。</h3><p>预备课、数模电、STM32、系统课程与历史题库均保留。选择路线或独立专项；原创项目要求提交代码、日志、异常复现与验收记录，不按观看时长判断。</p><div class="homeWhyActions"><a class="pathBtn pathBtnSmall" href="#courses">本站补充课程库 →</a><a class="pathBtn pathBtnSmall" href="#start">预备课（可选）</a><a class="pathBtn pathBtnSmall" href="#analog">数模电基础（可选）</a><a class="pathBtn pathBtnSmall" href="#feedback">反馈与纠错</a></div></div></div></section>
  </div>`
 }
 
@@ -167,6 +167,8 @@ function edSpecialGrid(){
   ['#stm32','STM32 实验','55 课 · 配脚到联调','嵌入式专项：先看波形，再配脚、外设、RTOS 与联调；含 Arduino 对照。'],
   ['#electronics','电子实操','31 项 · 接线到通信','画图、读数、示波器、电源、驱动、按键、总线与采集，一项一项做。'],
   ['#make','制作实操','14 项 · EDA / SolidWorks','从原理图、PCB、打样到结构装配，把图纸变成能装起来的东西。'],
+  ['#system/field-course','原创巡检机器人实训','8 节跨技术栈项目 · 源码与验证','从数据协议到 Linux、ROS 2、运动控制、学习和回归验收。'],
+  ['#system/universities','国际大学公开课','MIT / Cornell / Cambridge 等','学校课程、YouTube 录像与适合的原创实训；保留官方来源。'],
   ['#system/linux-workshop','Linux 动手实训','从零安装 · 用户态 C · 真实源码 · 字符设备','14 节逐步实训，下载源码，按步骤验证；不买板先做。'],
   ['#system','系统课程实验册',sysLessons.length+' 节 · 编程 / Linux / ROS / 机器人 / AI','系统学习顺序、可复现操作、单元实验与验收记录。'],
   ['#toolbox','工程师工具箱','7 个 · 工程计算器','LED 限流、RC、PWM、ADC、串口带宽、相机积压、轮速：先算再测。'],
@@ -177,7 +179,7 @@ function edSpecialGrid(){
 function courses(id){
  const i=edAreas.findIndex(t=>t[0]===id);
  if(i<0){
-  edPanel('本站补充课程库','主课请跟「学习路线」里的外部课程。这里是本站的补充讲解、题库与速查，不必按 120 节顺序刷；只用来查漏或想多练时看。',`<div class="edActions"><a class="edBtn filled" href="#plan">回学习路线（推荐）</a><a class="edBtn" href="#resources">主课清单</a><a class="edBtn" href="#start">零基础预备课（可选）</a><a class="edBtn" href="#analog">数模电基础（可选）</a><button class="edBtn" onclick="edOpen('find')">${edIcon('search')}搜索</button></div><p class="edDim edCourseNote"><b>先看路线，再回这里查。</b>路线页已经指定每阶段的外部主课；本站的 120 节主课程、预备课、数模电与题库是<b>可选补充</b>，不是必刷清单。想系统学，请先走 <a href="#plan">学习路线</a>；这里只解决“某个点没懂 / 想多做几题 / 想速查”。</p><h2>本站补充入口（可选）</h2>${edSpecialGrid()}<h2>九大学科 · 按方向查阅</h2><p class="edDim edCourseNote">九大学科是本站补充内容的查阅目录，不是主线任务。路线页里已经对应好外部主课；这里只在需要查某个知识点时使用。</p>${edAreaGrid()}<h2>技术栈总目录</h2><p class="edDim edCourseNote">目录用于查阅与定位：需要哪一节就点哪一节，不必从 01 刷到 14。展开某一章可看节次与测验入口。</p><div class="options">${['全部',...levels].map((n,i)=>'<button onclick="catalog('+(i-1)+')">'+n+'</button>').join('')}</div><div id="catalog"></div>`);catalog(-1);return
+  edPanel('本站补充课程库','这里有原创系统课程、专项实训、资料与历史题库。可按学习顺序选择本站课程，也可用外部主课补充。',`<div class="edActions"><a class="edBtn filled" href="#plan">回学习路线（推荐）</a><a class="edBtn" href="#resources">主课清单</a><a class="edBtn" href="#start">零基础预备课（可选）</a><a class="edBtn" href="#analog">数模电基础（可选）</a><button class="edBtn" onclick="edOpen('find')">${edIcon('search')}搜索</button></div><p class="edDim edCourseNote"><b>任选主线，按实际需求复习。</b>按需要选择 <a href="#plan">学习路线</a>、<a href="#system">原创系统课程</a> 或 <a href="#system/field-course">跨层工程实训</a>；历史题库不要求重刷。</p><h2>本站补充入口（可选）</h2>${edSpecialGrid()}<h2>九大学科 · 按方向查阅</h2><p class="edDim edCourseNote">九大学科是本站补充内容的查阅目录，不是主线任务。路线页里已经对应好外部主课；这里只在需要查某个知识点时使用。</p>${edAreaGrid()}<h2>技术栈总目录</h2><p class="edDim edCourseNote">目录用于查阅与定位：需要哪一节就点哪一节，不必从 01 刷到 14。展开某一章可看节次与测验入口。</p><div class="options">${['全部',...levels].map((n,i)=>'<button onclick="catalog('+(i-1)+')">'+n+'</button>').join('')}</div><div id="catalog"></div>`);catalog(-1);return
  }
  const [,title,,desc,first,links,chs,lab,sub,labName]=edAreas[i],items=edItems();
  const entries=[...new Set([first,...links.split(' ')])].map(k=>k==='stm32'?['stm32','STM32 与 Arduino 专题','配脚、时钟、驱动与 PCB']:items.find(t=>t[0]===k));
