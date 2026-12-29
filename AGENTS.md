@@ -55,6 +55,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 - 工作流：`.github/workflows/pages.yml`。push 到 `main` 或手动运行 `workflow_dispatch` 时触发。
 - 构建命令：`python3 tools/build_site.py dist/embodied-lab`。工作流只上传该导出目录作为 Pages artifact，并用 `include-hidden-files` 保留 `.nojekyll`；`AGENTS.md`、`tests/`、`examples/`、`labs/`、`tools/` 等维护资料不会进入网页产物。
 - 仓库及提交历史现已公开。原 ChatGPT Sites 部署继续保留，仅用于原站私密访问，不参与 GitHub Pages 构建。
+- 导出 HTML 自动引用内容指纹文件名的 JS/CSS，避免新旧脚本缓存混用；同时保留旧资源路径兼容历史链接。源文件无需手工更名。
 - 不要提交根目录的 `dist/`（已在 `.gitignore` 中）。修改根目录网页源文件并 push 到 `main` 即可自动发布。
 
 ## 兼容与发布

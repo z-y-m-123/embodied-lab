@@ -5,6 +5,8 @@ import tempfile
 import unittest
 import json
 import ast
+import re
+from hashlib import sha256
 import sys
 from zipfile import ZipFile
 from xml.etree import ElementTree
@@ -61,6 +63,15 @@ class TestInspection(unittest.TestCase):
                 self.assertEqual(len(z.namelist()),13)
                 for path in z.namelist():
                     self.assertEqual(z.read(path),(SRC/path).read_bytes())
+            exported=(out/"index.html").read_text()
+            source=(ROOT/"index.html").read_text()
+            for asset in re.findall(r'(?:src|href)="([^"/]+\.(?:js|css))"',source):
+                p=ROOT/asset
+                fingerprint=f"{p.stem}.{sha256(p.read_bytes()).hexdigest()[:16]}{p.suffix}"
+                self.assertIn(f'="{fingerprint}"',exported)
+                self.assertNotIn(f'="{asset}"',exported)
+                self.assertEqual((out/fingerprint).read_bytes(),p.read_bytes())
+                self.assertEqual((out/asset).read_bytes(),p.read_bytes())
             self.assertTrue((out/"linux-workshop.zip").exists())
             self.assertFalse((out/"examples").exists())
 

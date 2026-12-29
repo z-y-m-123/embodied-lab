@@ -5,6 +5,8 @@ from html.parser import HTMLParser
 import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 import subprocess
+from hashlib import sha256
+import re
 
 root = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "dist"
@@ -22,13 +24,24 @@ class Assets(HTMLParser):
             assets.add(a['href'])
 
 
-Assets().feed((root / 'index.html').read_text(encoding='utf8'))
+html = (root / 'index.html').read_text(encoding='utf8')
+Assets().feed(html)
 for name in assets:
     if Path(name).name != name or not (root / name).is_file():
         sys.exit(f"Expected a local file: {name}")
 out.mkdir(exist_ok=True, parents=True)
 for name in sorted(assets):
     copyfile(root / name, out / name)
+    # Keep legacy asset URLs but give each new HTML release immutable content-based
+    # URLs, so independently cached scripts cannot mix revisions on the new page.
+    source = root / name
+    if source.suffix in {".js", ".css"}:
+        digest = sha256(source.read_bytes()).hexdigest()[:16]
+        versioned = f"{source.stem}.{digest}{source.suffix}"
+        copyfile(source, out / versioned)
+        html = re.sub(r'(?P<prefix>\b(?:src|href)\s*=\s*[\"\'])' + re.escape(name) + r'(?P<quote>[\"\'])',
+                      lambda m: m.group("prefix") + versioned + m.group("quote"), html)
+(out / "index.html").write_text(html, encoding="utf8")
 # One explicitly allowlisted teaching bundle; do not publish other repository examples.
 subprocess.run([sys.executable, str(root / "tools/sync_linux_files.py"), "--check"], check=True)
 linux_paths = ["README.md", "user/Makefile", "user/fd_demo.c", "user/frame.h",
