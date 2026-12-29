@@ -45,3 +45,9 @@
 .sysRefs{padding-left:22px}.sysRefs li{margin:7px 0}.sysRefs span{display:block;font-size:.82rem;opacity:.8}
 .sysNext{justify-content:space-between;border-top:1px solid #94a3b85c;padding-top:15px}
 @media(max-width:700px){.sysGroups,.sysWorkbench{grid-template-columns:1fr}.sysOutline li>div{max-width:65%}.sysCourse{padding:12px}.sysGraphic svg{max-height:290px}}
+.sysLevel{font-size:.88rem;color:inherit;border-left:3px solid #0f766e;padding-left:10px}
+.sysEvidence,.sysStageGuide{border:1px solid #94a3b85c;border-radius:12px;padding:12px 16px;margin:18px 0}
+.sysEvidence h2{margin:0 0 8px}.sysEvidence li{margin:5px 0}
+.sysStageGuide summary{font-weight:700;cursor:pointer}
+.sysStageGuide ol{padding-left:22px}
+.sysStageGuide li{margin:8px 0}.sysStageGuide li span{display:block;font-size:.9rem}

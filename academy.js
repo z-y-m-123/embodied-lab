@@ -194,6 +194,7 @@ function resources(){
  const trackCards=tracks.map(t=>'<article class="resTrack resTrack--'+t.tone+'"><header class="resTrackHead"><span class="resTrackNum">'+t.num+'</span><h3><a href="#plan/'+t.id+'">'+t.title+' →</a></h3><small>'+archPlanEsc(t.tag)+'</small></header><ul class="resCourseList">'+t.courses.map(c=>'<li><a class="resCourse" target="_blank" rel="noopener noreferrer" href="'+archPlanEsc(c.href)+'"><b>'+archPlanEsc(c.name)+' <span aria-hidden="true">↗</span></b><span>'+archPlanEsc(c.platform)+' · '+archPlanEsc(c.by)+'</span><small>'+archPlanEsc(c.why)+'</small></a></li>').join('')+'</ul></article>').join('');
  const openSites=[
   ['立创开源硬件平台','真实开源硬件项目：原理图、PCB、BOM 与复刻记录；做灯键板前找参考。','https://oshwhub.com/','oshwhub.com'],
+  ['韦东山 Linux · 百问网','嵌入式 Linux 中文学习路线：基础环境、应用、驱动、项目、系统移植；部分课程收费，不要求购买。','https://linux.100ask.net/','linux.100ask.net'],
   ['鱼香ROS · 动手学 ROS2','开源中文 ROS 2 教程（Humble），持续更新：通信、URDF、Nav2、MoveIt2。','https://fishros.com/d2lros2','fishros.com/d2lros2'],
   ['PythonRobotics','开源机器人算法与可运行 Python 代码：定位、路径规划、控制。','https://atsushisakai.github.io/PythonRobotics/','atsushisakai.github.io/PythonRobotics'],
   ['Modern Robotics','Northwestern 免费教材与课程视频：运动学、动力学、规划。','https://modernrobotics.northwestern.edu/','modernrobotics.northwestern.edu'],

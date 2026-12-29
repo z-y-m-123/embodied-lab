@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-course.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-advanced.js','system-course.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -1030,10 +1030,11 @@ console.log('OK: four step debuggers, eight scenarios, all states, graphics, sea
 // System labs: every individual model, endpoint, deep link, UI, source and note compatibility.
 const sysBefore=saved;
 const sysIds=run('sysLessons.map(l=>l.id)');
-assert.equal(sysIds.length,48);
+assert.equal(sysIds.length,80);
+assert.equal(run("sysLessons.filter(l=>l.level==='advanced').length"),32);
 assert.equal(new Set(sysIds).size,sysIds.length);
 assert.equal(run('sysLessons.every(l=>sysOrder[l.group].split(" ").includes(l.id))'),true);
-assert.match(showRoute('system'),/48 个独立实验/);
+assert.match(showRoute('system'),/80 个独立实验/);
 assert.match(showRoute('system/sources'),/官方中文/);
 assert.match(showRoute('system/toString'),/系统课程实验册/);
 for(const g of run('sysGroups.map(g=>g[0])'))assert.match(showRoute('system/'+g),/实验序列/);
@@ -1076,6 +1077,19 @@ assert.equal(model('camera',[.2,1]).rows[0][1],440);
 assert.equal(model('iou',[25,.5]).rows[1][1],.6);
 assert.equal(model('metrics',[80,20]).rows[2][1],.8);
 assert.equal(model('policy',[50,100]).rows[1][1],35);
+assert.equal(model('kconfig',[1,0]).rows[1][1],'否');
+assert.equal(model('kconfig',[1,1]).rows[1][1],'是（模型）');
+assert.equal(model('driverirq',[4,2]).rows[0][1],14);
+assert.equal(model('driverirq',[4,2]).rows[1][1],6);
+assert.equal(model('rootfs',[10,6]).rows[1][1],8);
+assert.equal(model('se3',[90,2]).rows[1][1],4);
+assert.match(model('moveit',[.2,.05]).rows[2][1],/拒绝/);
+assert.match(model('moveit',[.6,.05]).rows[2][1],/通过/);
+assert.ok(model('train',[.1,20]).rows[2][1]<.01);
+assert.equal(model('deployment',[20,65,96]).rows[2][1],5);
+assert.equal(model('deployment',[20,20,96]).rows[2][1],0);
+assert.match(showRoute('system/linux'),/100ask/);
+assert.match(showRoute('system/kconfig'),/进阶工程交付/);
 assert.match(showRoute('labs'),/#system/);
 assert.match(showRoute('resources'),/#system\/sources/);
 assert.match(showRoute('courses/robot'),/#system\/robot/);
@@ -1094,10 +1108,15 @@ exported.text().then(md=>assert.ok(md.includes('系统实验 · 逆运动学')))
 
 // Execute every standalone Python/C lesson snippet (not ROS/board/shell instructions).
 const os=require('node:os'),tmpSys=fs.mkdtempSync(path.join(os.tmpdir(),'system-snippets-'));
-let pyCount=0,cCount=0;
+let pyCount=0,cCount=0,cppCount=0;
 try{
  for(const l of run('sysLessons')){
-  if(l.code.startsWith('#include')){
+  if(l.kind && !['c','cpp','python'].includes(l.kind)) continue;
+  if(l.kind==='cpp'){
+   const src=path.join(tmpSys,l.id+'.cpp'),exe=path.join(tmpSys,l.id);fs.writeFileSync(src,l.code);
+   execFileSync('c++',['-std=c++17','-Wall','-Wextra','-Werror',src,'-o',exe],{timeout:10000});
+   execFileSync(exe,[],{timeout:5000});cppCount++;
+  }else if(l.code.startsWith('#include')){
    const src=path.join(tmpSys,l.id+'.c'),exe=path.join(tmpSys,l.id);fs.writeFileSync(src,l.code);
    execFileSync('cc',['-std=c11','-Wall','-Wextra','-Werror',src,'-o',exe],{timeout:5000});
    execFileSync(exe,[],{timeout:5000});cCount++;
@@ -1106,5 +1125,5 @@ try{
   }
  }
 }finally{fs.rmSync(tmpSys,{recursive:true,force:true})}
-assert.ok(pyCount>=25&&cCount>=4);
-console.log('OK: '+sysIds.length+' system labs, render and all corners, source index, stable old scores and notes, executed '+pyCount+' Python and '+cCount+' C snippets');
+assert.ok(pyCount>=25&&cCount>=5&&cppCount===2);
+console.log('OK: '+sysIds.length+' system labs, render and all corners, source index, stable old scores and notes, executed '+pyCount+' Python and '+cCount+' C and '+cppCount+' C++ snippets');

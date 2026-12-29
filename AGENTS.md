@@ -86,3 +86,5 @@ cc -std=c11 -Wall -Wextra -Werror examples/led_queue.c -o /tmp/led_queue
 ## 系统课程实验册（#system）
 
 `system-data.js` 是课程与模型数据；`system-course.js` / `system-course.css` 是渲染、图形、交互、搜索和笔记。稳定独立 ID：`sysL(group,id,...)`；`sysOrder` 明确组内先修顺序，新增必须同步顺序、覆盖说明与测试。模型的数值表、曲线、图示使用同一个纯函数计算，校验单位和边界；参考资料在 `sysRefs` 中集中维护，并标注官方中文/上游翻译、英文原文、社区教程。旧题库及完成状态不变；只在显式保存时追加现有笔记，注明网页模型非实测。新增图形使用现有渲染 schema 或增加可测试类型。示例区区分可独立执行的代码与需要 ROS、板卡、IDE 的指令。
+
+进阶课程在 `system-advanced.js`（紧随 `system-data.js` 加载）。`advL` 保留 sysL 的稳定 ID 并附加 kind、level、checks，测试按 kind 运行独立 C/C++/Python；ROS、Shell、目标板操作单独验证。不要重编号或改变已发布题目语义。
