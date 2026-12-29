@@ -29,7 +29,7 @@ run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:pa
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pathways.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'bench.js'),'utf8'));
 run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),'pinout.js'),'utf8'));
-for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-advanced.js','system-course.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
+for(const src of ['f103-lessons.js','f103.js','illustrations.js','study-cn.js','making.js','architecture.js','plan.js','capstones.js','portfolio.js','practice.js','feedback.js','analog-a.js','analog-d.js','analog.js','toolbox.js','stepper.js','system-data.js','system-advanced.js','linux-workshop-files.js','linux-workshop-data.js','system-course.js','linux-workshop.js'])run(fs.readFileSync(path.join(path.dirname(fs.existsSync(rootIndex)?rootIndex:path.join(root,'dist/index.html')),src),'utf8'));
 run(script);
 assert.deepEqual(JSON.parse(saved).notes,fixture.notes);
 assert.equal(run('prevLesson().id'),'8-2');
@@ -1030,11 +1030,12 @@ console.log('OK: four step debuggers, eight scenarios, all states, graphics, sea
 // System labs: every individual model, endpoint, deep link, UI, source and note compatibility.
 const sysBefore=saved;
 const sysIds=run('sysLessons.map(l=>l.id)');
-assert.equal(sysIds.length,80);
+assert.equal(sysIds.length,94);
 assert.equal(run("sysLessons.filter(l=>l.level==='advanced').length"),32);
 assert.equal(new Set(sysIds).size,sysIds.length);
+assert.equal(run("lwLessons.length"),14);
 assert.equal(run('sysLessons.every(l=>sysOrder[l.group].split(" ").includes(l.id))'),true);
-assert.match(showRoute('system'),/80 个独立实验/);
+assert.match(showRoute('system'),/94 个独立实验/);
 assert.match(showRoute('system/sources'),/官方中文/);
 assert.match(showRoute('system/toString'),/系统课程实验册/);
 for(const g of run('sysGroups.map(g=>g[0])'))assert.match(showRoute('system/'+g),/实验序列/);
@@ -1106,6 +1107,45 @@ assert.match(sysAfter.notes[0].body,/超出工作空间/);
 run('download()');
 exported.text().then(md=>assert.ok(md.includes('系统实验 · 逆运动学')));
 
+// Linux guided workshop: prerequisites, all source references, replay, quiz, retry and explicit note only.
+const lwBefore=saved;
+assert.match(showRoute('system/linux-workshop'),/Linux 动手实训/);
+assert.match(element('#app').innerHTML,/linux-workshop.zip/);
+assert.equal(run('lwLessons.every(l=>l.workshop.steps.length===4&&l.workshop.quiz.length===3&&l.workshop.files.every(f=>Object.hasOwn(linuxWorkshopFiles,f))&&l.workshop.passLinks.every(id=>Object.hasOwn(sysById,id)))'),true);
+assert.match(showRoute('system/linux'),/#system\/linux-workshop/);
+for(const id of run('lwLessons.map(l=>l.id)')){
+ showRoute('system/'+id);
+ assert.match(element('#app').innerHTML,/到实际环境验证 · 逐步跟做/);
+ assert.match(element('#lwTrace').innerHTML,/步骤 1 \/ /);
+ run('lwTraceStep(1)');
+ assert.match(element('#lwTrace').innerHTML,/步骤 2 \/ /);
+ run('lwTraceStep(0)');
+ const l=run('sysById['+JSON.stringify(id)+']');
+ l.workshop.quiz.forEach((q,i)=>run('lwAnswer('+i+','+q[2]+')'));
+ assert.match(element('#lwScore').textContent,/正确 3\/3/);
+ run('lwRetry()');assert.match(element('#lwScore').textContent,/尚未作答/);
+}
+assert.equal(saved,lwBefore);
+assert.equal(model('linux-syscall',[6,4,1]).rows[0][1],4);
+assert.equal(model('linux-syscall',[6,4,0]).rows[0][1],-1);
+assert.equal(model('linux-stream',[5,2,3]).rows[2][1],2);
+assert.equal(model('linux-driver-rw',[65,1,0,4]).rows[0][1],'-1 / EMSGSIZE');
+assert.equal(model('linux-driver-rw',[65,1,0,4]).rows[1][1],6);
+assert.equal(model('linux-driver-rw',[6,1,8,4]).rows[3][1],4);
+assert.equal(model('linux-driver-test',[1,1,1,0]).rows[1][1],'拒绝发布');
+assert.equal(model('linux-dt',[1,1,64]).rows[1][1],'0x103f');
+showRoute('system/linux-driver-rw');
+element('#sysPrediction').value='超过容量时拒绝并保留旧数据';
+element('#lwEvidence').value='未执行 VM；本次仅网页模型。';
+run('lwAnswer(0,1);sysChange(0,65);lwSave()');
+const lwAfter=JSON.parse(saved),lwOld=JSON.parse(lwBefore);
+assert.deepEqual(lwAfter.course,lwOld.course);
+assert.deepEqual(lwAfter.iaV1,lwOld.iaV1);
+assert.deepEqual(lwAfter.notes.slice(1),lwOld.notes);
+assert.match(lwAfter.notes[0].body,/EMSGSIZE/);
+assert.match(lwAfter.notes[0].body,/未自动验证/);
+run('download()');exported.text().then(md=>assert.ok(md.includes('Linux 实训')));
+console.log('OK: 14 Linux guided labs, 56 steps, 42 quiz questions, replay, retry, explicit notes and legacy progress');
 // Execute every standalone Python/C lesson snippet (not ROS/board/shell instructions).
 const os=require('node:os'),tmpSys=fs.mkdtempSync(path.join(os.tmpdir(),'system-snippets-'));
 let pyCount=0,cCount=0,cppCount=0;

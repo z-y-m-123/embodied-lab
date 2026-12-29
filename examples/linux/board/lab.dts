@@ -1,0 +1,12 @@
+/dts-v1/;
+/* Standalone syntax practice; not a bootable board DTB. */
+ / {
+    compatible = "edusoc,teaching-model";
+    #address-cells = <1>;
+    #size-cells = <1>;
+    mailbox@1000 {
+        compatible = "edusoc,virtual-mailbox";
+        reg = <0x1000 0x40>;
+        status = "okay";
+    };
+};

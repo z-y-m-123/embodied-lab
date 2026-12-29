@@ -111,7 +111,7 @@ const archPlanTracks=[
     backup:{name:'鱼香ROS《动手学 ROS2》· 第 1 章',href:'https://fishros.com/d2lros2',note:'安装卡住或需要文字版步骤时对照。'},
     todo:['在 Ubuntu / WSL2（或 Docker）安装 ROS 2 Humble，跑通 talker 与 listener。','用 ros2 topic echo 记录一段话题数据，画出节点与话题关系。'],
     deliver:'一段 ros2 topic echo 输出 + 节点/话题关系图 + 安装踩坑记录。',
-    opt:[['#system/linux','Linux 应用与嵌入式进阶 · 百问网对照'],['#system/ros','ROS 2 系统课程实验册'],['#stm32/idle','本站 STM32 串口空闲中断（可选）']]},
+    opt:[['#system/linux-workshop','从环境安装到真实字符设备 · 逐步实训'],['#system/linux','Linux 应用与嵌入式进阶 · 百问网对照'],['#system/ros','ROS 2 系统课程实验册'],['#stm32/idle','本站 STM32 串口空闲中断（可选）']]},
    {title:'ROS 2 通信与机器人建模',goal:'能用 URDF 描述一个机器人，并在 RViz/Gazebo 里看到它。',prereq:'跑通过节点/话题/服务。',
     watch:{name:'鱼香ROS《动手学 ROS2》· 通信 / URDF / 仿真章节',where:'开源在线书',href:'https://fishros.com/d2lros2',range:'按在线书目录：通信机制 → 机器人建模 URDF → Gazebo 仿真',hint:'先跑通两轮小车 URDF 即可；机械臂 URDF 可留到作品阶段。'},
     backup:{name:'古月居《ROS2 入门 21 讲》· 建模/仿真相关讲',href:'https://www.bilibili.com/video/BV16B4y1Q7jQ',note:'需要视频演示时对照。'},
