@@ -1,8 +1,8 @@
 // Reading the handbook never writes progress. IDs link to existing lessons.
 const bookFields=[
- ['code','编程与数学',0,'从一组传感器读数开始，练习存储、换算和查错。','变量与单位 → 数组和指针 → 数据结构 → 工程调试','start/print','打印第一行 C 代码','code math','array bits sample memory'],
+ ['code','编程与数学',0,'用传感器读数练习存储、换算和查错。','变量与单位 → 数组和指针 → 数据结构 → 工程调试','start/print','打印第一行 C 代码','code math','array bits sample memory'],
  ['board','电路与硬件',2,'看懂原理图，学会测量，再画出自己的小板。','回路 → 电压和电流 → 测量 → 原理图与 PCB','start/path','接通一盏灯的回路','circuit mechanics','led divider rc pcb'],
- ['chip','嵌入式系统',3,'从一个引脚出发，理解 STM32 如何感知和执行。','GPIO → 定时器与采样 → 总线 → 实时调度','start/pin','识别引脚和电平','mcu','pwm adc uart rtos'],
+ ['chip','嵌入式系统',3,'从引脚到调度，理解 STM32 如何工作。','GPIO → 定时器与采样 → 总线 → 实时调度','start/pin','识别引脚和电平','mcu','pwm adc uart rtos'],
  ['host','Linux 与 ROS 2',4,'跟踪一帧消息，从设备读数到节点间通信。','命令行 → 进程与设备 → 话题 → 时间与回放','system/linux-setup','准备 Linux 练习环境','linux','linux queue qos tf'],
  ['motion','机器人与控制',7,'把目标位置变成电机动作，再用反馈修正。','坐标与运动学 → 反馈控制 → 定位 → 规划','system/frames','辨认机器人坐标系','control robot','encoder pid odom plan'],
  ['vision','感知与具身智能',8,'用独立数据评估模型，再检查动作是否及时。','图像与标注 → 训练 → 评估 → 部署与验证','system/camera','认识相机成像','ai','iou recall infer action']
@@ -126,7 +126,21 @@ function bookIndex(){
  return rows;
 }
 const bookNorm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s·_－-]+/g,'');
-function bookRank(r,q){
+// Recognize common learner questions without sending them to a service.
+const bookIntents=[
+ [/小车.*(走偏|跑偏|不走直线)|左右轮.*不一致/,['entry/odom','studio/wheel','system/field-odom']],
+ [/(图像|画面|相机|视频).*(慢|延迟|卡|积压)|推理.*(卡顿|积压)/,['entry/queue','system/field-poll','studio/age']],
+ [/(串口|uart).*(乱码|丢包|丢帧)/,['entry/uart','stm32/uart','system/linux-uart']],
+ [/(ros2?|话题).*(收不到|没消息|没有消息|不通)/,['entry/qos','studio/topic','system/qos']],
+ [/(adc|模拟量).*(采集|采样|读数|不准|跳动)/,['entry/adc','stm32/adc','stm32/impedance']],
+ [/pwm.*(没有|没|波形|不出|回测|测量)/,['entry/pwm','guide/loopback','stm32/pwm']],
+ [/^(怎么学|如何学|学习|入门)?c语言(入门|怎么学|基础)?$/,['start/print','start/variable','start/function']],
+ [/^(怎么学|如何学)?stm32(入门|怎么学|基础)$/,['stm32/uses','stm32/select','stm32/cube']],
+ [/^(pa|pb|pc|pd)\d{1,2}$/,['pinout']]
+];
+function bookRank(r,q,intent=[]){
+ const pos=intent.indexOf(r.url);
+ if(pos>=0)return 20-pos;
  const clean=bookNorm(q),name=bookNorm(r.title),words=bookNorm(r.keys);
  if(!clean)return 1;
  if(name===clean)return 10;
@@ -138,8 +152,9 @@ function bookRank(r,q){
  return q.toLowerCase().trim().split(/\s+/).every(w=>all.some(x=>x.includes(bookNorm(w))))?3:0;
 }
 function bookFind(rows,q,area='',kind=''){
+ const intent=bookIntents.find(([pattern])=>pattern.test(bookNorm(q)))?.[1]||[];
  return rows.filter(r=>(!area||r.area===area)&&(!kind||r.kind===kind))
-  .map(r=>[r,bookRank(r,q)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||(q?Number(b[0].kind==='速查')-Number(a[0].kind==='速查'):0)).map(x=>x[0]);
+  .map(r=>[r,bookRank(r,q,intent)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||(q?Number(b[0].kind==='速查')-Number(a[0].kind==='速查'):0)).map(x=>x[0]);
 }
 function bookLinks(f){
  return f.topics.map(k=>'<a href="#entry/'+k+'">'+bookTopics[k].short+'</a>').join('');
@@ -151,12 +166,18 @@ function bookGo(q){
  const hash=q.trim()?'#find/'+encodeURIComponent(q.trim()):'#courses';
  if(location.hash===hash)render();else location.hash=hash;
 }
+function bookResume(progress){
+ const id=progress.last;
+ // 8-1 is the original empty-state fallback, not evidence of a visit.
+ if(id==='8-1'&&!progress.read?.[id]&&!progress.done?.[id]&&progress.scores?.[id]==null)return null;
+ return list.find(t=>t.id===id)||null;
+}
 function bookHome(){
- const last=learning.last&&list.find(t=>t.id===learning.last);
+ const last=bookResume(learning);
  return `<div class="bk bkHome">
  <section class="bkBanner"><div class="bkShell"><div class="bkCopy">
  <h1>电子与机器人<span>知识库</span></h1>
- <p>从第一行代码到第一台机器人，查原理、做实验、找故障。</p>
+ <p>从代码到机器人，查原理、做实验、找故障。</p>
  ${bookSearchBar()}
  <div class="bkShort"><a href="#start/print">零基础第一课 →</a><a href="#plan">学习顺序</a>${last?'<a href="#unit/'+last.id+'">继续阅读</a>':'<a href="#pinout">STM32 引脚图</a>'}</div>
  </div><div class="bkArt">${edBoard()}${edBot()}</div></div></section>
@@ -205,7 +226,7 @@ function bookResults(){
 function bookUpdate(key,v){
  bookView[key]=v;
  if(key!=='limit')bookView.limit=28;
- if(key==='area')bookCatalog(v,bookView.q,bookView.kind);
+ if(key==='area'){bookCatalog(v,bookView.q,bookView.kind);bookPermalink();return}
  $('#bkResults').innerHTML=bookResults();
  bookPermalink();
 }
@@ -225,12 +246,17 @@ const bookSources={
 };
 function bookPlot(t,v){
  const shapes={
+  queue:()=>{
+   const pending=Math.max(0,30-1000/v)*10;
+   const processed=300-pending;
+   return '<g fill="currentColor" stroke="none" font-size="13"><text x="12" y="19">10 秒到达 300 帧</text><rect x="12" y="31" width="'+processed+'" height="23" rx="2"/><rect x="'+(12+processed)+'" y="31" width="'+pending+'" height="23" rx="2" fill="#ef9338"/><text x="12" y="80">已处理 ≈ '+Math.round(processed)+' 帧</text><text x="185" y="80">待处理 ≈ '+Math.round(pending)+' 帧</text></g>'
+  },
   pwm:()=>'<path d="M10 80H330M10 18H330" stroke-dasharray="4 5" opacity=".25"/><path d="'+(v===0||v===100?'M10 '+(v?18:80)+'H330':'M10 80'+('v-62h'+1.6*v+'v62h'+1.6*(100-v)).repeat(2))+'" stroke-width="3"/>',
   iou:()=>'<rect x="70" y="5" width="90" height="90" fill="currentColor" fill-opacity=".12"/><rect x="'+(70+v*.9)+'" y="5" width="90" height="90" stroke="#ee8a24" fill="#ee8a24" fill-opacity=".24"/>',
   rc:()=>'<path d="M10 10V90H330" opacity=".35"/><path d="M10 90'+Array.from({length:60},(_,i)=>' L'+(10+(i+1)*5.25)+' '+(12+78*Math.exp(-(i+1)/10))).join('')+'" stroke-width="2.5"/><circle fill="currentColor" cx="'+(10+v*5.25)+'" cy="'+(12+78*Math.exp(-v/10))+'" r="5"/>',
   pcb:()=>Array.from({length:v},(_,i)=>'<circle cx="'+(170+(i-(v-1)/2)*16)+'" cy="50" r="5" stroke-width="3"/>').join(''),
-  array:()=>Array.from({length:6},(_,i)=>'<rect x="'+(10+i*54)+'" y="27" width="48" height="46" rx="4" '+(i>3?'stroke-dasharray="4 4" ':'')+'fill="currentColor" fill-opacity="'+(v===i?.25:0)+'"/><text x="'+(34+i*54)+'" text-anchor="middle" y="56" stroke="none" fill="currentColor">'+i+'</text>').join(''),
-  bits:()=>Array.from({length:8},(_,i)=>'<rect x="'+(10+i*40)+'" y="27" width="36" height="46" rx="4" fill="currentColor" fill-opacity="'+(v===7-i?.25:0)+'"/><text x="'+(28+i*40)+'" y="56" text-anchor="middle" stroke="none" fill="currentColor">'+((9|1<<v)>>(7-i)&1)+'</text>').join('')
+  array:()=>Array.from({length:6},(_,i)=>'<rect x="'+(10+i*54)+'" y="27" width="48" height="46" rx="4" '+(i>3?'stroke-dasharray="4 4" ':'')+'fill="currentColor" fill-opacity="'+(v===i ? .25 : 0)+'"/><text x="'+(34+i*54)+'" text-anchor="middle" y="56" stroke="none" fill="currentColor">'+i+'</text>').join(''),
+  bits:()=>Array.from({length:8},(_,i)=>'<rect x="'+(10+i*40)+'" y="27" width="36" height="46" rx="4" fill="currentColor" fill-opacity="'+(v===7-i ? .25 : 0)+'"/><text x="'+(28+i*40)+'" y="56" text-anchor="middle" stroke="none" fill="currentColor">'+((9|1<<v)>>(7-i)&1)+'</text>').join('')
  };
  return (Object.hasOwn(shapes,t.id)?'<svg viewBox="0 0 340 100" fill="none" stroke="currentColor" aria-hidden="true">'+shapes[t.id]()+'</svg>':'')+'<strong>'+safe(t.solve(v))+'</strong>';
 }

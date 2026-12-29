@@ -819,6 +819,13 @@ for(const f of run('bookFields')){
   }
  }
 }
+assert.equal(run("bookResume({last:'8-1',read:{},done:{},scores:{}})"),null);
+assert.equal(run("bookResume({last:'8-1',scores:{'8-1':0}}).id"),'8-1');
+for(const [phrase,url] of [['为什么小车走偏了','entry/odom'],['怎么学C语言','start/print'],['画面越来越慢','entry/queue'],['ADC采集','entry/adc'],['ROS 2 怎么收不到消息','entry/qos']]){
+ assert.equal(run('bookFind(bookIndex(),'+JSON.stringify(phrase)+')[0].url'),url);
+}
+assert.match(showRoute('find/PA0'),/#pinout/);
+assert.match(showRoute('entry/queue'),/待处理 ≈ 100 帧/);
 assert.match(showRoute('find/PWM'),/entry\/pwm/);
 assert.match(showRoute('find/ROS%202'),/entry\/qos/);
 assert.match(showRoute('find/'+encodeURIComponent('画面延迟')),/entry\/queue/);
